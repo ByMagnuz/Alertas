@@ -7,7 +7,7 @@ const params = {
   minmagnitude: 5.5,
   latitude: 19.295388, 
   longitude: -99.640192,
-  maxradiuskm: 500,
+  maxradiuskm: 400,
   orderby: "time"
 };
 
