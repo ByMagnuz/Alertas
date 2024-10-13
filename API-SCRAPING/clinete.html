@@ -1,0 +1,80 @@
+<!-- api_ssn/cliente.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerta Sísmica SSN para Toluca</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .alerta {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .Fuerte {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .Moderado {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+    </style>
+</head>
+<body>
+    <h1>Alertas Sísmicas SSN en Tiempo Real para Toluca</h1>
+    <button onclick="connectWebSocket()">Conectar y Registrar Ubicación</button>
+    <div id="alertas"></div>
+
+    <script>
+        let ws;
+
+        function connectWebSocket() {
+            ws = new WebSocket("ws://127.0.0.1:8001/ws/alertas");  // Cambiar el puerto si es necesario
+
+            ws.onopen = function(event) {
+                console.log("Conectado a WebSocket SSN");
+                // Puedes enviar datos adicionales si es necesario
+                ws.send(JSON.stringify({"message": "Cliente conectado para alertas SSN."}));
+            };
+
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                if (data.error) {
+                    alert(data.error);
+                } else if (data.message) {
+                    alert(data.message);
+                } else {
+                    // Crear un contenedor para la alerta
+                    const alertaDiv = document.createElement('div');
+                    alertaDiv.classList.add('alerta');
+                    alertaDiv.classList.add(data.intensidad);
+
+                    // Formatear la fecha y hora
+                    const fechaHora = new Date(data.sismo.fecha_hora).toLocaleString('es-MX', { timeZone: 'UTC' });
+
+                    // Contenido de la alerta
+                    alertaDiv.innerHTML = `
+                        <strong>¡Alerta de Sismo!</strong><br>
+                        <strong>Magnitud:</strong> ${data.sismo.magnitud}<br>
+                        <strong>Fecha y Hora:</strong> ${fechaHora} UTC<br>
+                        <strong>Epicentro:</strong> (${data.sismo.latitud_epicentro}, ${data.sismo.longitud_epicentro})<br>
+                        <strong>Profundidad:</strong> ${data.sismo.profundidad} km<br>
+                        <strong>Intensidad:</strong> ${data.intensidad}<br>
+                        <strong>Distancia a Toluca:</strong> ${data.distancia_km.toFixed(2)} km
+                    `;
+                    
+                    // Añadir la alerta al contenedor
+                    document.getElementById('alertas').prepend(alertaDiv);
+                }
+            };
+
+            ws.onclose = function(event) {
+                console.log("Desconectado de WebSocket SSN");
+            };
+        }
+    </script>
+</body>
+</html>
