@@ -13,9 +13,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-
-
-# Inicialización de variables de estado para mantener los IDs de los terremotos ya procesados y alertados
+ Alarm
 if 'quake_ids' not in st.session_state:
     st.session_state.quake_ids = set()
 

@@ -1,0 +1,36 @@
+.header {
+    background-color: yellow;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .header h1 {
+    margin: 0;
+    color: black;
+  }
+  
+  .session-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .user-icon {
+    margin-right: 8px;
+  }
+  
+  .logout-button {
+    margin-left: 15px;
+    padding: 5px 10px;
+    background-color: #ff4d4d;
+    border: none;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .logout-button:hover {
+    background-color: #ff1a1a;
+  }
+  

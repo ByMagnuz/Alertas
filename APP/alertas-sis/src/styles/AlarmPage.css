@@ -1,0 +1,96 @@
+.alarm-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    height: calc(100vh - 80px); 
+    background-color: black;
+    color: white;
+    position: relative; 
+  }
+  
+  .alarm-content {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+  }
+  
+  .alarm-icon-container {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    margin-bottom: 20px; 
+  }
+  
+  .alarm-icon {
+    font-size: 100px;
+    color: white;
+    transition: color 0.5s;
+  }
+  
+  .alarm-icon.active {
+    color: limegreen;
+    animation: flash 1s infinite;
+  }
+  
+  @keyframes flash {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+  
+  .toggle-button {
+    padding: 10px 20px;
+    background-color: yellow;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    position: absolute; 
+    right: 20px; 
+    top: 20px; 
+  }
+  
+  .toggle-button:hover {
+    background-color: #ffd700;
+  }
+  
+  .warning {
+    margin-top: 10px; 
+    padding: 8px 16px;
+    background-color: red;
+    color: white;
+    border-radius: 5px;
+    animation: pulse 1.5s infinite; 
+    text-align: center;
+    font-size: 0.9em;
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1); 
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  /* Responsividad para pantallas pequeñas */
+  @media (max-width: 600px) {
+    .alarm-icon {
+      font-size: 80px;
+    }
+  
+    .toggle-button {
+      padding: 8px 16px;
+      font-size: 0.9em;
+    }
+  
+    .warning {
+      font-size: 0.8em;
+    }
+  }
+  
