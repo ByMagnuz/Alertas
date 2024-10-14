@@ -6,7 +6,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = (username, password) => {
     if (username === 'admin' && password === 'admin') {
-      setUser({ name: 'Usuario' });
+      setUser({ name: 'YO' });
       return { success: true };
     } else {
       return { success: false, message: 'Credenciales inválidas' };
