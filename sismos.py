@@ -13,7 +13,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
- Alarm
+
 if 'quake_ids' not in st.session_state:
     st.session_state.quake_ids = set()
 
@@ -34,7 +34,7 @@ MEXICO_BOUNDS = {
     "max_lng": -86.81    # Longitud máxima (este)
 }
 
-# Función para calcular la distancia entre dos coordenadas usando la fórmula de Haversine
+
 def haversine_distance(lat1, lon1, lat2, lon2):
     """
     Calcula la distancia entre dos puntos en la Tierra (especificados en decimal grados)
@@ -66,7 +66,7 @@ def get_time_elapsed(quake_time_ms):
     quake_time_sec = quake_time_ms / 1000
     return round((current_time - quake_time_sec) / 60, 2)
 
-# Función para obtener datos de terremotos con cache
+
 @st.cache_data(ttl=30)  # Actualización cada 30 segundos
 def fetch_earthquake_data(url):
     try:
