@@ -1,37 +1,39 @@
-import React, { useContext } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { useState } from 'react';
 import Header from './components/Header';
-import Login from './components/Login';
-import AlarmPage from './components/AlarmPage'; 
-import { AuthContext } from './context/AuthContext';
-import './App.css';
+import AlarmPage from './components/AlarmPage';
+import LoginModal from './components/LoginModal'; // Cambié esto
+import '../src/App.css';
 
-function App() {
-  const { user } = useContext(AuthContext);
+const App = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [username, setUsername] = useState('');
+
+  const handleLogin = (name) => {
+    setUsername(name);
+    setIsLoggedIn(true);
+    setShowLoginModal(false);
+  };
+
+  const handleLogout = () => {
+    setUsername('');
+    setIsLoggedIn(false);
+  };
 
   return (
-    <div className="App">
-      {user && <Header />}
-      <Routes>
-        <Route
-          path="/login"
-          element={!user ? <Login /> : <Navigate to="/" />}
-        />
-        <Route
-          path="/"
-          element={
-            user ? (
-              <AlarmPage /> 
-            ) : (
-              <Navigate to="/login" />
-            )
-          }
-        />
-        {/* Ruta por defecto */}
-        <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
+    <div className="app-container">
+      <Header 
+        isLoggedIn={isLoggedIn} 
+        onLogin={() => setShowLoginModal(true)} 
+        username={username}
+        onLogout={handleLogout} 
+      />
+      {showLoginModal && <LoginModal onLogin={handleLogin} />} {/* Usar el nombre correcto */}
+      <div className="content-container">
+        <AlarmPage />
+      </div>
     </div>
   );
-}
+};
 
 export default App;

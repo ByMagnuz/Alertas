@@ -1,0 +1,39 @@
+import React, { useState } from 'react';
+import '../styles/Login.css';
+
+const LoginModal = ({ onLogin }) => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState(''); 
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onLogin(username); 
+  };
+
+  return (
+    <div className="modal-overlay">
+      <div className="modal-content">
+        <h2>Acceso a usuarios</h2>
+        <form onSubmit={handleSubmit}>
+          <input 
+            type="text" 
+            placeholder="Usuario" 
+            value={username} 
+            onChange={(e) => setUsername(e.target.value)} 
+            required
+          />
+          <input 
+            type="password" 
+            placeholder="Contraseña" 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit" className="login-button">Ingresar</button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default LoginModal;
