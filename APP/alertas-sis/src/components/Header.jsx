@@ -1,32 +1,63 @@
-import React from 'react';
-import { CiLogin, CiLogout } from 'react-icons/ci'; // Importar los iconos
+import React, { useState, useEffect, useRef } from 'react';
+import { CiLogin, CiLogout } from 'react-icons/ci'; 
+import { TiThMenu } from 'react-icons/ti'; 
 import '../styles/Header.css';
+import logo from '../assets/LaModernaLogoTransp.png';
+import DropdownMenu from './DropdownMenu'; 
 
 const Header = ({ isLoggedIn, username, onLogin, onLogout }) => {
+  const [showMenu, setShowMenu] = useState(false);
+  const menuRef = useRef(null); 
+
+
+  const toggleMenu = () => {
+    setShowMenu(!showMenu);
+  };
+
+  
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setShowMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuRef]);
+
   return (
     <header className="header">
-      <div className="logo">
-      </div>
-
-      <div className="header-image-container">
+      <div className="logo-container">
         <img 
-          src= "Alarm-project/APP/alertas-sis/src/assets/LaModernaLogoTransp.png"
-          alt="Descripción de la imagen" 
+          src={logo} 
+          alt="Logo La Moderna" 
           className="header-image" 
         />
       </div>
 
+      <div className="title">
+        <h1>Maximna Sensación</h1>
+      </div>
+
       <div className="user-section">
         {isLoggedIn ? (
-          <div className="user-info">
-            <span>Sesión: {username}</span>
+          <>
+            <div className="user-info">
+              <span>Sesión: {username}</span>
+            </div>
             <button onClick={onLogout} className="logout-button">
-              <CiLogout size={20} /> Logout 
+              <CiLogout size={20} /> Logout
             </button>
-          </div>
+            <div ref={menuRef}> 
+              <TiThMenu size={30} className="menu-icon" onClick={toggleMenu} /> 
+              {showMenu && <DropdownMenu onOptionClick={() => setShowMenu(false)} />} 
+            </div>
+          </>
         ) : (
           <button onClick={onLogin} className="login-button">
-            <CiLogin size={20} /> Login 
+            <CiLogin size={20} /> Login
           </button>
         )}
       </div>

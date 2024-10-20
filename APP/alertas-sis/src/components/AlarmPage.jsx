@@ -11,18 +11,25 @@ const AlarmPage = () => {
 
   return (
     <div className="alarm-container">
-      <div className="alarm-content">
-        <div className="alarm-icon-container">
-          <RiAlarmWarningFill className={`alarm-icon ${isActive ? 'active' : ''}`} />
-          {!isActive && (
-            <div className="warning">
-              ⚠️ Alarma desactivada ⚠️
-            </div>
-          )}
-        </div>
+      {/* Div para el botón de encender */}
+      <div className="button-container">
         <button className="toggle-button" onClick={toggleAlarm}>
           {isActive ? 'Apagar Alarma' : 'Encender Alarma'}
         </button>
+      </div>
+
+      {/* Div para el icono de la alarma */}
+      <div className="alarm-icon-container">
+        <RiAlarmWarningFill className={`alarm-icon ${isActive ? 'active' : ''}`} />
+      </div>
+
+      {/* Div para la alerta */}
+      <div className="alert-container">
+        {!isActive && (
+          <div className="warning">
+            ⚠️ Alarma desactivada ⚠️
+          </div>
+        )}
       </div>
     </div>
   );

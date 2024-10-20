@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/Login.css';
 
-const LoginModal = ({ onLogin }) => {
+const LoginModal = ({ onLogin, onClose }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState(''); 
 
@@ -13,7 +13,10 @@ const LoginModal = ({ onLogin }) => {
   return (
     <div className="modal-overlay">
       <div className="modal-content">
+        <button className="close-button" onClick={onClose}>X</button>
+        
         <h2>Acceso a usuarios</h2>
+        
         <form onSubmit={handleSubmit}>
           <input 
             type="text" 

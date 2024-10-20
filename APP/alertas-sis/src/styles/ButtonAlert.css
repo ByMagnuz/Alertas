@@ -1,0 +1,23 @@
+.button-alert-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas por fila */
+    gap: 15px; /* Más espacio entre los botones */
+    justify-items: center;
+    align-items: center;
+    width: 100%; 
+    margin-top: 10px; /* Espacio más grande desde la parte superior */
+  }
+  
+  .button-alert {
+    width: 367px; /* Incrementar tamaño de los botones */
+    height: 198px; /* Incrementar tamaño de los botones */
+    background-color: black;
+    border: 2px solid #333;
+    border-radius: 20px; /* Más redondeo en los bordes */
+    transition: border-color 0.3s;
+  }
+  
+  .button-alert:hover {
+    border-color: #f3c50c; /* Borde amarillo al pasar el cursor */
+  }
+  

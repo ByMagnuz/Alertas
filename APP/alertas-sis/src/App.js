@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import AlarmPage from './components/AlarmPage';
-import LoginModal from './components/LoginModal'; // Cambié esto
+import LoginModal from './components/LoginModal';
+import ButtonAlert from './components/ButtonAlert';
 import '../src/App.css';
 
 const App = () => {
@@ -20,17 +21,30 @@ const App = () => {
     setIsLoggedIn(false);
   };
 
+  const handleCloseModal = () => {
+    setShowLoginModal(false);
+  };
+
   return (
-    <div className="app-container">
-      <Header 
-        isLoggedIn={isLoggedIn} 
-        onLogin={() => setShowLoginModal(true)} 
-        username={username}
-        onLogout={handleLogout} 
-      />
-      {showLoginModal && <LoginModal onLogin={handleLogin} />} {/* Usar el nombre correcto */}
-      <div className="content-container">
-        <AlarmPage />
+    <div className="app-background">
+      <div className="header-container">
+        <Header 
+          isLoggedIn={isLoggedIn} 
+          onLogin={() => setShowLoginModal(true)} 
+          username={username}
+          onLogout={handleLogout} 
+        />
+      </div>
+      {showLoginModal && <LoginModal onLogin={handleLogin} onClose={handleCloseModal} />} 
+
+      <div className="app-content">
+        <div className="alarm-section">
+          <AlarmPage />
+        </div>
+
+        <div className="button-alert-section">
+          <ButtonAlert />
+        </div>
       </div>
     </div>
   );

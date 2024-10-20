@@ -1,3 +1,31 @@
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: transparent;
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  color: red;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -14,11 +42,27 @@
 .modal-content {
   background-color: #1a1a1a;
   border-radius: 15px;
-  border: 3px solid #f0b400;
+  border: 3px solid rgb(243, 197, 12);
   padding: 30px;
   width: 400px;
   text-align: center;
   color: white;
+  position: relative; 
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: transparent;
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  color: red;
 }
 
 h2 {
@@ -38,7 +82,7 @@ input::placeholder {
   color: #888;
 }
 
-button.login-button {
+button.login-button, .menu-option {
   background-color: black;
   color: white;
   border: none;
@@ -49,6 +93,6 @@ button.login-button {
   transition: background-color 0.3s;
 }
 
-button.login-button:hover {
-  background-color: #d49e00;
-}
+/* .login-button:hover, .logout-button:hover {
+  background-color: #d49e00;;
+} */
