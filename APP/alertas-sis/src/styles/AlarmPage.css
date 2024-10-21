@@ -13,11 +13,15 @@
   padding-right: 20px;
 }
 
+/* Botón de encender la alarma */
 .button-container {
+  display: flex;
   position: absolute;
-  top: 0px;
-  right: -625px; /* Mueve el botón a la derecha */
+  top: 10px;
+  right: 250px; /* Ajuste para mover el botón a la derecha */
 }
+
+/* Ajustes generales de la alarma */
 .alarm-container {
   display: flex;
   flex-direction: column;
@@ -31,6 +35,7 @@
   margin-top: -45px; /* Ajustar el margen superior si es necesario */
 }
 
+/* Contenedor del ícono de la alarma */
 .alarm-icon-container {
   display: flex;
   justify-content: center;
@@ -38,26 +43,31 @@
   margin-top: -38px;
 }
 
+/* Estilo del ícono de alarma */
 .alarm-icon {
   font-size: 150px; /* Reducir el tamaño del icono */
   color: white;
   transition: color 0.5s;
 }
 
+/* Animación para cuando la alarma está activa */
 .alarm-icon.active {
   color: limegreen;
   animation: flash 1s infinite;
 }
+
 @keyframes flash {
   0% { opacity: 1; }
   50% { opacity: 0.5; }
   100% { opacity: 1; }
 }
 
+/* Contenedor de la alerta */
 .alert-container {
   margin-top: -5px; /* Ajuste para acercar más la alerta */
 }
 
+/* Estilos de la advertencia */
 .warning {
   padding: 8px 16px;
   background-color: red;
@@ -80,6 +90,7 @@
   }
 }
 
+/* Botón para encender o apagar la alarma */
 .toggle-button {
   padding: 10px 20px;
   background-color: yellow;
@@ -91,4 +102,51 @@
 
 .toggle-button:hover {
   background-color: #ffd700;
+}
+
+/* Responsividad para pantallas medianas (tabletas) */
+@media (max-width: 1024px) {
+  .alarm-container {
+    height: 200px; /* Aumenta ligeramente la altura para tabletas */
+    padding: 10px; /* Menos padding para mejor ajuste */
+  }
+
+  .alarm-icon {
+    font-size: 120px; /* Reducir tamaño del ícono en tabletas */
+  }
+
+  .toggle-button {
+    padding: 8px 18px; /* Ajustar el tamaño del botón */
+    font-size: 0.9em;  /* Tamaño de fuente menor en tabletas */
+  }
+
+  .warning {
+    font-size: 0.8em; /* Tamaño de la advertencia más pequeño */
+  }
+}
+
+/* Responsividad para pantallas pequeñas (móviles) */
+@media (max-width: 600px) {
+  .alarm-container {
+    height: auto; /* Dejar que el contenedor se ajuste automáticamente */
+    padding: 5px; /* Reducir el padding para móviles */
+  }
+
+  .alarm-icon {
+    font-size: 90px; /* Reducir más el ícono para móviles */
+  }
+
+  .toggle-button {
+    padding: 6px 16px; /* Reducir el tamaño del botón */
+    font-size: 0.8em;  /* Fuente más pequeña */
+  }
+
+  .warning {
+    font-size: 0.7em; /* Fuente más pequeña para la advertencia */
+  }
+  
+  .button-container {
+    right: 10px; /* Ajustar posición del botón para pantallas pequeñas */
+    top: 10px;
+  }
 }

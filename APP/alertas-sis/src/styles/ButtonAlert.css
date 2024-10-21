@@ -1,23 +1,108 @@
 .button-alert-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columnas por fila */
-    gap: 15px; /* Más espacio entre los botones */
-    justify-items: center;
-    align-items: center;
-    width: 100%; 
-    margin-top: 10px; /* Espacio más grande desde la parte superior */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas por fila en pantallas grandes */
+  gap: 15px;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.button-alert {
+  width: 367px; /* Ajustar el tamaño según sea necesario */
+  height: 198px;
+  background-color: black;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #333;
+  border-radius: 20px;
+  position: relative;
+  transition: border-color 0.3s;
+}
+
+.button-alert:hover {
+  border-color: #f3c50c; /* Borde amarillo al pasar el cursor */
+}
+
+.power-icon {
+  font-size: 50px;
+  color: white;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Modal que se abre con la imagen de fondo */
+.modal-content2 {
+  width: 600px;
+  height: 350px; 
+  background-size: cover; 
+  background-position: center; 
+  border-radius: 15px;
+  border: 3px solid rgb(243, 197, 12); 
+  position: relative;
+}
+
+.modal-overlay2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Media queries para pantallas medianas */
+@media (max-width: 1366px) {
+  .button-alert-container {
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px;
   }
-  
+}
+
+/* Media queries para pantallas pequeñas */
+@media (max-width: 768px) {
+  .button-alert-container {
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px; 
+  }
+
   .button-alert {
-    width: 367px; /* Incrementar tamaño de los botones */
-    height: 198px; /* Incrementar tamaño de los botones */
-    background-color: black;
-    border: 2px solid #333;
-    border-radius: 20px; /* Más redondeo en los bordes */
-    transition: border-color 0.3s;
+    width: 300px; 
+    height: 160px; 
   }
-  
-  .button-alert:hover {
-    border-color: #f3c50c; /* Borde amarillo al pasar el cursor */
+
+  .power-icon {
+    font-size: 40px; 
   }
-  
+
+  .modal-content2 {
+    width: 300px; 
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .button-alert-container {
+    grid-template-columns: 1fr; 
+  }
+
+  .button-alert {
+    width: 100%; 
+    height: 120px; 
+  }
+
+  .power-icon {
+    font-size: 30px; 
+  }
+
+  .modal-content2 {
+    width: 100%; /* Que el modal ocupe el ancho completo */
+    height: 120px; 
+  }
+}
