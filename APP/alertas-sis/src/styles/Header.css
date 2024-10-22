@@ -3,12 +3,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  background-color: rgb(243, 197, 12); 
-  border-radius: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  margin: 10px;
-  height: 50px;
+  padding: 1.25em; /* Ajuste relativo */
+  background-color: rgb(243, 197, 12);
+  border-radius: 1em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  margin: 0.5em;
+  height: auto; /* Altura automática para adaptarse al contenido */
 }
 
 .logo-container {
@@ -17,16 +17,16 @@
 }
 
 .header-image {
-  max-width: 300px;
+  max-width: 20vw; /* Escala con el ancho de la vista */
   height: auto;
-  margin-right: 10px;
+  margin-right: 1em;
 }
 
 .title {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 24px;
+  font-size: 2vw; /* Escala basada en el ancho del viewport */
   color: #000;
   margin: 0;
   text-align: center;
@@ -38,30 +38,32 @@
 }
 
 .user-info {
-  border: 2px solid black; 
-  padding: 5px 10px;
-  border-radius: 5px;
-  margin-right: 10px;
+  border: 2px solid black;
+  padding: 0.3em 0.5em;
+  border-radius: 0.3em;
+  margin-right: 0.5em;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .logout-button {
-  margin-right: 10px;
+  margin-right: 0.5em;
 }
 
 .menu-icon {
-  margin-left: 10px; 
+  margin-left: 0.5em;
+  font-size: 1.5em; /* Tamaño de fuente basado en em */
 }
 
 .login-button, .logout-button {
   background-color: black;
   color: #fff;
   border: none;
-  padding: 10px 20px;
+  padding: 0.5em 1em;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 0.3em;
+  font-size: 1.2em; /* Tamaño de fuente relativo */
 }
 
 .login-button:hover, .logout-button:hover {
@@ -71,54 +73,55 @@
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {
   .header {
-    flex-direction: column; /* Coloca elementos en una columna */
-    height: auto; /* Permite que el encabezado crezca con su contenido */
+    flex-direction: column;
+    padding: 1em;
   }
 
   .header-image {
-    max-width: 200px; /* Ajusta el tamaño del logo en pantallas más pequeñas */
-    margin-bottom: 10px; /* Añade margen inferior para espaciado entre el logo y los elementos */
+    max-width: 30vw;
+    margin-bottom: 0.5em;
   }
 
   .title {
-    position: static; /* Coloca el título en su posición natural */
-    transform: none; /* Elimina la transformación */
-    margin-bottom: 10px; /* Añade espaciado */
+    position: static;
+    transform: none;
+    margin-bottom: 0.5em;
+    font-size: 4vw; /* Mayor tamaño relativo para títulos en pantallas pequeñas */
   }
 
   .user-section {
-    flex-direction: column; /* Cambia los elementos de usuario a columna */
-    align-items: flex-start; /* Alinea los elementos a la izquierda */
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .user-info {
-    margin-right: 0; /* Elimina el margen lateral en pantallas pequeñas */
-    margin-bottom: 10px; /* Añade un margen inferior */
-    width: 100%; /* Ocupa todo el ancho disponible */
+    margin-right: 0;
+    margin-bottom: 0.5em;
+    width: 100%;
     text-align: center;
   }
 
   .login-button, .logout-button {
-    width: 100%; /* Botones ocupan el ancho completo */
-    margin-bottom: 10px; /* Espaciado inferior */
+    width: 100%;
+    margin-bottom: 0.5em;
   }
 }
 
 @media (max-width: 480px) {
   .header {
-    padding: 10px; /* Reduce el padding en pantallas más pequeñas */
+    padding: 0.5em;
   }
 
   .title {
-    font-size: 18px; /* Reduce el tamaño de la fuente del título */
+    font-size: 5vw; /* Más grande en pantallas muy pequeñas */
   }
 
   .header-image {
-    max-width: 150px; /* Reduce aún más el tamaño del logo */
+    max-width: 40vw;
   }
 
   .login-button, .logout-button {
-    font-size: 14px; /* Reduce el tamaño de los botones */
-    padding: 8px 15px; /* Reduce el padding de los botones */
+    font-size: 1em; /* Más pequeño en pantallas muy pequeñas */
+    padding: 0.4em 0.8em;
   }
 }
