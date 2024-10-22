@@ -78,7 +78,6 @@ const ButtonAlert = () => {
           </div>
         </div>
       )}
-      {/* Repite el modal para los demás divs */}
       {activeDiv === 2 && (
         <div className="modal-overlay2" onClick={closeDiv}>
           <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
@@ -86,7 +85,48 @@ const ButtonAlert = () => {
           </div>
         </div>
       )}
-      {/* Más modales para los demás divs */}
+      {activeDiv === 3 && (
+        <div className="modal-overlay2" onClick={closeDiv}>
+          <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
+            <h2>Div 3</h2>
+          </div>
+        </div>
+      )}
+      {activeDiv === 4 && (
+        <div className="modal-overlay2" onClick={closeDiv}>
+          <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
+            <h2>Div 4</h2>
+          </div>
+        </div>
+      )}
+      {activeDiv === 5 && (
+        <div className="modal-overlay2" onClick={closeDiv}>
+          <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
+            <h2>Div 5</h2>
+          </div>
+        </div>
+      )}
+      {activeDiv === 6 && (
+        <div className="modal-overlay2" onClick={closeDiv}>
+          <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
+            <h2>Div 6</h2>
+          </div>
+        </div>
+      )}
+      {activeDiv === 7 && (
+        <div className="modal-overlay2" onClick={closeDiv}>
+          <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
+            <h2>Div 7</h2>
+          </div>
+        </div>
+      )}
+      {activeDiv === 8 && (
+        <div className="modal-overlay2" onClick={closeDiv}>
+          <div className="modal-content2" style={{ backgroundImage: `url(${corpo})` }}>
+            <h2>Div 8</h2>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
