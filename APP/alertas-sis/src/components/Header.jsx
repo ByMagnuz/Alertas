@@ -48,7 +48,7 @@ const Header = ({ isLoggedIn, username, onLogin, onLogout }) => {
               <span>Sesión: {username}</span>
             </div>
             <button onClick={onLogout} className="logout-button">
-              <CiLogout size={20} /> Logout
+              <CiLogout size={18} /> Logout
             </button>
             <div ref={menuRef}> 
               <TiThMenu size={30} className="menu-icon" onClick={toggleMenu} /> 
@@ -57,7 +57,7 @@ const Header = ({ isLoggedIn, username, onLogin, onLogout }) => {
           </>
         ) : (
           <button onClick={onLogin} className="login-button">
-            <CiLogin size={20} /> Login
+            <CiLogin size={18} /> Login
           </button>
         )}
       </div>

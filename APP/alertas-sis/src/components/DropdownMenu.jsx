@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/DropdownMenu.css';
 import ParameterConfigModal from './ParameterConfigModal'; 
-import EarthquakeHistoryModal from './EarthquakeHistoryModal'; 
+import EarthquakeHistoryModal from './SismosHistoryModal'; 
 import ActivationHistoryModal from './ActivationHistoryModal'; 
 
 const DropdownMenu = ({ onOptionClick }) => {

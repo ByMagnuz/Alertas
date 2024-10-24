@@ -64,7 +64,7 @@
 
 /* Contenedor de la alerta */
 .alert-container {
-  margin-top: -5px; /* Ajuste para acercar más la alerta */
+  margin-top: 0px; /* Ajuste para acercar más la alerta */
 }
 
 /* Estilos de la advertencia */
@@ -107,12 +107,13 @@
 /* Responsividad para pantallas medianas (tabletas) */
 @media (max-width: 1024px) {
   .alarm-container {
-    height: 200px; /* Aumenta ligeramente la altura para tabletas */
-    padding: 10px; /* Menos padding para mejor ajuste */
+    height: 200px; 
+    padding: 10px;
+    top: 25px;
   }
 
   .alarm-icon {
-    font-size: 120px; /* Reducir tamaño del ícono en tabletas */
+    font-size: 100px; /* Reducir tamaño del ícono en tabletas */
   }
 
   .toggle-button {
@@ -128,25 +129,27 @@
 /* Responsividad para pantallas pequeñas (móviles) */
 @media (max-width: 600px) {
   .alarm-container {
-    height: auto; /* Dejar que el contenedor se ajuste automáticamente */
-    padding: 5px; /* Reducir el padding para móviles */
+    height:  100px; /* Dejar que el contenedor se ajuste automáticamente */
+    padding: 0px; /* Reducir el padding para móviles */
+    top: 20px;
   }
 
   .alarm-icon {
-    font-size: 90px; /* Reducir más el ícono para móviles */
+    font-size: 50px; /* Reducir más el ícono para móviles */
   }
 
   .toggle-button {
-    padding: 6px 16px; /* Reducir el tamaño del botón */
-    font-size: 0.8em;  /* Fuente más pequeña */
+    padding: 3px 8px; /* Reducir el tamaño del botón */
+    font-size: 0.7em;  /* Fuente más pequeña */
   }
 
   .warning {
     font-size: 0.7em; /* Fuente más pequeña para la advertencia */
+  
   }
   
   .button-container {
-    right: 10px; /* Ajustar posición del botón para pantallas pequeñas */
-    top: 10px;
+    right: 200px; 
+    top: 25px;
   }
 }

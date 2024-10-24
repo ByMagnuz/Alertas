@@ -20,12 +20,11 @@
   z-index: 1000;
 }
 
-/* Responsivo: ajusta el ancho del menú en pantallas más pequeñas */
 @media (max-width: 600px) {
   .dropdown-menu {
-    width: 150px; /* Reduce el ancho para pantallas pequeñas */
+    width: 150px; 
     padding: 15px;
-    top: 60px; /* Ajusta la posición superior si es necesario */
+    top: 60px; 
   }
 }
 
@@ -46,7 +45,7 @@
 /* Responsivo: ajusta el tamaño del texto en pantallas pequeñas */
 @media (max-width: 600px) {
   .menu-option {
-    font-size: 14px; /* Reduce el tamaño de la fuente */
+    font-size: 14px; 
     padding: 8px;
   }
 }

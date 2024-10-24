@@ -3,12 +3,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25em; /* Ajuste relativo */
+  padding: 1.25em; 
   background-color: rgb(243, 197, 12);
   border-radius: 1em;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   margin: 0.5em;
-  height: auto; /* Altura automática para adaptarse al contenido */
+  height: fit-content; 
 }
 
 .logo-container {
@@ -17,7 +16,7 @@
 }
 
 .header-image {
-  max-width: 20vw; /* Escala con el ancho de la vista */
+  max-width: 20vw; 
   height: auto;
   margin-right: 1em;
 }
@@ -26,7 +25,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 2vw; /* Escala basada en el ancho del viewport */
+  font-size: 2vw; 
   color: #000;
   margin: 0;
   text-align: center;
@@ -53,18 +52,9 @@
 
 .menu-icon {
   margin-left: 0.5em;
-  font-size: 1.5em; /* Tamaño de fuente basado en em */
+  font-size: 1.5em; 
 }
 
-.login-button, .logout-button {
-  background-color: black;
-  color: #fff;
-  border: none;
-  padding: 0.5em 1em;
-  cursor: pointer;
-  border-radius: 0.3em;
-  font-size: 1.2em; /* Tamaño de fuente relativo */
-}
 
 .login-button:hover, .logout-button:hover {
   background-color: #333;
@@ -74,7 +64,7 @@
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
-    padding: 1em;
+    padding: 0.2em;
   }
 
   .header-image {
@@ -86,24 +76,28 @@
     position: static;
     transform: none;
     margin-bottom: 0.5em;
-    font-size: 4vw; /* Mayor tamaño relativo para títulos en pantallas pequeñas */
+    font-size: 3vw;
   }
 
   .user-section {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
   }
 
   .user-info {
-    margin-right: 0;
-    margin-bottom: 0.5em;
+    margin-right: 1;
     width: 100%;
     text-align: center;
   }
 
-  .login-button, .logout-button {
+  .login-button{
     width: 100%;
     margin-bottom: 0.5em;
+  }
+
+  .menu-icon {
+    margin-left: 0.5em;
+    font-size: 1.5em; 
   }
 }
 
@@ -113,7 +107,7 @@
   }
 
   .title {
-    font-size: 5vw; /* Más grande en pantallas muy pequeñas */
+    font-size: 5vw; 
   }
 
   .header-image {
@@ -121,7 +115,12 @@
   }
 
   .login-button, .logout-button {
-    font-size: 1em; /* Más pequeño en pantallas muy pequeñas */
+    font-size: 1em; 
     padding: 0.4em 0.8em;
+  }
+
+  .menu-icon {
+    margin-left: 0.5em;
+    font-size: 1.5em;
   }
 }

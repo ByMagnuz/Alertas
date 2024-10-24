@@ -32,7 +32,7 @@ const LoginModal = ({ onLogin, onClose }) => {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <button type="submit" className="login-button">Ingresar</button>
+          <button type="submit" className="login-buttonIN">Ingresar</button>
         </form>
       </div>
     </div>

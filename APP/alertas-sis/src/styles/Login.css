@@ -1,11 +1,11 @@
 .close-button {
   position: absolute;
-  top: 1em;
-  right: 1em;
+  top: 0em;
+  right: 0em;
   background-color: transparent;
   color: white;
   border: none;
-  font-size: 2vw; /* Tamaño relativo al ancho de la pantalla */
+  font-size: 2vw; 
   cursor: pointer;
 }
 
@@ -30,25 +30,30 @@
   background-color: #1a1a1a;
   border-radius: 15px;
   border: 3px solid rgb(243, 197, 12);
-  padding: 2em; /* Uso de em para un padding relativo */
-  width: 50vw; /* Ancho relativo al ancho de la pantalla */
-  max-width: 400px; /* Máximo ancho fijo */
+  padding: 2em; 
+  width: 50vw; 
+  max-width: 400px; 
   text-align: center;
   color: white;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 h2 {
-  margin-bottom: 1.25em;
+  margin-top: -15px;
+  margin-bottom: 1.5em; 
+  font-size: 1.8em; 
 }
 
 input {
-  width: 100%;
-  padding: 0.75em; /* Uso de em para padding */
+  width: 90%;
+  padding: 0.75em; 
   margin: 0.75em 0;
   border-radius: 8px;
   border: none;
-  font-size: 1em; /* Tamaño de fuente escalable */
+  font-size: 1em; 
 }
 
 input::placeholder {
@@ -59,24 +64,23 @@ button.login-button, .menu-option {
   background-color: black;
   color: white;
   border: none;
-  padding: 0.75em 1.5em; /* Padding relativo */
-  font-size: 1em; /* Tamaño de fuente escalable */
+  padding: 0.75em 1.5em;
+  font-size: 1em;
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
-button.login-button:hover, .menu-option:hover {
+button.login-button:hover, .menu-option:hover,.update-button:hover,.login-buttonIN:hover, .logout-button:hover {
   background-color: #d49e00;
 }
 
-/* Estilo escalable para el botón de logout y su icono */
 .logout-button {
   background-color: black;
   color: white;
   border: none;
-  padding: 0.75em 1.5em; /* Uso de em para mantener la escalabilidad */
-  font-size: 1.2em; /* Tamaño de fuente escalable */
+  padding: 0.6em 0.6em;
+  font-size: 1em; 
   cursor: pointer;
   border-radius: 5px;
   display: flex;
@@ -84,71 +88,141 @@ button.login-button:hover, .menu-option:hover {
   justify-content: center;
 }
 
-.logout-icon {
-  font-size: 1.5em; /* Escalabilidad del icono */
-  margin-right: 0.5em; /* Separación entre icono y texto */
+.login-button {
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 0.6em 0.6em; 
+  font-size: 1em; 
+  cursor: pointer;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.logout-button:hover {
+.login-buttonIN {
   background-color: #333;
+  color: #fff;
+  border: none;
+  padding: 0.6em 0.6em;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 1em; 
+}
+
+.logout-icon {
+  font-size: 1em; 
+  margin-right: 0.5em; 
+}
+
+
+.parameter-table {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr; 
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+  margin-top: 20px;
+}
+
+.parameter-header, .parameter-row {
+  display: contents;
+}
+
+.parameter-title {
+  font-size: 16px;
+  font-weight: bold;
+  width: 100%;
+}
+
+.parameter-label {
+  font-size: 16px;
+  font-weight: bold;
+  width: 100%;
+  text-align: left;
+  grid-column: 1/2; 
+  padding-right: 5px; 
+}
+
+.parameter-input {
+  width: 80px;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.update-button {
+  grid-column: 1 / -1;
+  justify-self: center; 
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #333;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
 }
 
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {
   .modal-content {
-    width: 90%; /* El modal ocupa el 90% del ancho en pantallas pequeñas */
+    width: 60%; 
     padding: 1.5em;
   }
 
   .close-button {
-    font-size: 1.5em; /* Tamaño de fuente más grande */
+    font-size: 1.5em; 
   }
 
   button.login-button, .menu-option {
-    font-size: 0.875em; /* Ajusta el tamaño de la fuente en pantallas pequeñas */
-    padding: 0.5em 1em; /* Reduce el padding de los botones */
+    font-size: 0.875em; 
+    padding: 0.5em 1em; 
   }
 
   .logout-button {
-    font-size: 1em; /* Ajuste de tamaño del texto para pantallas más pequeñas */
+    font-size: 1em; 
     padding: 0.5em 1em;
   }
 
   .logout-icon {
-    font-size: 1.2em; /* Ajusta el tamaño del ícono */
+    font-size: 1em;
   }
 }
 
 @media (max-width: 480px) {
   .modal-content {
-    width: 95%; /* El modal ocupa casi todo el ancho en pantallas muy pequeñas */
+    width: 50%; 
     padding: 1em;
   }
 
   h2 {
-    font-size: 1.5em; /* Reduce el tamaño del título */
+    font-size: 1.5em; 
   }
 
   input {
-    font-size: 0.875em; /* Reduce el tamaño de la fuente en los inputs */
-    padding: 0.5em; /* Reduce el padding de los inputs */
+    font-size: 0.875em; 
+    padding: 0.5em; 
   }
 
   button.login-button, .menu-option {
-    font-size: 0.75em; /* Reduce aún más el tamaño de los botones */
-    padding: 0.4em 0.8em; /* Reduce el padding de los botones */
-  }
-
-  .close-button {
-    font-size: 1.25em; /* Reduce aún más el tamaño del botón de cerrar */
-  }
-
-  .logout-button {
-    font-size: 0.875em; /* Ajuste de tamaño para pantallas pequeñas */
+    font-size: 0.75em;
     padding: 0.4em 0.8em;
   }
 
+  .close-button {
+    font-size: 1.25em; 
+  }
+
+  .logout-button {
+    font-size: 0.7em; 
+    padding: 0.3em 0.7em;
+  }
+
   .logout-icon {
-    font-size: 1em; /* Ajuste de tamaño para pantallas pequeñas */
+    font-size: 1em; 
   }
 }
