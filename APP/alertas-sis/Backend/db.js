@@ -1,12 +1,12 @@
 const sql = require('mssql');
 
 const dbConfig = {
-    user: "Administrador",
-    password: 'Magnus1',
-    server: "192.168.1.69",
-    database: 'Alarmas',
+    user: "usr_alarm_testings",
+    password: 'MaximaSensacion@',
+    server: "192.168.10.58",
+    database: 'Sistema_Alarma',
     options: {
-        encrypt: true, // para SSL
+        encrypt: false, // para SSL
         trustServerCertificate: true, // por si no tiene SSL
     },
 };

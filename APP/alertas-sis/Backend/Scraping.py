@@ -11,7 +11,7 @@ def obtener_sismos():
     tabla_sismos = soup.find('table', {'id': 'sismos'})  
     sismos = []
 
-    for fila in tabla_sismos.find_all('tr')[1:]: 
+    for fila in tabla_sismos.find_all('tr')[1:]:  
         celdas = fila.find_all('td')
         if celdas:
             sismo = {

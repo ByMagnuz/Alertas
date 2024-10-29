@@ -26,13 +26,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* Cambiado a 'center' para centrar verticalmente */
-  height: 150px; /* Ajustar esta altura para reducir el tamaño general */
+  justify-content: center;
+  height: 150px;
   background-color: black;
   color: white;
   border-radius: 20px;
   position: relative;
-  margin-top: -45px; /* Ajustar el margen superior si es necesario */
+  margin-top: -45px;
 }
 
 /* Contenedor del ícono de la alarma */
@@ -45,12 +45,17 @@
 
 /* Estilo del ícono de alarma */
 .alarm-icon {
-  font-size: 150px; /* Reducir el tamaño del icono */
+  font-size: 150px;
   color: white;
   transition: color 0.5s;
 }
 
-/* Animación para cuando la alarma está activa */
+/* Estilo para la alarma encendida */
+.alarm-icon.encendida {
+  color: limegreen;
+}
+
+/* Animación para cuando la alarma está activada */
 .alarm-icon.active {
   color: limegreen;
   animation: flash 1s infinite;
@@ -64,7 +69,7 @@
 
 /* Contenedor de la alerta */
 .alert-container {
-  margin-top: 0px; /* Ajuste para acercar más la alerta */
+  margin-top: 0px;
 }
 
 /* Estilos de la advertencia */
@@ -79,15 +84,9 @@
 }
 
 @keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1); 
-  }
-  100% {
-    transform: scale(1);
-  }
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }
 
 /* Botón para encender o apagar la alarma */
@@ -107,49 +106,48 @@
 /* Responsividad para pantallas medianas (tabletas) */
 @media (max-width: 1024px) {
   .alarm-container {
-    height: 200px; 
+    height: 200px;
     padding: 10px;
     top: 25px;
   }
 
   .alarm-icon {
-    font-size: 100px; /* Reducir tamaño del ícono en tabletas */
+    font-size: 100px;
   }
 
   .toggle-button {
-    padding: 8px 18px; /* Ajustar el tamaño del botón */
-    font-size: 0.9em;  /* Tamaño de fuente menor en tabletas */
+    padding: 8px 18px;
+    font-size: 0.9em;
   }
 
   .warning {
-    font-size: 0.8em; /* Tamaño de la advertencia más pequeño */
+    font-size: 0.8em;
   }
 }
 
 /* Responsividad para pantallas pequeñas (móviles) */
 @media (max-width: 600px) {
   .alarm-container {
-    height:  100px; /* Dejar que el contenedor se ajuste automáticamente */
-    padding: 0px; /* Reducir el padding para móviles */
+    height: 100px;
+    padding: 0px;
     top: 20px;
   }
 
   .alarm-icon {
-    font-size: 50px; /* Reducir más el ícono para móviles */
+    font-size: 50px;
   }
 
   .toggle-button {
-    padding: 3px 8px; /* Reducir el tamaño del botón */
-    font-size: 0.7em;  /* Fuente más pequeña */
+    padding: 3px 8px;
+    font-size: 0.7em;
   }
 
   .warning {
-    font-size: 0.7em; /* Fuente más pequeña para la advertencia */
-  
+    font-size: 0.7em;
   }
   
   .button-container {
-    right: 200px; 
+    right: 200px;
     top: 25px;
   }
 }

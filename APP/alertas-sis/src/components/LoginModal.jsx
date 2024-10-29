@@ -1,13 +1,29 @@
 import React, { useState } from 'react';
+import axios from 'axios'; 
 import '../styles/Login.css';
 
 const LoginModal = ({ onLogin, onClose }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState(''); 
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onLogin(username); 
+
+    try {
+      const response = await axios.post('http://localhost:5000/api/login', {
+        username,
+        password
+      });
+
+      if (response.data.success) {
+        onLogin(username);
+      } else {
+        alert(response.data.message); 
+      }
+    } catch (err) {
+      console.error('Error al iniciar sesión:', err);
+      alert('Error al iniciar sesión. Por favor, intenta de nuevo.');
+    }
   };
 
   return (

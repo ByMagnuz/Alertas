@@ -167,7 +167,6 @@ button.login-button:hover, .menu-option:hover,.update-button:hover,.login-button
   cursor: pointer;
 }
 
-
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {
   .modal-content {

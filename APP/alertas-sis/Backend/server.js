@@ -1,9 +1,17 @@
+// server.js
 const express = require('express');
 const cors = require('cors');
-const { connectDB, sql } = require('./db'); 
+const { connectDB, sql } = require('./db');
+const WebSocket = require('ws');
+const axios = require('axios'); 
 
 const app = express();
 const PORT = 5000;
+const WS_PORT = 8080; 
+
+// Temporizador para la señal de check-in
+let lastCheckInTime = Date.now();
+const CHECK_IN_INTERVAL = 5 * 60 * 1000; 
 
 // Middleware
 app.use(cors());
@@ -12,11 +20,45 @@ app.use(express.json());
 // Conectar a la base de datos
 connectDB();
 
+const wss = new WebSocket.Server({ port: WS_PORT });
+
+wss.on('connection', (ws) => {
+    console.log('Cliente WebSocket conectado');
+});
+
+const broadcast = (message) => {
+    wss.clients.forEach(client => {
+        if (client.readyState === WebSocket.OPEN) {
+            client.send(message);
+        }
+    });
+};
+// Para validad usuario existente 
+app.post('/api/login', async (req, res) => {
+    const { username, password } = req.body;
+
+    try {
+        const result = await sql.query`
+            SELECT * FROM Usuarios WHERE Nombre = ${username}
+        `;
+        if (result.recordset.length === 0) {
+            return res.status(401).json({ success: false, message: 'Usuario no encontrado' });
+        }
+        const user = result.recordset[0];
+        if (user.Password !== password) {
+            return res.status(401).json({ success: false, message: 'Contraseña incorrecta' });
+        }
+        res.status(200).json({ success: true, message: 'Inicio de sesión exitoso', user: { nombre: user.Nombre } });
+    } catch (err) {
+        console.error('Error al verificar el inicio de sesión:', err);
+        res.status(500).json({ success: false, message: 'Error del servidor' });
+    }
+});
 // Ruta para los sismos
 app.get('/api/sismos', async (req, res) => {
     try {
         const result = await sql.query`SELECT Magnitud, FechaHora, Epicentro, Profundidad FROM Sismos ORDER BY FechaHora DESC`;
-        
+
         const sismos = result.recordset.map(sismo => ({
             magnitud: sismo.Magnitud,
             fecha: new Date(sismo.FechaHora).toLocaleDateString(),
@@ -31,8 +73,7 @@ app.get('/api/sismos', async (req, res) => {
         res.status(500).send('Error al obtener los datos de sismos');
     }
 });
-
-// Ruta para las activaciones
+// Ruta para  activaciones
 app.get('/api/activaciones', async (req, res) => {
     try {
         const result = await sql.query`SELECT Nombre, Tipo, FechaHora FROM Activaciones ORDER BY FechaHora DESC`;
@@ -50,8 +91,7 @@ app.get('/api/activaciones', async (req, res) => {
         res.status(500).send('Error al obtener los datos de activaciones');
     }
 });
-
-// Ruta para los parámetros
+// Ruta para actualizar los parámetros
 app.post('/api/actualizar-parametros', async (req, res) => {
     const { magnitudes, radios } = req.body;
 
@@ -74,7 +114,51 @@ app.post('/api/actualizar-parametros', async (req, res) => {
     }
 });
 
-// Iniciar el servidor
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en http://localhost:${PORT}`);
+// Ruta para señales de "Evacuacion" o "Incendio"
+app.post('/api/esp32/alert', (req, res) => {
+    const { alertType } = req.body;
+
+    try {
+        if (alertType === 'Evacuacion' || alertType === 'Incendio') {
+            // Redirigir la señal al ESP32 inicial mediante una solicitud HTTP (cambia la IP a la del ESP32 inicial)
+            axios.post('http://<IP_DEL_ESP32_INICIAL>/activate-led', { alertType })
+                .then(response => {
+                    console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
+                    res.status(200).send(`Señal ${alertType} redirigida correctamente`);
+                })
+                .catch(error => {
+                    console.error('Error al enviar la señal al ESP32 inicial:', error);
+                    res.status(500).send('Error al redirigir la señal');
+                });
+        } else if (alertType === 'check-in') {
+            lastCheckInTime = Date.now(); // Actualizar el tiempo de check-in
+            console.log('Señal de check-in recibida');
+            res.status(200).send('Check-in recibido');
+        } else {
+            res.status(400).send('Señal no válida');
+        }
+    } catch (err) {
+        console.error('Error al procesar la señal del ESP32:', err);
+        res.status(500).send('Error al procesar la señal del ESP32');
+    }
 });
+
+// Función de la señal de check-in
+const checkInMonitor = () => {
+    const now = Date.now();
+    if (now - lastCheckInTime > CHECK_IN_INTERVAL) {
+        console.warn('No se ha recibido señal de check-in en 5 minutos');
+        broadcast(JSON.stringify({ alertType: 'Falta de comunicación con el ESP32' }));
+        lastCheckInTime = now; 
+    }
+};
+
+// Ejecutar el monitor de check-in cada minuto
+setInterval(checkInMonitor, 60 * 1000);
+
+// Iniciar el servidor HTTP
+app.listen(PORT, () => {
+    console.log(`Servidor HTTP corriendo en http://localhost:${PORT}`);
+});
+
+console.log(`Servidor WebSocket corriendo en ws://localhost:${WS_PORT}`);
