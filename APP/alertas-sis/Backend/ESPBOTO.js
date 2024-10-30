@@ -1,83 +1,68 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-// Configuración Wi-Fi
-const char* ssid = "TU_SSID";
-const char* password = "TU_PASSWORD";
+const char* ssid = "WIFI";
+const char* password = "pass";
 
-// URL del servidor Node.js
-const char* serverUrl = "http://192.168.1.100:5000/api/esp32/alert"; 
+// Dirección del servidor Node.js
+const char* serverUrl = "http://IPPPP:5000/api/esp32/alert"; 
 
-const int evacuacionPin = 12; 
-const int incendioPin = 14;   
+// Pines de los botones
+const int botonAlertamientoPin = 12;  // Cambia estos pines según tu configuración
+const int botonEvacuacionPin = 13;
 
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
 
-void sendAlert(const char* alertType) {
+  // Configurar los pines de los botones como entradas
+  pinMode(5, INPUT);
+  pinMode(6, INPUT);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Conectando al WiFi...");
+  }
+  Serial.println("Conectado al WiFi");
+}
+
+void loop() {
+  // Verificar si hay alguna señal de los botones
+  if (digitalRead(botonAlertamientoPin) == HIGH) {
+    enviarAlerta("Alertamiento");
+  } else if (digitalRead(botonEvacuacionPin) == HIGH) {
+    enviarAlerta("Evacuacion");
+  }
+
+  // Esperar un tiempo antes de revisar otra vez
+  delay(500);  
+}
+
+void enviarAlerta(String tipoAlerta) {
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
 
-  
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    // Crear el cuerpo de la solicitud en formato JSON
-    String jsonPayload = "{\"alertType\":\"" + String(alertType) + "\"}";
+ 
+    String hora = "12:30";  
+    String fecha = "2024-10-29"; 
 
-    // Realizar la petición POST y obtener la respuesta
-    int httpResponseCode = http.POST(jsonPayload);
+    String jsonData = "{\"Nombre\":\"ESP32_A\", \"Tipo\":\"" + tipoAlerta + "\", \"Hora\":\"" + hora + "\", \"Fecha\":\"" + fecha + "\"}";
+
+    int httpResponseCode = http.POST(jsonData);
 
     if (httpResponseCode > 0) {
-      Serial.print("HTTP Response code: ");
-      Serial.println(httpResponseCode);
       String response = http.getString();
-      Serial.println("Response: " + response);
+      Serial.println("Respuesta del servidor: " + response);
     } else {
-      Serial.print("Error en la petición POST: ");
-      Serial.println(httpResponseCode);
+      Serial.println("Error en la petición POST");
     }
 
     // Finalizar la conexión
     http.end();
   } else {
-    Serial.println("Error de conexión Wi-Fi");
-  }
-}
-
-void setup() {
-  // Inicializar el monitor serial
-  Serial.begin(115200);
-
-  // Configurar los pines de entrada
-  pinMode(evacuacionPin, INPUT);
-  pinMode(incendioPin, INPUT);
-
-  // Conectarse a la red Wi-Fi
-  WiFi.begin(ssid, password);
-  Serial.print("Conectando a Wi-Fi");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\nConectado a Wi-Fi");
-
-  // Enviar una señal inicial de "check-in"
-  sendAlert("check-in");
-}
-
-void loop() {
-  // Leer los pines de entrada y enviar la señal correspondiente
-  if (digitalRead(evacuacionPin) == HIGH) {
-    sendAlert("Evacuacion");
-    delay(1000); // Pequeño retardo para evitar lecturas repetidas rápidas
-  } else if (digitalRead(incendioPin) == HIGH) {
-    sendAlert("Incendio");
-    delay(1000);
-  }
-
-  // Enviar una señal de "check-in" cada 5 minutos (300000 ms)
-  static unsigned long lastCheckInTime = 0;
-  if (millis() - lastCheckInTime > 300000) {
-    sendAlert("check-in");
-    lastCheckInTime = millis();
+    Serial.println("No conectado al WiFi");
   }
 }

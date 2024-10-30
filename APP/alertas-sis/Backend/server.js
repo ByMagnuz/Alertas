@@ -114,14 +114,26 @@ app.post('/api/actualizar-parametros', async (req, res) => {
     }
 });
 
-// Ruta para señales de "Evacuacion" o "Incendio"
-app.post('/api/esp32/alert', (req, res) => {
-    const { alertType } = req.body;
+// Ruta para señales de "Alertamiento" o "Evacuación"
+app.post('/api/esp32/alert', async (req, res) => {
+    const { alertType, nombre, tipo, hora, fecha } = req.body;
 
     try {
-        if (alertType === 'Evacuacion' || alertType === 'Incendio') {
+        if (alertType === 'Alertamiento' || alertType === 'Evacuación') {
+            // Guardar la activación en la base de datos
+            try {
+                await sql.query`
+                    INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
+                    VALUES (${nombre}, ${tipo}, ${fecha + ' ' + hora})
+                `;
+                console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fecha} ${hora}`);
+            } catch (dbError) {
+                console.error('Error al guardar la activación en la base de datos:', dbError);
+                return res.status(500).send('Error al guardar la activación en la base de datos');
+            }
+
             // Redirigir la señal al ESP32 inicial mediante una solicitud HTTP (cambia la IP a la del ESP32 inicial)
-            axios.post('http://<IP_DEL_ESP32_INICIAL>/activate-led', { alertType })
+            axios.post('http://esp32-inicial.local/activate-led', { alertType })
                 .then(response => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
@@ -131,7 +143,7 @@ app.post('/api/esp32/alert', (req, res) => {
                     res.status(500).send('Error al redirigir la señal');
                 });
         } else if (alertType === 'check-in') {
-            lastCheckInTime = Date.now(); // Actualizar el tiempo de check-in
+            lastCheckInTime = Date.now(); 
             console.log('Señal de check-in recibida');
             res.status(200).send('Check-in recibido');
         } else {

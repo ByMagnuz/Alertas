@@ -2,11 +2,11 @@
 #include <HTTPClient.h>
 
 // Configuración Wi-Fi
-const char* ssid = "TU_SSID";
-const char* password = "TU_PASSWORD";
+const char* ssid = "WIFI";
+const char* password = "PASS";
 
 // URL del servidor Node.js
-const char* serverUrl = "http://192.168.1.100:5000/api/esp32/signal"; 
+const char* serverUrl = "http://IP:5000/api/esp32/signal"; 
 
 // Función para enviar una señal
 void sendSignal(const char* signalType) {
