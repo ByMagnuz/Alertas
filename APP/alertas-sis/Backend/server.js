@@ -114,6 +114,35 @@ app.post('/api/actualizar-parametros', async (req, res) => {
     }
 });
 
+// Ruta para señales de "Control Conectado", "Encendido Torreta" y "Sirena"
+app.post('/api/esp32/senal', async (req, res) => {
+    const { nombre, tipo, fecha, hora } = req.body;
+
+    try {
+        // Verificar que el tipo de señal sea válido
+        const tiposValidos = ['ControlConectado', 'EncendidoTorreta', 'Sirena'];
+        if (!tiposValidos.includes(tipo)) {
+            return res.status(400).send('Tipo de señal no válida');
+        }
+
+        // Guardar la activación en la base de datos
+        try {
+            await sql.query`
+                INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
+                VALUES (${nombre}, ${tipo}, ${fecha + ' ' + hora})
+            `;
+            console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fecha} ${hora}`);
+            res.status(200).send(`Señal ${tipo} registrada correctamente`);
+        } catch (dbError) {
+            console.error('Error al guardar la activación en la base de datos:', dbError);
+            return res.status(500).send('Error al guardar la activación en la base de datos');
+        }
+    } catch (err) {
+        console.error('Error al procesar la señal del ESP32:', err);
+        res.status(500).send('Error al procesar la señal del ESP32');
+    }
+});
+
 // Ruta para señales de "Alertamiento" o "Evacuación"
 app.post('/api/esp32/alert', async (req, res) => {
     const { alertType, nombre, tipo, hora, fecha } = req.body;
@@ -133,7 +162,7 @@ app.post('/api/esp32/alert', async (req, res) => {
             }
 
             // Redirigir la señal al ESP32 inicial mediante una solicitud HTTP (cambia la IP a la del ESP32 inicial)
-            axios.post('http://esp32-inicial.local/activate-led', { alertType })
+            axios.post('http://esp32-inicial.local/activate-sir', { alertType })
                 .then(response => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
@@ -142,7 +171,7 @@ app.post('/api/esp32/alert', async (req, res) => {
                     console.error('Error al enviar la señal al ESP32 inicial:', error);
                     res.status(500).send('Error al redirigir la señal');
                 });
-        } else if (alertType === 'check-in') {
+        } else if (alertType === 'check-in') { 
             lastCheckInTime = Date.now(); 
             console.log('Señal de check-in recibida');
             res.status(200).send('Check-in recibido');
@@ -154,7 +183,6 @@ app.post('/api/esp32/alert', async (req, res) => {
         res.status(500).send('Error al procesar la señal del ESP32');
     }
 });
-
 // Función de la señal de check-in
 const checkInMonitor = () => {
     const now = Date.now();
