@@ -132,11 +132,14 @@ app.post('/api/esp32/senal', async (req, res) => {
                 VALUES (${nombre}, ${tipo}, ${fecha + ' ' + hora})
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fecha} ${hora}`);
-            res.status(200).send(`Señal ${tipo} registrada correctamente`);
         } catch (dbError) {
             console.error('Error al guardar la activación en la base de datos:', dbError);
             return res.status(500).send('Error al guardar la activación en la base de datos');
         }
+
+        // Enviar la señal al cliente WebSocket
+        broadcast({ alertType: tipo });
+        res.status(200).send(`Señal ${tipo} registrada y enviada al cliente correctamente`);
     } catch (err) {
         console.error('Error al procesar la señal del ESP32:', err);
         res.status(500).send('Error al procesar la señal del ESP32');
@@ -145,25 +148,18 @@ app.post('/api/esp32/senal', async (req, res) => {
 
 // Ruta para señales de "Alertamiento" o "Evacuación"
 app.post('/api/esp32/alert', async (req, res) => {
-    const { alertType, nombre, tipo, hora, fecha } = req.body;
+    const { alertType, nombre, tipo, fecha, hora } = req.body;
 
     try {
         if (alertType === 'Alertamiento' || alertType === 'Evacuación') {
-            // Guardar la activación en la base de datos
-            try {
-                await sql.query`
-                    INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
-                    VALUES (${nombre}, ${tipo}, ${fecha + ' ' + hora})
-                `;
-                console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fecha} ${hora}`);
-            } catch (dbError) {
-                console.error('Error al guardar la activación en la base de datos:', dbError);
-                return res.status(500).send('Error al guardar la activación en la base de datos');
-            }
-
-            // Redirigir la señal al ESP32 inicial mediante una solicitud HTTP (cambia la IP a la del ESP32 inicial)
+            await sql.query`
+                INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
+                VALUES (${nombre}, ${tipo}, ${fecha + ' ' + hora})
+            `;
+            console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fecha} ${hora}`);
+            
             axios.post('http://esp32-inicial.local/activate-sir', { alertType })
-                .then(response => {
+                .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
                 })
@@ -171,9 +167,11 @@ app.post('/api/esp32/alert', async (req, res) => {
                     console.error('Error al enviar la señal al ESP32 inicial:', error);
                     res.status(500).send('Error al redirigir la señal');
                 });
-        } else if (alertType === 'check-in') { 
-            lastCheckInTime = Date.now(); 
-            console.log('Señal de check-in recibida');
+            
+            broadcast({ nombre, alertType });
+        } else if (alertType === 'check-in') {
+            lastCheckInTimes[nombre] = Date.now();
+            broadcast({ nombre, alertType });
             res.status(200).send('Check-in recibido');
         } else {
             res.status(400).send('Señal no válida');
@@ -183,20 +181,20 @@ app.post('/api/esp32/alert', async (req, res) => {
         res.status(500).send('Error al procesar la señal del ESP32');
     }
 });
-// Función de la señal de check-in
+
 const checkInMonitor = () => {
     const now = Date.now();
-    if (now - lastCheckInTime > CHECK_IN_INTERVAL) {
-        console.warn('No se ha recibido señal de check-in en 5 minutos');
-        broadcast(JSON.stringify({ alertType: 'Falta de comunicación con el ESP32' }));
-        lastCheckInTime = now; 
-    }
+    Object.keys(lastCheckInTimes).forEach((nombre) => {
+        if (now - lastCheckInTimes[nombre] > CHECK_IN_INTERVAL) {
+            console.warn(`No se ha recibido señal de check-in de ${nombre} en 5 minutos`);
+            broadcast({ nombre, alertType: 'no-check-in' });
+        }
+    });
 };
 
 // Ejecutar el monitor de check-in cada minuto
 setInterval(checkInMonitor, 60 * 1000);
 
-// Iniciar el servidor HTTP
 app.listen(PORT, () => {
     console.log(`Servidor HTTP corriendo en http://localhost:${PORT}`);
 });

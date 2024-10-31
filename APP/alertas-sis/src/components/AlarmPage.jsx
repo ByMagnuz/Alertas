@@ -12,44 +12,27 @@ const AlarmPage = () => {
     // Manejar la recepción de mensajes desde el servidor WebSocket
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      if (data.alarmState) {
-        setAlarmState(data.alarmState);
+
+      // Actualizar el estado de la alarma según la señal recibida
+      if (data.alertType === 'ControlConectado') {
+        setAlarmState('desactivada');
+      } else if (data.alertType === 'EncendidoTorreta') {
+        setAlarmState('encendida');
+      } else if (data.alertType === 'Sirena') {
+        setAlarmState('activada');
       }
     };
 
-    // Limpiar la conexión al desmontar el componente
+    // Cerrar el WebSocket cuando se desmonte el componente
     return () => {
       socket.close();
     };
   }, []);
 
-  // Función para alternar entre desactivada y encendida
-  const toggleAlarm = () => {
-    if (alarmState === 'desactivada') {
-      setAlarmState('encendida');
-    } else if (alarmState === 'encendida') {
-      setAlarmState('desactivada');
-    }
-  };
-
-  // Función para activar la alarma
-  const activateAlarm = () => {
-    if (alarmState === 'encendida') {
-      setAlarmState('activada');
-    }
-  };
-
   return (
     <div className="alarm-container">
-      {/* Div para el botón de encender/apagar */}
-      <div className="button-container">
-        <button className="toggle-button" onClick={toggleAlarm}>
-          {alarmState === 'desactivada' ? 'Encender Alarma' : 'Apagar Alarma'}
-        </button>
-      </div>
-
       {/* Div para el icono de la alarma */}
-      <div className="alarm-icon-container" onClick={activateAlarm}>
+      <div className="alarm-icon-container">
         <RiAlarmWarningFill className={`alarm-icon ${alarmState === 'activada' ? 'active' : alarmState === 'encendida' ? 'encendida' : ''}`} />
       </div>
 
@@ -58,6 +41,11 @@ const AlarmPage = () => {
         {alarmState === 'desactivada' && (
           <div className="warning">
             ⚠️ Alarma desactivada ⚠️
+          </div>
+        )}
+        {alarmState === 'encendida' && (
+          <div className="warning" style={{ backgroundColor: 'yellow', color: 'black' }}>
+            🔔 Alarma Encendida 🔔
           </div>
         )}
         {alarmState === 'activada' && (

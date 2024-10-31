@@ -6,7 +6,7 @@ const char* ssid = "WIFI";
 const char* password = "pass";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://IP_DE_TU_SERVIDOR:5000/api/esp32/alert"; 
+const char* serverUrl = "http://:5000/api/esp32/alert"; 
 
 // Pines de entrada
 const int controlConectadoPin = 14;  

@@ -5,7 +5,7 @@ const char* ssid = "WIFI";
 const char* password = "pass";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://IPPPP:5000/api/esp32/alert"; 
+const char* serverUrl = "http://:5000/api/esp32/alert"; 
 
 const int botonAlertamientoPin = 12; 
 const int botonEvacuacionPin = 13;
