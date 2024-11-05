@@ -10,7 +10,7 @@ const PORT = 5000;
 const WS_PORT = 8080; 
 
 // Temporizador para la señal de check-in
-let lastCheckInTime = Date.now();
+let lastCheckInTimes = {}; 
 const CHECK_IN_INTERVAL = 5 * 60 * 1000; 
 
 // Middleware
@@ -170,7 +170,7 @@ app.post('/api/esp32/alert', async (req, res) => {
             
             broadcast({ nombre, alertType });
         } else if (alertType === 'check-in') {
-            lastCheckInTimes[nombre] = Date.now();
+            lastCheckInTimes[nombre] = Date.now(); 
             broadcast({ nombre, alertType });
             res.status(200).send('Check-in recibido');
         } else {
@@ -182,6 +182,7 @@ app.post('/api/esp32/alert', async (req, res) => {
     }
 });
 
+// Función de la señal de check-in
 const checkInMonitor = () => {
     const now = Date.now();
     Object.keys(lastCheckInTimes).forEach((nombre) => {
