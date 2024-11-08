@@ -29,7 +29,7 @@ wss.on('connection', (ws) => {
 const broadcast = (message) => {
     wss.clients.forEach(client => {
         if (client.readyState === WebSocket.OPEN) {
-            client.send(message);
+            client.send(JSON.stringify(message));
         }
     });
 };
@@ -182,7 +182,9 @@ app.post('/api/esp32/alert', async (req, res) => {
     }
 });
 
-// Función de la señal de check-in
+
+
+// señal de check-in
 const checkInMonitor = () => {
     const now = Date.now();
     Object.keys(lastCheckInTimes).forEach((nombre) => {
@@ -193,7 +195,38 @@ const checkInMonitor = () => {
     });
 };
 
-// Ejecutar el monitor de check-in cada minuto
+app.post('/api/sismo-alert', async (req, res) => {
+    const {mensaje} = req.body;
+    if(mensaje) {
+        console.log("Alerta recibida:",mensaje);
+        //mandamos el mensaje al portal para visualizar los eventos
+       // broadcast({alertType: 'Alerta de Sismo', mensaje});
+
+        //res.status(200).send('Alerta recibida');
+
+    }else{
+        console.error('No se recibio mensaje de alerta');
+        //res.status(200).send('No se recibio un mensaje de alerta');
+    }
+});
+
+app.post('/api/sismos', async (req, res) => {
+    const { magnitud, fecha_hora, epicentro, profundidad, latitud_longitud } = req.body;
+
+    try {
+        await sql.query`
+            INSERT INTO Sismos (Magnitud, FechaHora, Epicentro, Profundidad, Latilong)
+            VALUES (${magnitud}, ${fecha_hora}, ${epicentro}, ${profundidad}, ${latitud_longitud})
+        `;
+        console.log(`Sismo insertado: Magnitud=${magnitud}, FechaHora=${fecha_hora}, Epicentro=${epicentro}`);
+        res.status(200).send('Sismo insertado correctamente');
+    } catch (err) {
+        console.error('Error al insertar el sismo en la base de datos:', err);
+        res.status(500).send('Error al insertar el sismo en la base de datos');
+    }
+});
+
+//check-in cada minuto
 setInterval(checkInMonitor, 60 * 1000);
 
 app.listen(PORT, () => {

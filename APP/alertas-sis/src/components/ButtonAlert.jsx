@@ -4,7 +4,7 @@ import '../styles/ButtonAlert.css';
 import corpo from '../assets/corpo.png'; 
 import specificImage1 from '../assets/corpo.png'; 
 import specificImage2 from '../assets/corpo.png'; 
-// Importa otras imágenes según los divs
+
 
 const ButtonAlert = () => {
   const [activeDiv, setActiveDiv] = useState(null); 
@@ -79,12 +79,12 @@ const ButtonAlert = () => {
       {/* Div 5 */}
       <div className="button-alert" onClick={() => openDiv(5)}>
         <CiPower className="power-icon" style={{ color: divStatus[5] === 'activado' ? 'green' : 'red' }} />
-        <span>Caseta 4</span>
+        <span>Finajil</span>
       </div>
       {/* Div 6 */}
       <div className="button-alert" onClick={() => openDiv(6)}>
         <CiPower className="power-icon" style={{ color: divStatus[6] === 'activado' ? 'green' : 'red' }} />
-        <span>Caseta 5</span>
+        <span>Laboratorio</span>
       </div>
       {/* Div 7 */}
       <div className="button-alert" onClick={() => openDiv(7)}>

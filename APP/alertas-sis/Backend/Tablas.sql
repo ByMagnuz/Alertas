@@ -36,6 +36,7 @@ CREATE TABLE Sismos (
     FechaHora DATETIME NOT NULL,
     Epicentro VARCHAR(100) NOT NULL,
     Profundidad DECIMAL(5,2),
+    Latilong VARCHAR(100) NOT NULL,
 );
 
 --Tabla Activaciones
@@ -54,6 +55,17 @@ CREATE TABLE Parametros (
     MagnitudMed DECIMAL(3,1) NOT NULL,
     RadioMed DECIMAL(5,2) NOT NULL,
     MagnitudMin DECIMAL(3,1) NOT NULL,
+    RadioMin DECIMAL(5,2) NOT NULL,
+    UNIQUE (ID)
+);
+
+CREATE TABLE Parametros (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    IntensidadMax DECIMAL(3,1) NOT NULL,
+    RadioMax DECIMAL(5,2) NOT NULL,
+    IntensidadMed DECIMAL(3,1) NOT NULL,
+    RadioMed DECIMAL(5,2) NOT NULL,
+    IntensidadMin DECIMAL(3,1) NOT NULL,
     RadioMin DECIMAL(5,2) NOT NULL,
     UNIQUE (ID)
 );
