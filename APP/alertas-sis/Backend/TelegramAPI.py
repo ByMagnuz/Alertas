@@ -4,8 +4,9 @@ import re
 
 api_id = '21764746'
 api_hash = '36f40a6200f9c8e1e1daf1d0789c0e85'
-canal = 'testings01401'
+canal = ['testings01401','Sismologico_Mx']
 server = 'http://localhost:5000/api/sismo-alert'
+server2 = 'http://localhost:5000/api/sismos'
 client = TelegramClient('session', api_id, api_hash)
 
 estados_distan = {
@@ -32,6 +33,13 @@ def enviar_alert(alerta):
         print("Alerta Enviada")
     else:
         print("Error al enviar alerta")
+
+def enviar_sismo(datos_sismo):
+    response = requests.post(server2, json=datos_sismo)
+    if response.status_code == 200:
+        print("Sismo enviado")
+    else:
+        print("Error al enviar sismo")
 
 def encontrar_estado(epicentro):
     for estado, distancia in estados_distan.items():
@@ -81,6 +89,28 @@ def verificador(mensaje_1, mensaje_2):
         else:
             print("No se encontró el epicentro en el mensaje.")
 
+
+def extraer_datos_sismo(mensaje):
+    # Expresiones regulares para extraer los datos
+    magnitud_match = re.search(r"Magnitud:\s*([\d.]+)", mensaje)
+    epicentro_match = re.search(r"Región epicentral:\s*\d+\s*KM AL [A-Z\s]+ DE\s+([^\n]+)", mensaje)
+    fecha_hora_match = re.search(r"Fecha y hora:\s*([\d\-]+,\s*[\d:]+)", mensaje)
+    lat_long_match = re.search(r"Latitud y longitud:\s*([\d\.\-]+º?),\s*([\d\.\-]+º?)", mensaje)
+    profundidad_match = re.search(r"Profundidad:\s*([\d.]+)\s*km", mensaje)
+
+    if magnitud_match and epicentro_match and fecha_hora_match and lat_long_match and profundidad_match:
+        datos_sismo = {
+            "magnitud": float(magnitud_match.group(1)),
+            "epicentro": epicentro_match.group(1).strip(),
+            "fecha_hora": fecha_hora_match.group(1),
+            "latitud_longitud": f"{lat_long_match.group(1)}, {lat_long_match.group(2)}",
+            "profundidad": float(profundidad_match.group(1))
+        }
+        enviar_sismo(datos_sismo)
+    else:
+        print("No se pudieron extraer todos los datos del mensaje.")
+
+        
 @client.on(events.NewMessage(chats=canal))
 async def handler_sismo_detectado(event):
     global mensaje_1
@@ -100,7 +130,15 @@ async def handler_tiempo_llegada(event):
         verificador(mensaje_1, mensaje)
         mensaje_1 = None 
 
-# INicio 
+@client.on(events.NewMessage(chats=canal))
+async def handler_sismos(event):
+    mensaje = event.message.message
+    if "SSN REPORTA: SISMO" in mensaje:
+        print("Mensaje de sismo detectado:", mensaje)
+        extraer_datos_sismo(mensaje)
+
+
+# Cliente
 client.start()
 print("Esperando nuevos mensajes...")
 client.run_until_disconnected()
