@@ -9,7 +9,7 @@ const app = express();
 const PORT = 5000;
 const WS_PORT = 8080; 
 
-// Temporizador para la señal de check-in
+// Tempo de señal de check-in
 let lastCheckInTimes = {}; 
 const CHECK_IN_INTERVAL = 5 * 60 * 1000; 
 
@@ -148,15 +148,16 @@ app.post('/api/esp32/senal', async (req, res) => {
 
 // Ruta para señales de "Alertamiento" o "Evacuación"
 app.post('/api/esp32/alert', async (req, res) => {
-    const { alertType, nombre, tipo, fecha, hora } = req.body;
+    const { alertType, nombre, tipo } = req.body;
+    const fechaHora = new Date();
 
     try {
         if (alertType === 'Alertamiento' || alertType === 'Evacuación') {
             await sql.query`
                 INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
-                VALUES (${nombre}, ${tipo}, ${fecha + ' ' + hora})
+                VALUES (${nombre}, ${tipo}, ${fechaHora})
             `;
-            console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fecha} ${hora}`);
+            console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
             
             axios.post('http://esp32-inicial.local/activate-sir', { alertType })
                 .then(() => {
@@ -196,27 +197,64 @@ const checkInMonitor = () => {
 };
 
 app.post('/api/sismo-alert', async (req, res) => {
-    const {mensaje} = req.body;
-    if(mensaje) {
-        console.log("Alerta recibida:",mensaje);
-        //mandamos el mensaje al portal para visualizar los eventos
+    const { mensaje } = req.body;
+       //mandamos el mensaje al portal para visualizar los eventos
        // broadcast({alertType: 'Alerta de Sismo', mensaje});
 
-        //res.status(200).send('Alerta recibida');
+    if (mensaje) {
+        console.log("Alerta recibida:", mensaje);
 
-    }else{
-        console.error('No se recibio mensaje de alerta');
-        //res.status(200).send('No se recibio un mensaje de alerta');
+        // Datos a insertar
+        const nombre = 'Sismo';
+        const tipo = 'Evacuación';
+        const fechaHora = new Date();
+
+        const query = `
+            INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
+            VALUES (?, ?, ?)
+        `;
+
+        try {
+            // Usamos Promesas para manejar la inserción de la base de datos
+            await new Promise((resolve, reject) => {
+                db.query(query, [nombre, tipo, fechaHora], (error, results) => {
+                    if (error) {
+                        reject('Error al insertar en la base de datos: ' + error);
+                    } else {
+                        console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
+                        resolve(results);
+                    }
+                });
+            });
+
+            // Enviar señal al ESP32
+            try {
+                await axios.post('http://esp32-inicial.local/activate-sir', { alertType: tipo });
+                console.log(`Señal enviada al ESP32 inicial: ${tipo}`);
+                res.status(200).send(`Señal ${tipo} redirigida correctamente`);
+            } catch (error) {
+                console.error('Error al enviar la señal al ESP32 inicial:', error);
+                res.status(500).send('Error al redirigir la señal');
+            }
+
+        } catch (error) {
+            console.error(error);
+            res.status(500).send('Error al guardar la activación en la base de datos');
+        }
+      //res.status(200).send('Alerta recibida');
+    } else {
+        console.error('No se recibió mensaje de alerta');
+        res.status(400).send('No se recibió un mensaje de alerta');
     }
 });
 
-app.post('/api/sismos', async (req, res) => {
-    const { magnitud, fecha_hora, epicentro, profundidad, latitud_longitud } = req.body;
+app.post('/api/ssnsismos', async (req, res) => {
+    const { magnitud, fecha_hora, epicentro, profundidad, latitud, longitud } = req.body;
 
     try {
         await sql.query`
-            INSERT INTO Sismos (Magnitud, FechaHora, Epicentro, Profundidad, Latilong)
-            VALUES (${magnitud}, ${fecha_hora}, ${epicentro}, ${profundidad}, ${latitud_longitud})
+            INSERT INTO Sismos (Magnitud, FechaHora, Epicentro, Profundidad, Latitud, Longitud)
+            VALUES (${magnitud}, ${fecha_hora}, ${epicentro}, ${profundidad}, ${latitud}, ${longitud})
         `;
         console.log(`Sismo insertado: Magnitud=${magnitud}, FechaHora=${fecha_hora}, Epicentro=${epicentro}`);
         res.status(200).send('Sismo insertado correctamente');
@@ -225,6 +263,7 @@ app.post('/api/sismos', async (req, res) => {
         res.status(500).send('Error al insertar el sismo en la base de datos');
     }
 });
+
 
 //check-in cada minuto
 setInterval(checkInMonitor, 60 * 1000);

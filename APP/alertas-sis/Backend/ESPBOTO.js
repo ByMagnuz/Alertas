@@ -52,10 +52,8 @@ void enviarAlerta(String tipoAlerta) {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    String hora = "12:30";  
-    String fecha = "2024-10-29"; 
-
-    String jsonData = "{\"Nombre\":\"ESP32_A\", \"Tipo\":\"" + tipoAlerta + "\", \"Hora\":\"" + hora + "\", \"Fecha\":\"" + fecha + "\"}";
+  
+    String jsonData = "{\"Nombre\":\"Prototipo\", \"Tipo\":\"" + tipoAlerta + "\"}";
 
     int httpResponseCode = http.POST(jsonData);
 

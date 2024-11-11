@@ -42,13 +42,6 @@ void setup() {
     request->send(200, "text/plain", "ActSirena activada");
   });
 
-  server.on("/deactivate-led", HTTP_POST, [](AsyncWebServerRequest *request){
-    // Desactivar la señal de salida "ActSirena"
-    digitalWrite(actSirenaPin, LOW);
-    Serial.println("Señal de salida 'ActSirena' desactivada");
-    request->send(200, "text/plain", "ActSirena desactivada");
-  });
-
   server.begin();
 }
 
@@ -73,11 +66,10 @@ void enviarAlerta(String tipoAlerta) {
     http.addHeader("Content-Type", "application/json");
 
     // Obtener la hora y fecha actual del sistema
-    String hora = "12:30";  
-    String fecha = "2024-10-29"; 
+    
 
     // Crear el JSON con los datos del ESP32 y el tipo de alerta
-    String jsonData = "{\"Nombre\":\"ESP32_Inicial\", \"Tipo\":\"" + tipoAlerta + "\", \"Hora\":\"" + hora + "\", \"Fecha\":\"" + fecha + "\"}";
+    String jsonData = "{\"Nombre\":\"ESP32_Inicial\", \"Tipo\":\"" + tipoAlerta + "\"}";
 
     int httpResponseCode = http.POST(jsonData);
 

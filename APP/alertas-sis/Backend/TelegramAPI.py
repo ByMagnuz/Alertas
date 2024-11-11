@@ -103,7 +103,8 @@ def extraer_datos_sismo(mensaje):
             "magnitud": float(magnitud_match.group(1)),
             "epicentro": epicentro_match.group(1).strip(),
             "fecha_hora": fecha_hora_match.group(1),
-            "latitud_longitud": f"{lat_long_match.group(1)}, {lat_long_match.group(2)}",
+            "latitud": lat_long_match.group(1), 
+            "longitud": lat_long_match.group(2),
             "profundidad": float(profundidad_match.group(1))
         }
         enviar_sismo(datos_sismo)
