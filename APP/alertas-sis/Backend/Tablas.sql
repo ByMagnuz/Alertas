@@ -62,12 +62,10 @@ CREATE TABLE Parametros (
 
 CREATE TABLE Parametros (
     ID INT IDENTITY(1,1) PRIMARY KEY,
-    IntensidadMax DECIMAL(3,1) NOT NULL,
-    RadioMax DECIMAL(5,2) NOT NULL,
-    IntensidadMed DECIMAL(3,1) NOT NULL,
-    RadioMed DECIMAL(5,2) NOT NULL,
-    IntensidadMin DECIMAL(3,1) NOT NULL,
-    RadioMin DECIMAL(5,2) NOT NULL,
+    Valor1 VARCHAR(50) NOT NULL,
+    Valor2 VARCHAR(50),
+    Valor3 VARCHAR(50),
+    Radio DECIMAL(5,2) NOT NULL,
     UNIQUE (ID)
 );
 

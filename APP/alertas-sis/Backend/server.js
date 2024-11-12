@@ -198,8 +198,6 @@ const checkInMonitor = () => {
 
 app.post('/api/sismo-alert', async (req, res) => {
     const { mensaje } = req.body;
-       //mandamos el mensaje al portal para visualizar los eventos
-       // broadcast({alertType: 'Alerta de Sismo', mensaje});
 
     if (mensaje) {
         console.log("Alerta recibida:", mensaje);
@@ -209,25 +207,13 @@ app.post('/api/sismo-alert', async (req, res) => {
         const tipo = 'Evacuación';
         const fechaHora = new Date();
 
-        const query = `
-            INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
-            VALUES (?, ?, ?)
-        `;
-
         try {
-            // Usamos Promesas para manejar la inserción de la base de datos
-            await new Promise((resolve, reject) => {
-                db.query(query, [nombre, tipo, fechaHora], (error, results) => {
-                    if (error) {
-                        reject('Error al insertar en la base de datos: ' + error);
-                    } else {
-                        console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
-                        resolve(results);
-                    }
-                });
-            });
+            await sql.query`
+                INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
+                VALUES (${nombre}, ${tipo}, ${fechaHora})
+            `;
+            console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
 
-            // Enviar señal al ESP32
             try {
                 await axios.post('http://esp32-inicial.local/activate-sir', { alertType: tipo });
                 console.log(`Señal enviada al ESP32 inicial: ${tipo}`);
@@ -238,10 +224,9 @@ app.post('/api/sismo-alert', async (req, res) => {
             }
 
         } catch (error) {
-            console.error(error);
+            console.error('Error al guardar la activación en la base de datos:', error);
             res.status(500).send('Error al guardar la activación en la base de datos');
         }
-      //res.status(200).send('Alerta recibida');
     } else {
         console.error('No se recibió mensaje de alerta');
         res.status(400).send('No se recibió un mensaje de alerta');

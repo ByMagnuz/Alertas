@@ -5,16 +5,15 @@
 const char* ssid = "WIFI";
 const char* password = "pass";
 
-// Dirección del servidor Node.js
-const char* serverUrl = "http://:5000/api/esp32/alert"; 
 
+const char* serverUrl = "http://192.168.71.245:5000/api/esp32/alert"; 
 // Pines de entrada
-const int controlConectadoPin = 14;  
-const int encendidoTorretaPin = 27;
-const int sirenaPin = 26;
+const int controlConectadoPin = 18;  
+const int encendidoTorretaPin = 19;
+const int sirenaPin = 21;
 
 // Pin de salida
-const int actSirenaPin = 25; 
+const int actSirenaPin = 23; 
 
 AsyncWebServer server(80); 
 
@@ -22,7 +21,6 @@ void setup() {
   Serial.begin(115200);
   WiFi.begin(ssid, password);
 
-  // Configurar los pines de entrada y salida
   pinMode(controlConectadoPin, INPUT);
   pinMode(encendidoTorretaPin, INPUT);
   pinMode(sirenaPin, INPUT);
@@ -34,9 +32,9 @@ void setup() {
   }
   Serial.println("Conectado al WiFi");
 
-  // Configurar servidor para recibir peticiones de activación de sirena
+
   server.on("/activate-sir", HTTP_POST, [](AsyncWebServerRequest *request){
-    // Activar la señal de salida "ActSirena"
+    // ActSirena
     digitalWrite(actSirenaPin, HIGH);
     Serial.println("Señal de salida 'ActSirena' activada");
     request->send(200, "text/plain", "ActSirena activada");
@@ -46,7 +44,7 @@ void setup() {
 }
 
 void loop() {
-  // Leer y enviar señales de los pines de entrada
+  
   if (digitalRead(controlConectadoPin) == HIGH) {
     enviarAlerta("ControlConectado");
   } else if (digitalRead(encendidoTorretaPin) == HIGH) {
@@ -55,7 +53,7 @@ void loop() {
     enviarAlerta("Sirena");
   }
 
-  delay(500); // Esperar un poco antes de volver a leer
+  delay(500); 
 }
 
 void enviarAlerta(String tipoAlerta) {
@@ -65,10 +63,7 @@ void enviarAlerta(String tipoAlerta) {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    // Obtener la hora y fecha actual del sistema
     
-
-    // Crear el JSON con los datos del ESP32 y el tipo de alerta
     String jsonData = "{\"Nombre\":\"ESP32_Inicial\", \"Tipo\":\"" + tipoAlerta + "\"}";
 
     int httpResponseCode = http.POST(jsonData);
@@ -80,7 +75,6 @@ void enviarAlerta(String tipoAlerta) {
       Serial.println("Error en la petición POST");
     }
 
-    // Finalizar la conexión
     http.end();
   } else {
     Serial.println("No conectado al WiFi");

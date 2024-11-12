@@ -5,7 +5,7 @@ const char* ssid = "WIFI";
 const char* password = "pass";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://:5000/api/esp32/alert"; 
+const char* serverUrl = "http://192.168.71.245:5000/api/esp32/alert"; 
 
 const int botonAlertamientoPin = 12; 
 const int botonEvacuacionPin = 13;
@@ -18,7 +18,7 @@ void setup() {
   WiFi.begin(ssid, password);
 
   // Configurar los pines de los botones como entradas
-  pinMode(botonAlertamientoPin, INPUT);
+  pinMode(botonAlertamientoPin, INPUT_PULLUP);
   pinMode(botonEvacuacionPin, INPUT);
 
   while (WiFi.status() != WL_CONNECTED) {
@@ -30,13 +30,12 @@ void setup() {
 
 void loop() {
   // Verificar si hay alguna señal de los botones
-  if (digitalRead(botonAlertamientoPin) == HIGH) {
+  if (digitalRead(botonAlertamientoPin) == LOW) {
     enviarAlerta("Alertamiento");
   } else if (digitalRead(botonEvacuacionPin) == HIGH) {
     enviarAlerta("Evacuacion");
   }
 
-  // Enviar señal de check-in cada cierto tiempo
   if (millis() - lastCheckInTime >= checkInInterval) {
     enviarCheckIn();
     lastCheckInTime = millis();
@@ -78,7 +77,7 @@ void enviarCheckIn() {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    String jsonData = "{\"Nombre\":\"ESP32_A\", \"Tipo\":\"check-in\"}";
+    String jsonData = "{\"Nombre\":\"Pruebas\", \"Tipo\":\"check-in\"}";
 
     int httpResponseCode = http.POST(jsonData);
 
