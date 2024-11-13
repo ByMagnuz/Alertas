@@ -4,10 +4,11 @@ import re
 
 api_id = '21764746'
 api_hash = '36f40a6200f9c8e1e1daf1d0789c0e85'
-canal = ['testings01401','Sismologico_Mx']
+#canal = ['testings01401','Sismologico_Mx']
+canal = 'brayanpruebas'
 server = 'http://localhost:5000/api/sismo-alert'
 server2 = 'http://localhost:5000/api/sismos'
-client = TelegramClient('session', api_id, api_hash)
+client = TelegramClient('session2', api_id, api_hash)
 
 estados_distan = {
     "Estado de México": 0,

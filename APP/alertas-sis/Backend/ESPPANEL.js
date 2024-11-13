@@ -2,11 +2,12 @@
 #include <HTTPClient.h>
 #include <ESPAsyncWebServer.h>
 
-const char* ssid = "WIFI";
-const char* password = "pass";
+const char* ssid = "INFINITUM788C";
+const char* password = "g3nMAPQyYF";
 
 
-const char* serverUrl = "http://192.168.71.245:5000/api/esp32/alert"; 
+
+const char* serverUrl = "http://192.168.1.73:5000/api/esp32/alert"; 
 // Pines de entrada
 const int controlConectadoPin = 18;  
 const int encendidoTorretaPin = 19;
@@ -45,11 +46,11 @@ void setup() {
 
 void loop() {
   
-  if (digitalRead(controlConectadoPin) == HIGH) {
+  if (digitalRead(controlConectadoPin) == LOW) {
     enviarAlerta("ControlConectado");
-  } else if (digitalRead(encendidoTorretaPin) == HIGH) {
+  } else if (digitalRead(encendidoTorretaPin) == LOW) {
     enviarAlerta("EncendidoTorreta");
-  } else if (digitalRead(sirenaPin) == HIGH) {
+  } else if (digitalRead(sirenaPin) == LOW) {
     enviarAlerta("Sirena");
   }
 

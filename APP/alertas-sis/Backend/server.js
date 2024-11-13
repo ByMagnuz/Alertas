@@ -13,6 +13,9 @@ const WS_PORT = 8080;
 let lastCheckInTimes = {}; 
 const CHECK_IN_INTERVAL = 5 * 60 * 1000; 
 
+const clients = {};
+
+
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -26,13 +29,14 @@ wss.on('connection', (ws) => {
     console.log('Cliente WebSocket conectado');
 });
 
-const broadcast = (message) => {
-    wss.clients.forEach(client => {
-        if (client.readyState === WebSocket.OPEN) {
-            client.send(JSON.stringify(message));
-        }
-    });
+ const broadcast = (message) => {
+     wss.clients.forEach(client => {
+         if (client.readyState === WebSocket.OPEN) {
+             client.send(JSON.stringify(message));
+         }
+     });
 };
+
 // Para validad usuario existente 
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
@@ -118,6 +122,7 @@ app.post('/api/actualizar-parametros', async (req, res) => {
 app.post('/api/esp32/senal', async (req, res) => {
     const { nombre, tipo, fecha, hora } = req.body;
 
+
     try {
         // Verificar que el tipo de señal sea válido
         const tiposValidos = ['ControlConectado', 'EncendidoTorreta', 'Sirena'];
@@ -146,10 +151,11 @@ app.post('/api/esp32/senal', async (req, res) => {
     }
 });
 
-// Ruta para señales de "Alertamiento" o "Evacuación"
+// Ruta para manejar alertas y señales de "check-in"
 app.post('/api/esp32/alert', async (req, res) => {
     const { alertType, nombre, tipo } = req.body;
     const fechaHora = new Date();
+    console.log(req.body);
 
     try {
         if (alertType === 'Alertamiento' || alertType === 'Evacuación') {
@@ -158,7 +164,7 @@ app.post('/api/esp32/alert', async (req, res) => {
                 VALUES (${nombre}, ${tipo}, ${fechaHora})
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
-            
+
             axios.post('http://esp32-inicial.local/activate-sir', { alertType })
                 .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
@@ -169,10 +175,11 @@ app.post('/api/esp32/alert', async (req, res) => {
                     res.status(500).send('Error al redirigir la señal');
                 });
             
+        
             broadcast({ nombre, alertType });
         } else if (alertType === 'check-in') {
-            lastCheckInTimes[nombre] = Date.now(); 
-            broadcast({ nombre, alertType });
+            lastCheckInTimes[nombre] = Date.now();
+            broadcast({ nombre, alertType: 'check-in' });
             res.status(200).send('Check-in recibido');
         } else {
             res.status(400).send('Señal no válida');
@@ -184,17 +191,18 @@ app.post('/api/esp32/alert', async (req, res) => {
 });
 
 
-
-// señal de check-in
 const checkInMonitor = () => {
     const now = Date.now();
     Object.keys(lastCheckInTimes).forEach((nombre) => {
         if (now - lastCheckInTimes[nombre] > CHECK_IN_INTERVAL) {
             console.warn(`No se ha recibido señal de check-in de ${nombre} en 5 minutos`);
-            broadcast({ nombre, alertType: 'no-check-in' });
+            broadcast({ nombre, alertType: 'no-check-in' }); 
         }
     });
 };
+
+
+setInterval(checkInMonitor, 60 * 1000);
 
 app.post('/api/sismo-alert', async (req, res) => {
     const { mensaje } = req.body;
@@ -250,8 +258,7 @@ app.post('/api/ssnsismos', async (req, res) => {
 });
 
 
-//check-in cada minuto
-setInterval(checkInMonitor, 60 * 1000);
+
 
 app.listen(PORT, () => {
     console.log(`Servidor HTTP corriendo en http://localhost:${PORT}`);

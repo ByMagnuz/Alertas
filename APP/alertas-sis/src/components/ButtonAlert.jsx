@@ -5,12 +5,11 @@ import corpo from '../assets/corpo.png';
 import specificImage1 from '../assets/corpo.png'; 
 import specificImage2 from '../assets/corpo.png'; 
 
-
 const ButtonAlert = () => {
   const [activeDiv, setActiveDiv] = useState(null); 
   const [divStatus, setDivStatus] = useState({
-    1: 'desactivado', 2: 'desactivado', 3: 'desactivado', 4: 'desactivado',
-    5: 'desactivado', 6: 'desactivado', 7: 'desactivado', 8: 'desactivado'
+    Elevador: 'desactivado', Caseta1: 'desactivado', Caseta2: 'desactivado', Caseta3: 'desactivado',
+    Finajil: 'desactivado', Laboratorio: 'desactivado', Caseta6: 'desactivado', Caseta7: 'desactivado'
   }); 
 
   useEffect(() => {
@@ -20,23 +19,28 @@ const ButtonAlert = () => {
     // Manejador de mensajes recibidos
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
+      console.log("Datos recibidos:", data); 
       const { nombre, alertType } = data;
 
-      // Activar o desactivar el div basado en el nombre del ESP32 que envía la señal
+      
       setDivStatus(prevStatus => ({
         ...prevStatus,
         [nombre]: alertType === 'check-in' ? 'activado' : 'desactivado'
       }));
     };
 
+    
+    socket.onclose = () => {
+      console.log('Conexión WebSocket cerrada');
+    };
+
     return () => {
       socket.close();
     };
   }, []);
-
-  // Función para abrir el modal con el div seleccionado
-  const openDiv = (divIndex) => {
-    setActiveDiv(divIndex);
+  
+  const openDiv = (divName) => {
+    setActiveDiv(divName);
   };
 
   // Función para cerrar el modal
@@ -45,55 +49,54 @@ const ButtonAlert = () => {
   };
 
   // Selección de imagen según el div activo
-  const getImageForDiv = (divIndex) => {
-    switch (divIndex) {
-      case 1: return specificImage1;
-      case 2: return specificImage2;
-      
+  const getImageForDiv = (divName) => {
+    switch (divName) {
+      case 'Elevador': return specificImage1;
+      case 'Caseta1': return specificImage2;
       default: return corpo; 
     }
   };
 
   return (
     <div className="button-alert-container">
-      {/* Div 1 */}
-      <div className="button-alert" onClick={() => openDiv(1)}>
-        <CiPower className="power-icon" style={{ color: divStatus[1] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Elevador */}
+      <div className="button-alert" onClick={() => openDiv('Elevador')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Elevador'] === 'activado' ? 'green' : 'red' }} />
         <span>Elevador</span>
       </div>
-      {/* Div 2 */}
-      <div className="button-alert" onClick={() => openDiv(2)}>
-        <CiPower className="power-icon" style={{ color: divStatus[2] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Caseta 1 */}
+      <div className="button-alert" onClick={() => openDiv('Caseta1')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Caseta1'] === 'activado' ? 'green' : 'red' }} />
         <span>Caseta 1</span>
       </div>
-      {/* Div 3 */}
-      <div className="button-alert" onClick={() => openDiv(3)}>
-        <CiPower className="power-icon" style={{ color: divStatus[3] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Caseta 2 */}
+      <div className="button-alert" onClick={() => openDiv('Caseta2')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Caseta2'] === 'activado' ? 'green' : 'red' }} />
         <span>Caseta 2</span>
       </div>
-      {/* Div 4 */}
-      <div className="button-alert" onClick={() => openDiv(4)}>
-        <CiPower className="power-icon" style={{ color: divStatus[4] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Caseta 3 */}
+      <div className="button-alert" onClick={() => openDiv('Caseta3')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Caseta3'] === 'activado' ? 'green' : 'red' }} />
         <span>Caseta 3</span>
       </div>
-      {/* Div 5 */}
-      <div className="button-alert" onClick={() => openDiv(5)}>
-        <CiPower className="power-icon" style={{ color: divStatus[5] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Finajil */}
+      <div className="button-alert" onClick={() => openDiv('Finajil')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Finajil'] === 'activado' ? 'green' : 'red' }} />
         <span>Finajil</span>
       </div>
-      {/* Div 6 */}
-      <div className="button-alert" onClick={() => openDiv(6)}>
-        <CiPower className="power-icon" style={{ color: divStatus[6] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Laboratorio */}
+      <div className="button-alert" onClick={() => openDiv('Laboratorio')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Laboratorio'] === 'activado' ? 'green' : 'red' }} />
         <span>Laboratorio</span>
       </div>
-      {/* Div 7 */}
-      <div className="button-alert" onClick={() => openDiv(7)}>
-        <CiPower className="power-icon" style={{ color: divStatus[7] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Caseta 6 */}
+      <div className="button-alert" onClick={() => openDiv('Caseta6')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Caseta6'] === 'activado' ? 'green' : 'red' }} />
         <span>Caseta 6</span>
       </div>
-      {/* Div 8 */}
-      <div className="button-alert" onClick={() => openDiv(8)}>
-        <CiPower className="power-icon" style={{ color: divStatus[8] === 'activado' ? 'green' : 'red' }} />
+      {/* Div Caseta 7 */}
+      <div className="button-alert" onClick={() => openDiv('Caseta7')}>
+        <CiPower className="power-icon" style={{ color: divStatus['Caseta7'] === 'activado' ? 'green' : 'red' }} />
         <span>Caseta 7</span>
       </div>
 
@@ -101,7 +104,7 @@ const ButtonAlert = () => {
       {activeDiv && (
         <div className="modal-overlay2" onClick={closeDiv}>
           <div className="modal-content2" style={{ backgroundImage: `url(${getImageForDiv(activeDiv)})` }}>
-            
+            <h2>{activeDiv}</h2>
           </div>
         </div>
       )}

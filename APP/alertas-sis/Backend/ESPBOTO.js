@@ -1,11 +1,11 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-const char* ssid = "WIFI";
-const char* password = "pass";
+const char* ssid = "INFINITUM788C";
+const char* password = "g3nMAPQyYF";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://192.168.71.245:5000/api/esp32/alert"; 
+const char* serverUrl = "http://192.168.1.73:5000/api/esp32/alert"; 
 
 const int botonAlertamientoPin = 12; 
 const int botonEvacuacionPin = 13;
@@ -19,7 +19,7 @@ void setup() {
 
   // Configurar los pines de los botones como entradas
   pinMode(botonAlertamientoPin, INPUT_PULLUP);
-  pinMode(botonEvacuacionPin, INPUT);
+  pinMode(botonEvacuacionPin, INPUT_PULLUP);
 
   while (WiFi.status() != WL_CONNECTED) {
     delay(1000);
@@ -32,7 +32,7 @@ void loop() {
   // Verificar si hay alguna señal de los botones
   if (digitalRead(botonAlertamientoPin) == LOW) {
     enviarAlerta("Alertamiento");
-  } else if (digitalRead(botonEvacuacionPin) == HIGH) {
+  } else if (digitalRead(botonEvacuacionPin) == LOW) {
     enviarAlerta("Evacuacion");
   }
 
@@ -52,7 +52,7 @@ void enviarAlerta(String tipoAlerta) {
     http.addHeader("Content-Type", "application/json");
 
   
-    String jsonData = "{\"Nombre\":\"Prototipo\", \"Tipo\":\"" + tipoAlerta + "\"}";
+     String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"Elevador\", \"tipo\":\"" + tipoAlerta + "\"}";
 
     int httpResponseCode = http.POST(jsonData);
 
@@ -77,8 +77,7 @@ void enviarCheckIn() {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    String jsonData = "{\"Nombre\":\"Pruebas\", \"Tipo\":\"check-in\"}";
-
+    String jsonData = "{\"alertType\":\"check-in\", \"nombre\":\"Elevador\", \"tipo\":\"check-in\"}";
     int httpResponseCode = http.POST(jsonData);
 
     if (httpResponseCode > 0) {

@@ -9,9 +9,10 @@ const AlarmPage = () => {
     // Conectar al servidor WebSocket
     const socket = new WebSocket('ws://localhost:8080');
 
-    // Manejar la recepción de mensajes desde el servidor WebSocket
+    
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
+      console.log("Datos recibidos:", data);
 
       // Actualizar el estado de la alarma según la señal recibida
       if (data.alertType === 'ControlConectado') {
@@ -23,7 +24,9 @@ const AlarmPage = () => {
       }
     };
 
-    // Cerrar el WebSocket cuando se desmonte el componente
+    socket.onclose = () => {
+      console.log('Conexión WebSocket cerrada');
+    };
     return () => {
       socket.close();
     };
