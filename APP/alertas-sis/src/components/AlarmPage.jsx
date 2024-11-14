@@ -47,13 +47,15 @@ const AlarmPage = () => {
           </div>
         )}
         {alarmState === 'encendida' && (
-          <div className="warning" style={{ backgroundColor: 'yellow', color: 'black' }}>
-            🔔 Alarma Encendida 🔔
-          </div>
+          // <div className="warning" style={{ backgroundColor: 'reen', color: 'black' }}>
+          //   🔔 Alarma Encendida 🔔
+          // </div>
+          <div  >
+        </div>
         )}
         {alarmState === 'activada' && (
           <div className="warning" style={{ backgroundColor: 'green', color: 'white', animation: 'pulse 1.5s infinite' }}>
-            🚨 Alarma Activada 🚨
+            🚨 Sirena Activada 🚨
           </div>
         )}
       </div>

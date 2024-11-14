@@ -38,7 +38,7 @@ const Header = ({ isLoggedIn, username, onLogin, onLogout }) => {
       </div>
 
       <div className="title">
-        <h1>Maximna Sensación</h1>
+        <h1>Maxima Sensación</h1>
       </div>
 
       <div className="user-section">

@@ -1,0 +1,104 @@
+#include <WiFi.h>
+#include <HTTPClient.h>
+#include <ESPAsyncWebServer.h>
+
+const char* ssid = "GMODERNA1";
+const char* password = "f384r208a1";
+
+const char* serverUrl = "http://192.168.71.245:5000/api/esp32/senal"; 
+// Pines de entrada
+const int controlConectadoPin = 18;  
+const int encendidoTorretaPin = 19;
+const int sirenaPin = 21;
+
+// Pin de salida
+const int actSirenaPin = 23; 
+
+AsyncWebServer server(80); 
+
+// Variables para almacenar el estado previo de cada señal
+bool prevControlConectadoState = HIGH;
+bool prevEncendidoTorretaState = HIGH;
+bool prevSirenaState = HIGH;
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+
+  pinMode(controlConectadoPin, INPUT_PULLUP);
+  pinMode(encendidoTorretaPin, INPUT_PULLUP);
+  pinMode(sirenaPin, INPUT_PULLUP);
+  pinMode(actSirenaPin, OUTPUT);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Conectando al WiFi...");
+  }
+  Serial.println("Conectado al WiFi");
+  Serial.println(WiFi.localIP());
+
+  server.on("/activate-sir", HTTP_POST, [](AsyncWebServerRequest *request){
+    digitalWrite(actSirenaPin, HIGH);
+    Serial.println("Señal de salida 'ActSirena' activada");
+
+    delay(3000);  // Activar por 3 segundos
+    digitalWrite(actSirenaPin, LOW);
+    request->send(200, "text/plain", "ActSirena activada");
+  });
+
+  server.begin();
+}
+
+void loop() {
+  // Leer el estado actual de cada pin
+  bool currentControlConectadoState = digitalRead(controlConectadoPin);
+  bool currentEncendidoTorretaState = digitalRead(encendidoTorretaPin);
+  bool currentSirenaState = digitalRead(sirenaPin);
+
+  // Verificar cambio de estado en "ControlConectado"
+  if (currentControlConectadoState == LOW && prevControlConectadoState == HIGH) {
+    enviarAlerta("ControlConectado");
+  }
+
+  // Verificar cambio de estado en "EncendidoTorreta"
+  if (currentEncendidoTorretaState == LOW && prevEncendidoTorretaState == HIGH) {
+    enviarAlerta("EncendidoTorreta");
+  }
+
+  // Verificar cambio de estado en "Sirena"
+  if (currentSirenaState == LOW && prevSirenaState == HIGH) {
+    enviarAlerta("Sirena");
+  }
+
+  // Actualizar los estados previos
+  prevControlConectadoState = currentControlConectadoState;
+  prevEncendidoTorretaState = currentEncendidoTorretaState;
+  prevSirenaState = currentSirenaState;
+
+  delay(100);  // Intervalo de lectura
+}
+
+void enviarAlerta(String tipoAlerta) {
+  if (WiFi.status() == WL_CONNECTED) {
+    HTTPClient http;
+
+    http.begin(serverUrl);
+    http.addHeader("Content-Type", "application/json");
+
+    // JSON con los datos de la alerta
+    String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"ESP32_Inicial\", \"tipo\":\"" + tipoAlerta + "\"}";
+
+    int httpResponseCode = http.POST(jsonData);
+
+    if (httpResponseCode > 0) {
+      String response = http.getString();
+      Serial.println("Respuesta del servidor: " + response);
+    } else {
+      Serial.println("Error en la petición POST");
+    }
+
+    http.end();
+  } else {
+    Serial.println("No conectado al WiFi");
+  }
+}

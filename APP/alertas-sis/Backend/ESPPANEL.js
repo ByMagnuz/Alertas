@@ -1,13 +1,12 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
-#include <ESPAsyncWebServer.h>
 
-const char* ssid = "INFINITUM788C";
-const char* password = "g3nMAPQyYF";
+const char* ssid = "GMODERNA1";
+const char* password = "f384r208a1";
 
+// Dirección del servidor Node.js
+const char* serverUrl = "http://192.168.71.245:5000/api/esp32/senal"; 
 
-
-const char* serverUrl = "http://192.168.1.73:5000/api/esp32/alert"; 
 // Pines de entrada
 const int controlConectadoPin = 18;  
 const int encendidoTorretaPin = 19;
@@ -16,15 +15,18 @@ const int sirenaPin = 21;
 // Pin de salida
 const int actSirenaPin = 23; 
 
-AsyncWebServer server(80); 
+// Variables para el control de alertas
+String activeAlert = ""; // Almacena la alerta activa
+unsigned long lastAlertTime = 0;
+const unsigned long alertInterval = 30000; // Intervalo de 30 segundos para enviar la alerta
 
 void setup() {
   Serial.begin(115200);
   WiFi.begin(ssid, password);
 
-  pinMode(controlConectadoPin, INPUT);
-  pinMode(encendidoTorretaPin, INPUT);
-  pinMode(sirenaPin, INPUT);
+  pinMode(controlConectadoPin, INPUT_PULLUP);
+  pinMode(encendidoTorretaPin, INPUT_PULLUP);
+  pinMode(sirenaPin, INPUT_PULLUP);
   pinMode(actSirenaPin, OUTPUT);
 
   while (WiFi.status() != WL_CONNECTED) {
@@ -32,29 +34,34 @@ void setup() {
     Serial.println("Conectando al WiFi...");
   }
   Serial.println("Conectado al WiFi");
-
-
-  server.on("/activate-sir", HTTP_POST, [](AsyncWebServerRequest *request){
-    // ActSirena
-    digitalWrite(actSirenaPin, HIGH);
-    Serial.println("Señal de salida 'ActSirena' activada");
-    request->send(200, "text/plain", "ActSirena activada");
-  });
-
-  server.begin();
+  Serial.println(WiFi.localIP());
 }
 
 void loop() {
-  
-  if (digitalRead(controlConectadoPin) == LOW) {
-    enviarAlerta("ControlConectado");
-  } else if (digitalRead(encendidoTorretaPin) == LOW) {
-    enviarAlerta("EncendidoTorreta");
-  } else if (digitalRead(sirenaPin) == LOW) {
-    enviarAlerta("Sirena");
+  // Verificar si se ha presionado algún botón para activar una nueva alerta
+  if (digitalRead(controlConectadoPin) == LOW && activeAlert != "ControlConectado") {
+    activeAlert = "ControlConectado";
+    lastAlertTime = 0;  // Reinicia el tiempo para enviar inmediatamente
+    Serial.println("Alerta activada: ControlConectado");
+  } 
+  else if (digitalRead(encendidoTorretaPin) == LOW && activeAlert != "EncendidoTorreta") {
+    activeAlert = "EncendidoTorreta";
+    lastAlertTime = 0;
+    Serial.println("Alerta activada: EncendidoTorreta");
+  } 
+  else if (digitalRead(sirenaPin) == LOW && activeAlert != "Sirena") {
+    activeAlert = "Sirena";
+    lastAlertTime = 0;
+    Serial.println("Alerta activada: Sirena");
   }
 
-  delay(500); 
+  // Enviar la alerta activa cada 30 segundos
+  if (!activeAlert.isEmpty() && (millis() - lastAlertTime >= alertInterval)) {
+    enviarAlerta(activeAlert);
+    lastAlertTime = millis(); // Actualizar el tiempo del último envío
+  }
+
+  delay(100); 
 }
 
 void enviarAlerta(String tipoAlerta) {
@@ -64,8 +71,7 @@ void enviarAlerta(String tipoAlerta) {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    
-    String jsonData = "{\"Nombre\":\"ESP32_Inicial\", \"Tipo\":\"" + tipoAlerta + "\"}";
+    String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"ESP32_Inicial\", \"tipo\":\"" + tipoAlerta + "\"}";
 
     int httpResponseCode = http.POST(jsonData);
 

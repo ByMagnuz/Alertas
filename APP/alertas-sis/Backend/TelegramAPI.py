@@ -1,13 +1,14 @@
 from telethon import TelegramClient, events
 import requests
 import re
+from datetime import datetime
 
 api_id = '21764746'
 api_hash = '36f40a6200f9c8e1e1daf1d0789c0e85'
-#canal = ['testings01401','Sismologico_Mx']
-canal = 'brayanpruebas'
+canal = ['testings01401','Sismologico_Mx', 'brayanpruebas' ]
+#canal = 'brayanpruebas'
 server = 'http://localhost:5000/api/sismo-alert'
-server2 = 'http://localhost:5000/api/sismos'
+server2 = 'http://localhost:5000/api/ssnsismos'
 client = TelegramClient('session2', api_id, api_hash)
 
 estados_distan = {
@@ -92,22 +93,25 @@ def verificador(mensaje_1, mensaje_2):
 
 
 def extraer_datos_sismo(mensaje):
-    # Expresiones regulares para extraer los datos
-    magnitud_match = re.search(r"Magnitud:\s*([\d.]+)", mensaje)
-    epicentro_match = re.search(r"Región epicentral:\s*\d+\s*KM AL [A-Z\s]+ DE\s+([^\n]+)", mensaje)
-    fecha_hora_match = re.search(r"Fecha y hora:\s*([\d\-]+,\s*[\d:]+)", mensaje)
-    lat_long_match = re.search(r"Latitud y longitud:\s*([\d\.\-]+º?),\s*([\d\.\-]+º?)", mensaje)
-    profundidad_match = re.search(r"Profundidad:\s*([\d.]+)\s*km", mensaje)
+    magnitud_match = re.search(r"Magnitud:\s*([\d.]+)", mensaje, re.IGNORECASE)
+    epicentro_match = re.search(r"Región epicentral:\s*\d+\s*km al [a-z\s]+ de\s+([^\n]+)", mensaje, re.IGNORECASE)
+    fecha_hora_match = re.search(r"Fecha y hora:\s*([\d\-]+,\s*[\d:]+)", mensaje, re.IGNORECASE)
+    lat_long_match = re.search(r"Latitud y longitud:\s*([\d\.\-]+)[º°]?,\s*([\d\.\-]+)[º°]?", mensaje, re.IGNORECASE)
+    profundidad_match = re.search(r"Profundidad:\s*([\d.]+)\s*km", mensaje, re.IGNORECASE)
 
     if magnitud_match and epicentro_match and fecha_hora_match and lat_long_match and profundidad_match:
+        fecha_hora = fecha_hora_match.group(1)
+        fecha_hora = datetime.strptime(fecha_hora, "%Y-%m-%d, %H:%M:%S").strftime("%Y-%m-%dT%H:%M:%S")
+        
         datos_sismo = {
             "magnitud": float(magnitud_match.group(1)),
             "epicentro": epicentro_match.group(1).strip(),
-            "fecha_hora": fecha_hora_match.group(1),
-            "latitud": lat_long_match.group(1), 
+            "fecha_hora": fecha_hora,
+            "latitud": lat_long_match.group(1),
             "longitud": lat_long_match.group(2),
             "profundidad": float(profundidad_match.group(1))
         }
+        print(datos_sismo)
         enviar_sismo(datos_sismo)
     else:
         print("No se pudieron extraer todos los datos del mensaje.")
@@ -136,7 +140,7 @@ async def handler_tiempo_llegada(event):
 async def handler_sismos(event):
     mensaje = event.message.message
     if "SSN REPORTA: SISMO" in mensaje:
-        print("Mensaje de sismo detectado:", mensaje)
+        #print("Mensaje de sismo detectado:", mensaje)
         extraer_datos_sismo(mensaje)
 
 

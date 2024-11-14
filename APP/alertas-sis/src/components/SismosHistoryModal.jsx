@@ -21,7 +21,7 @@ const SismosHistoryModal = ({ onClose }) => {
 
   return (
     <div className="modal-overlay">
-      <div className="modal-content">
+      <div className="modal-contentSIs">
         <button className="close-button" onClick={onClose}>X</button>
         <h2>Historial de Sismos</h2>
         <table>

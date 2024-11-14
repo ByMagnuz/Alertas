@@ -48,18 +48,6 @@ CREATE TABLE Activaciones (
     FechaHora DATETIME NOT NULL,
 );
 
---Tabla Parametros
-CREATE TABLE Parametros (
-    ID INT IDENTITY(1,1) PRIMARY KEY,
-    MagnitudMax DECIMAL(3,1) NOT NULL,
-    RadioMax DECIMAL(5,2) NOT NULL,
-    MagnitudMed DECIMAL(3,1) NOT NULL,
-    RadioMed DECIMAL(5,2) NOT NULL,
-    MagnitudMin DECIMAL(3,1) NOT NULL,
-    RadioMin DECIMAL(5,2) NOT NULL,
-    UNIQUE (ID)
-);
-
 CREATE TABLE Parametros (
     ID INT IDENTITY(1,1) PRIMARY KEY,
     Valor1 VARCHAR(50) NOT NULL,
