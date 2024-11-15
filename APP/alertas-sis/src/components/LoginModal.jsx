@@ -28,7 +28,7 @@ const LoginModal = ({ onLogin, onClose }) => {
 
   return (
     <div className="modal-overlay">
-      <div className="modal-content">
+      <div className="modal-content-Log">
         <button className="close-button" onClick={onClose}>X</button>
         
         <h2>Acceso a usuarios</h2>

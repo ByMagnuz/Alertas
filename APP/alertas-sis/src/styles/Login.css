@@ -32,7 +32,21 @@
   border: 3px solid rgb(243, 197, 12);
   padding: 2em; 
   width: 50vw; 
-  max-width: 400px; 
+  max-width: 460px; 
+  text-align: center;
+  color: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-content-Log {
+  background-color: #1a1a1a;
+  border-radius: 15px;
+  border: 3px solid rgb(243, 197, 12);
+  padding: 2em; 
+  width: 50vw; 
+  max-width: 380px; 
   text-align: center;
   color: white;
   position: relative;
@@ -180,6 +194,47 @@ button.login-button:hover, .menu-option:hover,.update-button:hover,.login-button
   color: white;
   cursor: pointer;
 }
+.table-container {
+  max-height: 300px;
+  overflow-y: auto; 
+  margin-top: 1em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid rgb(243, 197, 12);
+}
+
+th {
+  background-color: #333333;
+  font-weight: bold;
+  color: #f3c50c;
+}
+
+.filters {
+  display: flex;
+  gap: 1em;
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  align-items: center;
+}
+.filters select {
+  background-color: #333333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5em 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {

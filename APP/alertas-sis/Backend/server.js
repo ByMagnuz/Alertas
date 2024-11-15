@@ -81,10 +81,51 @@ app.get('/api/sismos', async (req, res) => {
         res.status(500).send('Error al obtener los datos de sismos');
     }
 });
-// Ruta para  activaciones
+// Ruta para activaciones
 app.get('/api/activaciones', async (req, res) => {
+    const { rango, nombre, tipo } = req.query;
+    let fechaFiltro;
+    if (rango === '1') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 1);
+    } else if (rango === '3') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 3);
+    } else if (rango === '6') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 6);
+    } else if (rango === '12') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 12);
+    }
+
     try {
-        const result = await sql.query`SELECT TOP 10 Nombre, Tipo, FechaHora FROM Activaciones ORDER BY FechaHora DESC`;
+        let query = 'SELECT Nombre, Tipo, FechaHora FROM Activaciones';
+        let conditions = [];
+        const request = new sql.Request();
+
+        if (fechaFiltro) {
+            conditions.push('FechaHora >= @fechaFiltro');
+            request.input('fechaFiltro', sql.DateTime, fechaFiltro);
+        }
+o
+        if (nombre) {
+            conditions.push('Nombre = @nombre');
+            request.input('nombre', sql.VarChar, nombre);
+        }
+
+        if (tipo) {
+            conditions.push('Tipo = @tipo');
+            request.input('tipo', sql.VarChar, tipo);
+        }
+
+        if (conditions.length > 0) {
+            query += ' WHERE ' + conditions.join(' AND ');
+        }
+
+        query += ' ORDER BY FechaHora DESC';
+
+        const result = await request.query(query);
 
         const activaciones = result.recordset.map(activacion => ({
             nombre: activacion.Nombre,
