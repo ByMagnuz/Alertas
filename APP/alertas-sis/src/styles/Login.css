@@ -40,6 +40,21 @@
   flex-direction: column;
   align-items: center;
 }
+.modal-contentPARA {
+  background-color: #1a1a1a;
+  border-radius: 15px;
+  border: 3px solid rgb(243, 197, 12);
+  padding: 2em; 
+  width: 30vw; 
+  max-width: 460px; 
+  text-align: center;
+  color: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .modal-content-Log {
   background-color: #1a1a1a;
   border-radius: 15px;
@@ -60,7 +75,7 @@
   border: 3px solid rgb(243, 197, 12);
   padding: 2em; 
   width: 50vw; 
-  max-width: 508px; 
+  max-width: 608px; 
   text-align: center;
   color: white;
   position: relative;
@@ -70,8 +85,8 @@
 }
 
 h2 {
-  margin-top: -15px;
-  margin-bottom: 1.5em; 
+  margin-top: -20px;
+  margin-bottom: .8em; 
   font-size: 1.8em; 
 }
 
@@ -99,7 +114,7 @@ button.login-button, .menu-option {
   transition: background-color 0.3s;
 }
 
-button.login-button:hover, .menu-option:hover,.update-button:hover,.login-buttonIN:hover, .logout-button:hover {
+button.login-button:hover, .menu-option:hover,.update-button:hover,.login-buttonIN:hover, .logout-button:hover, .ver-button:hover {
   background-color: #d49e00;
 }
 
@@ -147,11 +162,12 @@ button.login-button:hover, .menu-option:hover,.update-button:hover,.login-button
 
 .parameter-table {
   display: grid;
-  grid-template-columns: auto 1fr 1fr 1fr; 
-  gap: 10px;
+  grid-template-columns: 1fr 2fr 2fr 2fr 1fr;
+  gap: 8px;
   align-items: center;
   justify-items: center;
-  margin-top: 20px;
+  width: 100%; 
+  margin-top: 5px;
 }
 
 .parameter-header, .parameter-row {
@@ -159,27 +175,35 @@ button.login-button:hover, .menu-option:hover,.update-button:hover,.login-button
 }
 
 .parameter-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  width: 100%;
+  text-align: center;
 }
 
 .parameter-label {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  width: 100%;
-  text-align: left;
-  grid-column: 1/2; 
-  padding-right: 5px; 
+  text-align: center;
 }
 
 .parameter-input {
-  width: 80px;
-  padding: 8px;
-  border: none;
-  border-radius: 5px;
-  font-size: 14px;
+  width: 100%; 
+  padding: 4px;
+  border-radius: 8px;
+  font-size: 15px;
   text-align: center;
+  gap: 1em;
+  background-color: #1f1f1f;
+  display: flex;
+  color: white;
+}
+
+.parameter-select {
+  color: white;
+  border: white;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .update-button {
@@ -187,6 +211,17 @@ button.login-button:hover, .menu-option:hover,.update-button:hover,.login-button
   justify-self: center; 
   margin-top: 20px;
   padding: 10px 20px;
+  background-color: #333;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+.ver-button {
+  grid-column: 1 / -1;
+  justify-self: center; 
+  padding: 10px 10px;
   background-color: #333;
   border: none;
   border-radius: 5px;
@@ -295,3 +330,5 @@ th {
     font-size: 1em; 
   }
 }
+
+

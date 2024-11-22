@@ -59,12 +59,37 @@ app.post('/api/login', async (req, res) => {
     }
 });
 // Ruta para los sismos
-// Ruta para los sismos
 app.get('/api/sismos', async (req, res) => {
-    try {
-        const result = await sql.query`SELECT TOP 10 Magnitud, FechaHora, Epicentro, Profundidad FROM Sismos ORDER BY FechaHora DESC`;
+    const { rango } = req.query;
+    let fechaFiltro;
 
-        const sismos = result.recordset.map(sismo => {
+    if (rango === '1') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 1);
+    } else if (rango === '3') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 3);
+    } else if (rango === '6') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 6);
+    } else if (rango === '12') {
+        fechaFiltro = new Date();
+        fechaFiltro.setMonth(fechaFiltro.getMonth() - 12);
+    }
+
+    try {
+        let query = 'SELECT Magnitud, FechaHora, Epicentro, Profundidad FROM Sismos';
+        const request = new sql.Request();
+
+        if (fechaFiltro) {
+            query += ' WHERE FechaHora >= @fechaFiltro';
+            request.input('fechaFiltro', sql.DateTime, fechaFiltro);
+        }
+
+        query += ' ORDER BY FechaHora DESC';
+
+        const result = await request.query(query);
+        const sismos = result.recordset.map((sismo) => {
             const fechaHora = new Date(sismo.FechaHora);
             return {
                 magnitud: sismo.Magnitud,
@@ -108,7 +133,7 @@ app.get('/api/activaciones', async (req, res) => {
             conditions.push('FechaHora >= @fechaFiltro');
             request.input('fechaFiltro', sql.DateTime, fechaFiltro);
         }
-o
+
         if (nombre) {
             conditions.push('Nombre = @nombre');
             request.input('nombre', sql.VarChar, nombre);
@@ -142,26 +167,55 @@ o
 });
 // Ruta para actualizar los parámetros
 app.post('/api/actualizar-parametros', async (req, res) => {
-    const { magnitudes, radios } = req.body;
+    const { parametros } = req.body; 
 
     try {
-        await sql.query`
-            UPDATE Parametros
-            SET MagnitudMax = ${magnitudes.max}, 
-                MagnitudMed = ${magnitudes.med}, 
-                MagnitudMin = ${magnitudes.min},
-                RadioMax = ${radios.max}, 
-                RadioMed = ${radios.med}, 
-                RadioMin = ${radios.min}
-            WHERE ID = 1
-        `;
+        const pool = await sql.connect(); 
+        const transaction = new sql.Transaction(pool); 
+        await transaction.begin();
 
+        for (const parametro of parametros) {
+            const request = new sql.Request(transaction);
+            request.input('id', sql.Int, parametro.id);
+            request.input('Intensidad1', sql.VarChar, parametro.Intensidad1);
+            request.input('Intensidad2', sql.VarChar, parametro.Intensidad2);
+            request.input('Intensidad3', sql.VarChar, parametro.Intensidad3);
+            request.input('radio', sql.Decimal, parametro.radio);
+
+            await request.query(`
+                UPDATE Parametros
+                SET Intensidad1 = @Intensidad1,
+                    Intensidad2 = @Intensidad2,
+                    Intensidad3 = @Intensidad3,
+                    Radio = @radio
+                WHERE ID = @id
+            `);
+        }
+
+        await transaction.commit(); 
         res.status(200).send('Parámetros actualizados correctamente');
     } catch (err) {
         console.error('Error al actualizar los parámetros:', err);
         res.status(500).send('Error al actualizar los parámetros');
     }
 });
+// Rura para Paraemtros
+app.get('/api/parametros', async (req, res) => {
+    try {
+      const result = await sql.query('SELECT * FROM Parametros');
+      const parametros = result.recordset.map((parametro) => ({
+        id: parametro.ID,
+        Intensidad1: parametro.Intensidad1,
+        Intensidad2: parametro.Intensidad2,
+        Intensidad3: parametro.Intensidad3,
+        radio: parametro.Radio,
+      }));
+      res.json(parametros);
+    } catch (err) {
+      console.error('Error al obtener los parámetros:', err);
+      res.status(500).send('Error al obtener los parámetros');
+    }
+  });
 
 // Ruta para señales de "Control Conectado", "Encendido Torreta" y "Sirena"
 app.post('/api/esp32/senal', async (req, res) => {

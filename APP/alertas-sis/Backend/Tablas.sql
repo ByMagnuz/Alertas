@@ -45,14 +45,14 @@ CREATE TABLE Activaciones (
     ID INT IDENTITY(1,1) PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL,
     Tipo VARCHAR(50) NOT NULL,
-    FechaHora DATETIME NOT NULL,
+    FechaHora DATETIME NOT NULL,s
 );
 
 CREATE TABLE Parametros (
     ID INT IDENTITY(1,1) PRIMARY KEY,
-    Valor1 VARCHAR(50) NOT NULL,
-    Valor2 VARCHAR(50),
-    Valor3 VARCHAR(50),
+    Intensidad1 VARCHAR(50) NOT NULL,
+    Intensidad2 VARCHAR(50),
+    Intensidad3 VARCHAR(50),
     Radio DECIMAL(5,2) NOT NULL,
     UNIQUE (ID)
 );

@@ -1,52 +1,53 @@
 import React, { useState } from 'react';
-import '../styles/Login.css'; 
-import axios from 'axios'; // Necesario para realizar solicitudes HTTP
+import '../styles/Login.css';
+import axios from 'axios';
+import ParametersTableModal from './ParametersTableModal';
 
 const ParameterConfigModal = ({ onClose }) => {
-  // Estado para almacenar los valores de Magnitud y Radio
-  const [magnitudes, setMagnitudes] = useState({ max: '', med: '', min: '' });
-  const [radios, setRadios] = useState({ max: '', med: '', min: '' });
+  const [parametros, setParametros] = useState([
+    { id: 1, Intensidad1: '', Intensidad2: '', Intensidad3: '', radio: '' },
+    { id: 2, Intensidad1: '', Intensidad2: '', Intensidad3: '', radio: '' },
+    { id: 3, Intensidad1: '', Intensidad2: '', Intensidad3: '', radio: '' },
+  ]);
 
-  // Función para manejar el cambio de los inputs
-  const handleInputChange = (e, type, field) => {
-    const value = e.target.value;
-    if (type === 'magnitud') {
-      setMagnitudes((prev) => ({ ...prev, [field]: value }));
-    } else {
-      setRadios((prev) => ({ ...prev, [field]: value }));
-    }
+  const [showParametersModal, setShowParametersModal] = useState(false);
+
+  const opciones = ['Rojo', 'Amarillo', 'Azul', 'null'];
+
+  const handleInputChange = (id, field, value) => {
+    setParametros((prev) =>
+      prev.map((parametro) =>
+        parametro.id === id ? { ...parametro, [field]: value } : parametro
+      )
+    );
   };
 
-  // Función para validar los datos
   const validateInputs = () => {
-    const allValues = [
-      ...Object.values(magnitudes),
-      ...Object.values(radios),
-    ];
-
-    // Verificar si algún valor está vacío o es menor que 0
-    for (let value of allValues) {
-      if (value === '' || parseFloat(value) < 0) {
+    for (const parametro of parametros) {
+      if (
+        !parametro.Intensidad1 ||
+        !parametro.Intensidad2 ||
+        !parametro.Intensidad3 ||
+        !parametro.radio
+      ) {
         return false;
       }
     }
     return true;
   };
 
-  // Función para enviar los datos al servidor
   const handleUpdate = async () => {
     if (!validateInputs()) {
-      alert('Por favor ingrese valores positivos y no deje campos vacíos.');
+      alert('Por favor seleccione un valor para todos los campos.');
       return;
     }
 
     try {
       await axios.post('http://localhost:5000/api/actualizar-parametros', {
-        magnitudes,
-        radios,
+        parametros,
       });
       alert('Parámetros actualizados correctamente');
-      onClose(); // Cerrar el modal después de actualizar
+      onClose();
     } catch (err) {
       console.error('Error al actualizar los parámetros:', err);
       alert('Error al actualizar los parámetros');
@@ -56,78 +57,98 @@ const ParameterConfigModal = ({ onClose }) => {
   return (
     <div className="modal-overlay">
       <div className="modal-content">
-        <button className="close-button" onClick={onClose}>X</button>
+        <button className="close-button" onClick={onClose}>
+          X
+        </button>
         <h2>Configuración de Parámetros</h2>
-        
+
         <div className="parameter-table">
           <div className="parameter-header">
-            <div className="parameter-title"></div>
-            <div className="parameter-title">Máxima</div>
-            <div className="parameter-title">Media</div>
-            <div className="parameter-title">Mínima</div>
-          </div>
-          
-          {/* Fila de Magnitud */}
-          <div className="parameter-row">
-            <div className="parameter-label">Magnitud</div>
-            <input
-              type="number"
-              min="0"
-              className="parameter-input"
-              placeholder="Máx"
-              value={magnitudes.max}
-              onChange={(e) => handleInputChange(e, 'magnitud', 'max')}
-            />
-            <input
-              type="number"
-              min="0"
-              className="parameter-input"
-              placeholder="Med"
-              value={magnitudes.med}
-              onChange={(e) => handleInputChange(e, 'magnitud', 'med')}
-            />
-            <input
-              type="number"
-              min="0"
-              className="parameter-input"
-              placeholder="Mín"
-              value={magnitudes.min}
-              onChange={(e) => handleInputChange(e, 'magnitud', 'min')}
-            />
+            <div className="parameter-title">ID</div>
+            <div className="parameter-title">Intensidad1</div>
+            <div className="parameter-title">Intensidad2</div>
+            <div className="parameter-title">Intensidad3</div>
+            <div className="parameter-title">Radio</div>
           </div>
 
-          {/* Fila de Radio */}
-          <div className="parameter-row">
-            <div className="parameter-label">Radio</div>
-            <input
-              type="number"
-              min="0"
-              className="parameter-input"
-              placeholder="Máx"
-              value={radios.max}
-              onChange={(e) => handleInputChange(e, 'radio', 'max')}
-            />
-            <input
-              type="number"
-              min="0"
-              className="parameter-input"
-              placeholder="Med"
-              value={radios.med}
-              onChange={(e) => handleInputChange(e, 'radio', 'med')}
-            />
-            <input
-              type="number"
-              min="0"
-              className="parameter-input"
-              placeholder="Mín"
-              value={radios.min}
-              onChange={(e) => handleInputChange(e, 'radio', 'min')}
-            />
-          </div>
-          
-          <button className="update-button" onClick={handleUpdate}>Actualizar</button>
+          {parametros.map((parametro) => (
+            <div key={parametro.id} className="parameter-row">
+              <div className="parameter-label">{parametro.id}</div>
+
+              <select
+                value={parametro.Intensidad1}
+                onChange={(e) =>
+                  handleInputChange(parametro.id, 'Intensidad1', e.target.value)
+                }
+                className="parameter-input"
+              >
+                <option value="">Seleccionar</option>
+                {opciones.map((opcion, index) => (
+                  <option key={index} value={opcion}>
+                    {opcion}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={parametro.Intensidad2}
+                onChange={(e) =>
+                  handleInputChange(parametro.id, 'Intensidad2', e.target.value)
+                }
+                className="parameter-input"
+              >
+                <option value="">Seleccionar</option>
+                {opciones.map((opcion, index) => (
+                  <option key={index} value={opcion}>
+                    {opcion}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={parametro.Intensidad3}
+                onChange={(e) =>
+                  handleInputChange(parametro.id, 'Intensidad3', e.target.value)
+                }
+                className="parameter-input"
+              >
+                <option value="">Seleccionar</option>
+                {opciones.map((opcion, index) => (
+                  <option key={index} value={opcion}>
+                    {opcion}
+                  </option>
+                ))}
+              </select>
+
+              <input
+                type="number"
+                min="0"
+                className="parameter-input"
+                placeholder="Radio"
+                value={parametro.radio}
+                onChange={(e) =>
+                  handleInputChange(parametro.id, 'radio', e.target.value)
+                }
+              />
+            </div>
+          ))}
+
+          <button className="update-button" onClick={handleUpdate}>
+            Actualizar
+          </button>
+          <button
+            className="ver-button"
+            onClick={() => setShowParametersModal(true)}
+            style={{ position: 'absolute', bottom: '10px', right: '10px' }}
+          >
+            Ver Parámetros
+          </button>
         </div>
       </div>
+
+      {showParametersModal && (
+        <ParametersTableModal onClose={() => setShowParametersModal(false)} />
+      )}
     </div>
   );
 };

@@ -43,11 +43,11 @@ const ActivationHistoryModal = ({ onClose }) => {
 
         <div className="filters">
           <select onChange={(e) => handleRangoChange(e.target.value)} value={rango}>
-            <option value="1">1 Mes</option>
-            <option value="3">3 Meses</option>
-            <option value="6">6 Meses</option>
-            <option value="12">12 Meses</option>
             <option value="todos">Todos</option>
+            <option value="1">Último mes</option>
+            <option value="3">Últimos 3 meses</option>
+            <option value="6">Últimos 6 meses</option>
+            <option value="12">Últimos 12 meses</option>
           </select>
 
           <select onChange={handleNombreChange} value={nombreFiltro}>
