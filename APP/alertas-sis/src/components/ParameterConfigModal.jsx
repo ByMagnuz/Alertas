@@ -65,16 +65,27 @@ const ParameterConfigModal = ({ onClose }) => {
         <div className="parameter-table">
           <div className="parameter-header">
             <div className="parameter-title">ID</div>
-            <div className="parameter-title">Intensidad1</div>
-            <div className="parameter-title">Intensidad2</div>
-            <div className="parameter-title">Intensidad3</div>
-            <div className="parameter-title">Radio</div>
+            <div className="parameter-title">Radio(km)</div>
+            <div className="parameter-title">Fuerte</div>
+            <div className="parameter-title">Moderado</div>
+            <div className="parameter-title">Ligero</div>
+            
           </div>
 
           {parametros.map((parametro) => (
             <div key={parametro.id} className="parameter-row">
               <div className="parameter-label">{parametro.id}</div>
 
+              <input
+                type="number"
+                min="0"
+                className="parameter-input"
+                placeholder="Radio"
+                value={parametro.radio}
+                onChange={(e) =>
+                  handleInputChange(parametro.id, 'radio', e.target.value)
+                }
+              />
               <select
                 value={parametro.Intensidad1}
                 onChange={(e) =>
@@ -120,16 +131,7 @@ const ParameterConfigModal = ({ onClose }) => {
                 ))}
               </select>
 
-              <input
-                type="number"
-                min="0"
-                className="parameter-input"
-                placeholder="Radio"
-                value={parametro.radio}
-                onChange={(e) =>
-                  handleInputChange(parametro.id, 'radio', e.target.value)
-                }
-              />
+              
             </div>
           ))}
 
