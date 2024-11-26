@@ -165,40 +165,37 @@ app.get('/api/activaciones', async (req, res) => {
         res.status(500).send('Error al obtener los datos de activaciones');
     }
 });
-// Ruta para actualizar los parámetros
-app.post('/api/actualizar-parametros', async (req, res) => {
-    const { parametros } = req.body; 
-
+//Borrar Parametros por ID
+app.delete('/api/parametros/:id', async (req, res) => {
+    const { id } = req.params;
     try {
-        const pool = await sql.connect(); 
-        const transaction = new sql.Transaction(pool); 
-        await transaction.begin();
-
-        for (const parametro of parametros) {
-            const request = new sql.Request(transaction);
-            request.input('id', sql.Int, parametro.id);
-            request.input('Intensidad1', sql.VarChar, parametro.Intensidad1);
-            request.input('Intensidad2', sql.VarChar, parametro.Intensidad2);
-            request.input('Intensidad3', sql.VarChar, parametro.Intensidad3);
-            request.input('radio', sql.Decimal, parametro.radio);
-
-            await request.query(`
-                UPDATE Parametros
-                SET Intensidad1 = @Intensidad1,
-                    Intensidad2 = @Intensidad2,
-                    Intensidad3 = @Intensidad3,
-                    Radio = @radio
-                WHERE ID = @id
-            `);
-        }
-
-        await transaction.commit(); 
-        res.status(200).send('Parámetros actualizados correctamente');
+      await sql.query`DELETE FROM Parametros WHERE ID = ${id}`;
+      res.status(200).send('Parámetro eliminado correctamente');
     } catch (err) {
-        console.error('Error al actualizar los parámetros:', err);
-        res.status(500).send('Error al actualizar los parámetros');
+      console.error('Error al eliminar el parámetro:', err);
+      res.status(500).send('Error al eliminar el parámetro');
     }
-});
+  });
+//Antualizar Parametros
+app.put('/api/parametros/:id', async (req, res) => {
+    const { id } = req.params;
+    const { Intensidad1, Intensidad2, Intensidad3, radio } = req.body;
+  
+    try {
+      await sql.query`
+        UPDATE Parametros
+        SET Radio = ${radio}, 
+            Intensidad1 = ${Intensidad1},
+            Intensidad2 = ${Intensidad2},
+            Intensidad3 = ${Intensidad3}
+        WHERE ID = ${id}
+      `;
+      res.status(200).send('Parámetro actualizado correctamente');
+    } catch (err) {
+      console.error('Error al actualizar el parámetro:', err);
+      res.status(500).send('Error al actualizar el parámetro');
+    }
+  });
 // Rura para Paraemtros
 app.get('/api/parametros', async (req, res) => {
     try {
@@ -209,11 +206,29 @@ app.get('/api/parametros', async (req, res) => {
         Intensidad2: parametro.Intensidad2,
         Intensidad3: parametro.Intensidad3,
         radio: parametro.Radio,
+        fuerte: parametro.Intensidad1 === 'Rojo',
+        moderado: parametro.Intensidad2 === 'Amarillo',
+        ligero: parametro.Intensidad3 === 'Azul',
       }));
       res.json(parametros);
     } catch (err) {
       console.error('Error al obtener los parámetros:', err);
       res.status(500).send('Error al obtener los parámetros');
+    }
+  });
+  //Insert de parametros
+  app.post('/api/parametros/insert', async (req, res) => {
+    const { Intensidad1, Intensidad2, Intensidad3, radio } = req.body;
+  
+    try {
+      await sql.query`
+        INSERT INTO Parametros (Radio, Intensidad1, Intensidad2, Intensidad3)
+        VALUES (${radio}, ${Intensidad1}, ${Intensidad2}, ${Intensidad3})
+      `;
+      res.status(200).send('Nuevo parámetro agregado correctamente');
+    } catch (err) {
+      console.error('Error al agregar el nuevo parámetro:', err);
+      res.status(500).send('Error al agregar el nuevo parámetro');
     }
   });
 

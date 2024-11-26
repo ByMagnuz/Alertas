@@ -40,13 +40,13 @@
   flex-direction: column;
   align-items: center;
 }
-.modal-contentPARA {
+.modal-contentP {
   background-color: #1a1a1a;
   border-radius: 15px;
   border: 3px solid rgb(243, 197, 12);
   padding: 2em; 
-  width: 30vw; 
-  max-width: 460px; 
+  width: 50vw; 
+  max-width: 490px; 
   text-align: center;
   color: white;
   position: relative;
@@ -114,7 +114,7 @@ button.login-button, .menu-option {
   transition: background-color 0.3s;
 }
 
-button.login-button:hover, .menu-option:hover,.update-button:hover,.login-buttonIN:hover, .logout-button:hover, .ver-button:hover {
+button.login-button:hover, .menu-option:hover,.update-button:hover,.login-buttonIN:hover, .logout-button:hover {
   background-color: #d49e00;
 }
 
@@ -159,76 +159,6 @@ button.login-button:hover, .menu-option:hover,.update-button:hover,.login-button
   margin-right: 0.5em; 
 }
 
-
-.parameter-table {
-  display: grid;
-  grid-template-columns: 1fr 2fr 2fr 2fr 1fr;
-  gap: 8px;
-  align-items: center;
-  justify-items: center;
-  width: 100%; 
-  margin-top: 5px;
-}
-
-.parameter-header, .parameter-row {
-  display: contents;
-}
-
-.parameter-title {
-  font-size: 15px;
-  font-weight: bold;
-  text-align: center;
-}
-
-.parameter-label {
-  font-size: 15px;
-  font-weight: bold;
-  text-align: center;
-}
-
-.parameter-input {
-  width: 100%; 
-  padding: 4px;
-  border-radius: 8px;
-  font-size: 15px;
-  text-align: center;
-  gap: 1em;
-  background-color: #1f1f1f;
-  display: flex;
-  color: white;
-}
-
-.parameter-select {
-  color: white;
-  border: white;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.update-button {
-  grid-column: 1 / -1;
-  justify-self: center; 
-  margin-top: 20px;
-  padding: 10px 20px;
-  background-color: #333;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
-  color: white;
-  cursor: pointer;
-}
-.ver-button {
-  grid-column: 1 / -1;
-  justify-self: center; 
-  padding: 10px 10px;
-  background-color: #333;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
-  color: white;
-  cursor: pointer;
-}
 .table-container {
   max-height: 300px;
   overflow-y: auto; 
@@ -269,7 +199,6 @@ th {
   font-weight: bold;
   cursor: pointer;
 }
-
 
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {

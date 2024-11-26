@@ -53,7 +53,6 @@ CREATE TABLE Parametros (
     Intensidad1 VARCHAR(50) NOT NULL,
     Intensidad2 VARCHAR(50),
     Intensidad3 VARCHAR(50),
-    Radio DECIMAL(5,2) NOT NULL,
-    UNIQUE (ID)
+    Radio DECIMAL(5,2) NOT NULL
 );
 

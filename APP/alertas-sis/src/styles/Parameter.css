@@ -1,0 +1,212 @@
+/* Configuración del modal */
+.modal-contentP {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    border: 3px solid rgb(243, 197, 12);
+    padding: 2em;
+    width: 50vw;
+    max-width: 600px;
+    text-align: center;
+    color: white;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .parameter-table {
+    display: grid;
+    grid-template-columns: 0.5fr 0.5fr 1fr 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    margin-top: 15px;
+  }
+  
+  .parameter-header, .parameter-row {
+    display: contents;
+  }
+  
+  .parameter-title {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    color: rgb(243, 197, 12);
+  }
+  
+  .parameter-label {
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+  }
+  
+  .parameter-label svg {
+    font-size: 22px;
+    color: red;
+    cursor: pointer;
+  }
+  
+  .parameter-label svg:hover {
+    color: #ff4d4d;
+  }
+  
+  .add-button {
+    grid-column: 1 / 2;
+    justify-self: start;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #4caf50;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .add-button:hover {
+    background-color: #45a049;
+  }
+  
+  .parameter-input {
+    width: 90%;
+    padding: 6px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+  }
+  
+  .update-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #333;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .update-button:hover {
+    background-color: #d49e00;
+  }
+  
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 25px;
+  }
+  
+  .switch input {
+    display: none;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2c2c2c;
+    border-radius: 25px;
+    transition: 0.4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 2.5px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: 0.4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #4caf50;
+  }
+  
+  input:checked + .slider:before {
+    transform: translateX(25px);
+  }
+  
+  /* Media Queries para Responsividad */
+  
+  /* Pantallas medianas */
+  @media (max-width: 768px) {
+    .modal-contentP {
+      width: 80%;
+      padding: 1.5em;
+    }
+  
+    .parameter-table {
+      grid-template-columns: 0.2fr 0.2fr 0.6fr 0.6fr 0.6fr 0.6fr; 
+      gap: 10px;
+    }
+  
+    .parameter-title, .parameter-label {
+      font-size: 14px; /* Reducir texto */
+    }
+  
+    .add-button, .update-button {
+      padding: 10px;
+      font-size: 14px;
+    }
+  
+    .slider {
+      width: 40px;
+      height: 20px;
+    }
+  
+    .slider:before {
+      height: 18px;
+      width: 18px;
+      bottom: 1px;
+      left: 2px;
+    }
+  }
+  
+  /* Pantallas pequeñas */
+  @media (max-width: 480px) {
+    .modal-contentP {
+      width: 95%;
+      padding: 1em;
+    }
+  
+    .parameter-table {
+      grid-template-columns: 1fr 1fr; 
+      gap: 8px;
+    }
+  
+    .parameter-title, .parameter-label {
+      font-size: 12px; 
+    }
+  
+    .add-button, .update-button {
+      padding: 8px;
+      font-size: 12px;
+    }
+  
+    .slider {
+      width: 35px;
+      height: 18px;
+    }
+  
+    .slider:before {
+      height: 16px;
+      width: 16px;
+      bottom: 1px;
+      left: 2px;
+    }
+  }
+  
