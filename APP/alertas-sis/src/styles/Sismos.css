@@ -1,0 +1,59 @@
+h2 {
+    margin-top: -20px;
+    margin-bottom: .8em; 
+    font-size: 1.8em; 
+  }
+.modal-contentSIS {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    border: 3px solid rgb(243, 197, 12);
+    padding: 2em; 
+    width: 50vw; 
+    max-width: 608px; 
+    text-align: center;
+    color: white;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .table-containerSIS {
+    max-height: 300px;
+    overflow-y: auto; 
+    margin-top: 1em;
+    margin-bottom: 2em;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgb(243, 197, 12);
+  }
+  
+  th {
+    background-color: #333333;
+    font-weight: bold;
+    color: #f3c50c;
+  }
+  
+.map-star-icon {
+    font-size: 2em;
+    color: white;
+    cursor: pointer;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    border: 2px solid rgb(243, 197, 12);
+    border-radius: 30%;
+  }
+  
+  .map-star-icon:hover {
+    color: rgb(243, 197, 12)
+  }
+  
+

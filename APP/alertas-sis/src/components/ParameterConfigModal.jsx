@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/Parameter.css';
 import { BsFillXCircleFill } from 'react-icons/bs';
+import { TbMapStar } from 'react-icons/tb';
 import axios from 'axios';
+import SecondaryModal from './MapsModal'; 
 
 const ParameterConfigModal = ({ onClose }) => {
   const [parametros, setParametros] = useState([]);
+  const [showSecondaryModal, setShowMapsModal] = useState(false); 
 
-  // Fetch inicial de parámetros desde la base de datos
+
   useEffect(() => {
     const fetchParameters = async () => {
       try {
@@ -39,7 +42,7 @@ const ParameterConfigModal = ({ onClose }) => {
     const parametroToDelete = parametros.find((param) => param.id === id);
     if (!parametroToDelete.isNew) {
       try {
-        await axios.delete(`http://localhost:5000/api/parametros/${id}`);
+        await axios.delete(`http://localhost:5000/api/parametros/d/${id}`);
       } catch (err) {
         console.error('Error al eliminar el parámetro:', err);
         return;
@@ -75,14 +78,14 @@ const ParameterConfigModal = ({ onClose }) => {
           Intensidad3: param.ligero ? 'Azul' : 'null',
           radio: param.radio || '0',
         };
-  
+
         if (param.isNew) {
           await axios.post('http://localhost:5000/api/parametros/insert', updatedParam);
         } else {
           await axios.put(`http://localhost:5000/api/parametros/${param.id}`, updatedParam);
         }
       }
-  
+
       alert('Parámetros actualizados correctamente');
       onClose();
     } catch (err) {
@@ -104,9 +107,9 @@ const ParameterConfigModal = ({ onClose }) => {
             <div className="parameter-title"></div>
             <div className="parameter-title">ID</div>
             <div className="parameter-title">Radio (km)</div>
-            <div className="parameter-title">Fuerte</div>
-            <div className="parameter-title">Moderado</div>
-            <div className="parameter-title">Ligero</div>
+            <div className="parameter-titleF">Fuerte</div>
+            <div className="parameter-titleM">Moderado</div>
+            <div className="parameter-titleL">Ligero</div>
           </div>
 
           {parametros.map((parametro) => (
@@ -167,7 +170,15 @@ const ParameterConfigModal = ({ onClose }) => {
           <button className="update-button" onClick={handleUpdate}>
             Actualizar
           </button>
+          {/* Botón para abrir el modal secundario */}
+          <TbMapStar
+            className="map-star-icon"
+            onClick={() => setShowMapsModal(true)}
+          />
         </div>
+
+        {/* Modal secundario */}
+        {showSecondaryModal && <SecondaryModal onClose={() => setShowMapsModal(false)} />}
       </div>
     </div>
   );

@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import '../styles/Login.css'; 
+//import '../styles/Login.css';
+import '../styles/Sismos.css';
+import { SiGooglemaps } from 'react-icons/si';
+import SismoMapModal from './SismoMapModal'; 
 
 const SismosHistoryModal = ({ onClose }) => {
   const [sismos, setSismos] = useState([]);
   const [rango, setRango] = useState('todos');
+  const [showSecondaryModal, setShowSecondaryModal] = useState(false);
 
-   useEffect(() => {
+  useEffect(() => {
     const fetchSismosData = async () => {
       try {
         const response = await fetch(`http://localhost:5000/api/sismos?rango=${rango}`);
@@ -16,7 +20,7 @@ const SismosHistoryModal = ({ onClose }) => {
       }
     };
     fetchSismosData();
-  }, [rango]); 
+  }, [rango]);
 
   const handleRangoChange = (nuevoRango) => {
     setRango(nuevoRango);
@@ -24,10 +28,12 @@ const SismosHistoryModal = ({ onClose }) => {
 
   return (
     <div className="modal-overlay">
-      <div className="modal-contentSIs">
-        <button className="close-button" onClick={onClose}>X</button>
+      <div className="modal-contentSIS">
+        <button className="close-button" onClick={onClose}>
+          X
+        </button>
         <h2>Historial de Sismos</h2>
-        
+
         <div className="filters">
           <select onChange={(e) => handleRangoChange(e.target.value)} value={rango}>
             <option value="todos">Todos</option>
@@ -37,8 +43,8 @@ const SismosHistoryModal = ({ onClose }) => {
             <option value="12">Últimos 12 meses</option>
           </select>
         </div>
-      
-        <div className="table-container">
+
+        <div className="table-containerSIS">
           <table>
             <thead>
               <tr>
@@ -62,6 +68,11 @@ const SismosHistoryModal = ({ onClose }) => {
             </tbody>
           </table>
         </div>
+        <SiGooglemaps
+          className="map-star-icon"
+          onClick={() => setShowSecondaryModal(true)}
+        />
+        {showSecondaryModal && <SismoMapModal onClose={() => setShowSecondaryModal(false)} />}
       </div>
     </div>
   );

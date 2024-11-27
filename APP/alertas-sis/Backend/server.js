@@ -166,7 +166,7 @@ app.get('/api/activaciones', async (req, res) => {
     }
 });
 //Borrar Parametros por ID
-app.delete('/api/parametros/:id', async (req, res) => {
+app.delete('/api/parametros/d/:id', async (req, res) => {
     const { id } = req.params;
     try {
       await sql.query`DELETE FROM Parametros WHERE ID = ${id}`;
