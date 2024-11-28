@@ -106,6 +106,36 @@ app.get('/api/sismos', async (req, res) => {
         res.status(500).send('Error al obtener los datos de sismos');
     }
 });
+// Ruta para los sismos con latitud y longitud
+app.get('/api/sismos/latlong', async (req, res) => {
+    try {
+        const query = `
+            SELECT TOP 10 Magnitud, FechaHora, Epicentro, Profundidad, Latitud, Longitud
+            FROM Sismos
+            ORDER BY FechaHora DESC
+        `;
+
+        const request = new sql.Request();
+        const result = await request.query(query);
+
+        const sismos = result.recordset.map((sismo) => {
+            const fechaHora = new Date(sismo.FechaHora);
+            return {
+                magnitud: sismo.Magnitud,
+                fecha: fechaHora.toISOString().split('T')[0], 
+                hora: fechaHora.toISOString().split('T')[1].slice(0, 8), 
+                epicentro: sismo.Epicentro,
+                profundidad: sismo.Profundidad ? `${sismo.Profundidad} km` : 'N/A',
+                latitud: sismo.Latitud, 
+                longitud: sismo.Longitud
+            };
+        });
+        res.json(sismos);
+    } catch (err) {
+        console.error('Error al obtener los sismos:', err);
+        res.status(500).send('Error al obtener los datos de sismos');
+    }
+});
 // Ruta para activaciones
 app.get('/api/activaciones', async (req, res) => {
     const { rango, nombre, tipo } = req.query;

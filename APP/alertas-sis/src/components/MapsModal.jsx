@@ -44,7 +44,7 @@ const MapsModal = ({ onClose }) => {
           <input
             id="radius-slider"
             type="range"
-            min="10"
+            min="0.001"
             max="1000"
             step="10"
             value={radius}
