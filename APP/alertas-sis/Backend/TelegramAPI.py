@@ -91,8 +91,9 @@ def verificador(mensaje_1, mensaje_2):
 
                         if (i == 0 and distancia >= radio and color in intensidades) or \
                            (i > 0 and parametros[i - 1]["radio"] > distancia >= radio and color in intensidades):
-                            alerta = f"Sismo en progreso con epicentro en {epicentro}, Posible llegada de intensidad: {intensidad} ({color}) en Toluca."
-                            print(alerta)
+                            #alerta = f"Sismo en progreso con epicentro en {epicentro}, Posible llegada de intensidad: {intensidad} ({color}) en Toluca."
+                            alerta= f"{epicentro}, {estado}, {intensidad}"
+                            print(f"Sismo en progreso con epicentro en {epicentro}, Posible llegada de intensidad: {intensidad} ({color}) en Toluca.")
                             enviar_alert(alerta)
                             return
 
@@ -107,17 +108,22 @@ def verificador(mensaje_1, mensaje_2):
 def encontrar_estado(epicentro):
     estados_distan = {
         "Estado de México": 0,
-        "Ciudad de México": 63,
-        "Morelos": 96,
-        "Hidalgo": 145,
+        "Ciudad de México": 66,
+        "Morelos": 89,
+        "Tlaxcala": 148,
+        "Hidalgo": 167,
         "Querétaro": 165,
-        "Michoacán": 183,
         "Tlaxcala": 210,
-        "Puebla": 233,
-        "Guanajuato": 270,
-        "San Luis Potosí": 390,
+        "Michoacán": 218,
+        "Puebla": 192,
+        "Guanajuato": 256,
+        "San Luis Potosí": 348,
+        "Aguascalientes": 399,
+        "Colima": 428,
         "Veracruz": 455,
-        "Oaxaca": 556
+        "Jalisco": 457,
+        "Oaxaca": 556,
+        "Zacatecas": 569
     }
     for estado, distancia in estados_distan.items():
         if estado.lower() in epicentro.lower():
