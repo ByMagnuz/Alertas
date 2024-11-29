@@ -13,8 +13,8 @@
 --Tipo 
 --Hora y Fecha
 ------Parametros--------
---MagnitudMax 
 --RadioMax
+--MagnitudMax 
 --MagnitudMed
 --RadioMed
 --MagnitudMin
@@ -23,12 +23,17 @@
 CREATE DATABASE Alarmas;
 USE Alarmas;
 -- Tabla Usuarios
+CREATE TABLE Roles (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(50) NOT NULL UNIQUE
+);
 CREATE TABLE Usuarios (
     ID INT IDENTITY(1,1) PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL UNIQUE,
     Password VARCHAR(255) NOT NULL,
+    RolID INT NOT NULL,
+    FOREIGN KEY (RolID) REFERENCES Roles(ID)
 );
-
 --Tabla Sismos
 CREATE TABLE Sismos (
     ID INT IDENTITY(1,1) PRIMARY KEY,
@@ -39,15 +44,30 @@ CREATE TABLE Sismos (
     Latitud VARCHAR(50) NOT NULL,
     Longitud VARCHAR(50) NOT NULL,
 );
-
 --Tabla Activaciones
 CREATE TABLE Activaciones (
     ID INT IDENTITY(1,1) PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL,
     Tipo VARCHAR(50) NOT NULL,
-    FechaHora DATETIME NOT NULL,s
+    FechaHora DATETIME NOT NULL,
 );
+--Datos de Sismos de Sassla
+CREATE TABLE DataSasla (
+    ID INT IDENTITY (1,1) PRIMARY KEY,
+    ActivacionesID INT  NOT NULL,
+    Epicentro VARCHAR(50) NOT NULL,
+    Estado VARCHAR(50) NOT NULL, 
+    Intensidad VARCHAR(50) NOT NULL,  
+    FOREIGN KEY (ActivacionesID)REFERENCES Activaciones(ID)
+);
+--Estatus de Botonera
+CREATE TABLE Status (
+    Nombre VARCHAR(50) NOT NULL,
+    Actividad VARCHAR(50)NOT NULL
+    FOREIGN KEY ()
 
+);
+--Tabla de Parametros
 CREATE TABLE Parametros (
     ID INT IDENTITY(1,1) PRIMARY KEY,
     Intensidad1 VARCHAR(50) NOT NULL,

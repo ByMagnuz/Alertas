@@ -341,7 +341,6 @@ app.post('/api/sismo-alert', async (req, res) => {
     if (mensaje) {
         console.log("Alerta recibida:", mensaje);
 
-        // Datos a insertar
         const nombre = 'Sismo';
         const tipo = 'Evacuación';
         const fechaHora = new Date();
