@@ -44,28 +44,28 @@ CREATE TABLE Sismos (
     Latitud VARCHAR(50) NOT NULL,
     Longitud VARCHAR(50) NOT NULL,
 );
---Tabla Activaciones
+-- Tabla Activaciones
 CREATE TABLE Activaciones (
     ID INT IDENTITY(1,1) PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL,
     Tipo VARCHAR(50) NOT NULL,
-    FechaHora DATETIME NOT NULL,
+    FechaHora DATETIME NOT NULL UNIQUE
 );
---Datos de Sismos de Sassla
+-- Tabla DataSasla
 CREATE TABLE DataSasla (
-    ID INT IDENTITY (1,1) PRIMARY KEY,
-    ActivacionesID INT  NOT NULL,
+    ID INT IDENTITY(1,1) PRIMARY KEY,
     Epicentro VARCHAR(50) NOT NULL,
     Estado VARCHAR(50) NOT NULL, 
     Intensidad VARCHAR(50) NOT NULL,  
-    FOREIGN KEY (ActivacionesID)REFERENCES Activaciones(ID)
+    ActFechaHora DATETIME NOT NULL,
+    FOREIGN KEY (ActFechaHora) REFERENCES Activaciones(FechaHora)
 );
 --Estatus de Botonera
 CREATE TABLE Status (
-    Nombre VARCHAR(50) NOT NULL,
-    Actividad VARCHAR(50)NOT NULL
-    FOREIGN KEY ()
-
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    StNombre VARCHAR(50) NOT NULL,
+    Actividad VARCHAR(50)NOT NULL,
+    FOREIGN KEY (StNombre) REFERENCES Activaciones(Nombre)
 );
 --Tabla de Parametros
 CREATE TABLE Parametros (

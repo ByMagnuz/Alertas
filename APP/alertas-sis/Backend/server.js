@@ -332,38 +332,58 @@ const checkInMonitor = () => {
     });
 };
 
-
 setInterval(checkInMonitor, 60 * 1000);
 // Señal de API-Telegram
 app.post('/api/sismo-alert', async (req, res) => {
     const { mensaje } = req.body;
-
     if (mensaje) {
         console.log("Alerta recibida:", mensaje);
 
-        const nombre = 'Sismo';
-        const tipo = 'Evacuación';
-        const fechaHora = new Date();
+        const [epicentro, estado, intensidad] = mensaje.split(',').map(part => part.trim());
+        //console.log("Datos extraídos:", { epicentro, estado, intensidad });
 
-        try {
-            await sql.query`
-                INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
-                VALUES (${nombre}, ${tipo}, ${fechaHora})
-            `;
-            console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
+        if (epicentro && estado && intensidad) {
+            const nombre = 'Sismo';
+            const tipo = 'Evacuación';
+            const fechaHora = new Date();
+
+            const epicentroValue = epicentro && epicentro.trim() !== '' ? epicentro : null;
+            const estadoValue = estado && estado.trim() !== '' ? estado : null;
+            const intensidadValue = intensidad && intensidad.trim() !== '' ? intensidad : null;
 
             try {
-                await axios.post('http://192.168.71.115/activate-sir', { alertType: tipo });
-                console.log(`Señal enviada al ESP32 inicial: ${tipo}`);
-                res.status(200).send(`Señal ${tipo} redirigida correctamente`);
-            } catch (error) {
-                console.error('Error al enviar la señal al ESP32 inicial:', error);
-                res.status(500).send('Error al redirigir la señal');
-            }
+                const activacionResult = await sql.query`
+                    INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
+                    OUTPUT INSERTED.FechaHora
+                    VALUES (${nombre}, ${tipo}, ${fechaHora})
+                `;
+                const activacionFechaHora = activacionResult.recordset[0].FechaHora;
+                if (epicentroValue || estadoValue || intensidadValue) {
+                    await sql.query`
+                        INSERT INTO DataSasla (Epicentro, Estado, Intensidad, ActFechaHora)
+                        VALUES (${epicentroValue}, ${estadoValue}, ${intensidadValue}, ${activacionFechaHora})
+                    `;
+                }
 
-        } catch (error) {
-            console.error('Error al guardar la activación en la base de datos:', error);
-            res.status(500).send('Error al guardar la activación en la base de datos');
+                console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
+                console.log(`Datos de Sismo guardados: Epicentro=${epicentroValue}, Estado=${estadoValue}, Intensidad=${intensidadValue}, ActFechaHora=${activacionFechaHora}`);
+
+                try {
+                    // Enviar señal al ESP32
+                    await axios.post('http://192.168.71.115/activate-sir', { alertType: tipo });
+                    console.log(`Señal enviada al ESP32 inicial: ${tipo}`);
+                    res.status(200).send(`Señal ${tipo} redirigida correctamente`);
+                } catch (error) {
+                    console.error('Error al enviar la señal al ESP32 inicial:', error);
+                    res.status(500).send('Error al redirigir la señal');
+                }
+            } catch (error) {
+                console.error('Error en la base de datos:', error);
+                res.status(500).send('Error en la base de datos');
+            }
+        } else {
+            console.error('No se pudieron extraer todos los datos necesarios del mensaje');
+            res.status(400).send('Faltan datos en el mensaje recibido');
         }
     } else {
         console.error('No se recibió mensaje de alerta');
@@ -371,6 +391,7 @@ app.post('/api/sismo-alert', async (req, res) => {
     }
 });
 
+// Ruta para simso de SSN
 app.post('/api/ssnsismos', async (req, res) => {
     const { magnitud, epicentro, fecha_hora, latitud, longitud, profundidad} = req.body;
 
