@@ -61,9 +61,9 @@ def verificador(mensaje_1, mensaje_2):
     if not parametros:
         print("No se encontraron parámetros en la base de datos.")
         return
-    print("Parámetros utilizados para el filtro:")
-    for i, parametro in enumerate(parametros):
-        print(f"Posición {i + 1}: Radio={parametro['radio']}, Intensidades={parametro['intensidades']}")
+    # print("Parámetros utilizados para el filtro:")
+    # for i, parametro in enumerate(parametros):
+    #     print(f"Posición {i + 1}: Radio={parametro['radio']}, Intensidades={parametro['intensidades']}")
 
     if "#sismodetectado" in mensaje_1:
         epicentro_match = re.search(r"epicentro en: (.+?)(?=\.|,|$)", mensaje_1, re.IGNORECASE)
@@ -92,7 +92,7 @@ def verificador(mensaje_1, mensaje_2):
                         if (i == 0 and distancia >= radio and color in intensidades) or \
                            (i > 0 and parametros[i - 1]["radio"] > distancia >= radio and color in intensidades):
                             #alerta = f"Sismo en progreso con epicentro en {epicentro}, Posible llegada de intensidad: {intensidad} ({color}) en Toluca."
-                            alerta= f"{epicentro}, {estado}, {intensidad}"
+                            alerta= f"{epicentro} {estado} {intensidad}"
                             print(f"Sismo en progreso con epicentro en {epicentro}, Posible llegada de intensidad: {intensidad} ({color}) en Toluca.")
                             enviar_alert(alerta)
                             return
