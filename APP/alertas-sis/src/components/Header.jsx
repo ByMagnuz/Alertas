@@ -9,12 +9,10 @@ const Header = ({ isLoggedIn, username, onLogin, onLogout }) => {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null); 
 
-
   const toggleMenu = () => {
     setShowMenu(!showMenu);
   };
 
-  
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -36,10 +34,15 @@ const Header = ({ isLoggedIn, username, onLogin, onLogout }) => {
           className="header-image" 
         />
       </div>
-
       <div className="title">
-        <h1>Maxima Sensación</h1>
+        <div className="loading">
+          <svg width="64px" height="48px">
+            <polyline points="0.157 23.954, 14 23.954, 21.843 48, 43 0, 50 24, 64 24" id="back"></polyline>
+            <polyline points="0.157 23.954, 14 23.954, 21.843 48, 43 0, 50 24, 64 24" id="front"></polyline>
+          </svg>
+        </div>
       </div>
+      
 
       <div className="user-section">
         {isLoggedIn ? (
