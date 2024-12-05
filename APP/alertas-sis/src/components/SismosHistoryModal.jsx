@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 //import '../styles/Login.css';
 import '../styles/Sismos.css';
 import { SiGooglemaps } from 'react-icons/si';
-import { IoIosInformationCircleOutline } from "react-icons/io";
+//import { IoIosInformationCircleOutline } from "react-icons/io";
 import SismoMapModal from './SismoMapModal'; 
 
 const SismosHistoryModal = ({ onClose }) => {
