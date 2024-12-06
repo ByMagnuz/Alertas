@@ -1,4 +1,5 @@
 .button-alert-container {
+  border:#333;
   position: flex;
   display: grid;
   grid-template-columns: repeat(4, 1fr); 
@@ -15,8 +16,8 @@
   justify-items: center;
   align-items: flex-start;
   width: 367px; 
-  height: 198px;
-  background-color: black;
+  height: 100px;
+  background-color: white;
   background-size: cover;
   background-position: center;
   border: 2px solid #333;

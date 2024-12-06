@@ -1,7 +1,4 @@
 .alarm-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: flex-start; 
   height: calc(100vh - 80px); 
   background-color: black;
@@ -29,10 +26,8 @@
   justify-content: center;
   height: 150px;
   background-color: transparent;
-  color: white;
-  border-radius: 20px;
   position: relative;
-  margin-top: -45px;
+  margin-top: -10px;
 }
 
 /* Contenedor del ícono de la alarma */
@@ -40,22 +35,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: -38px;
+  margin-top: -25px;
 }
 
 /* Estilo del ícono de alarma */
 .alarm-icon {
   font-size: 140px;
-  color: red;
+  color: red ;
   transition: color 0.5s;
 }
 
-/* Estilo para la alarma encendida */
 .alarm-icon.encendida {
   color: limegreen;
 }
 
-/* Animación para cuando la alarma está activada */
 .alarm-icon.active {
   color: limegreen;
   animation: flash 1s infinite;
@@ -108,7 +101,7 @@
   .alarm-container {
     height: 200px;
     padding: 10px;
-    top: 25px;
+    top: -20px;
   }
 
   .alarm-icon {

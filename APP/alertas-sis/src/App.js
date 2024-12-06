@@ -3,6 +3,7 @@ import Header from './components/Header';
 import AlarmPage from './components/AlarmPage';
 import LoginModal from './components/LoginModal';
 import ButtonAlert from './components/ButtonAlert';
+import Sidebar from './components/Sidebar';
 import '../src/App.css';
 
 const App = () => {
@@ -26,24 +27,27 @@ const App = () => {
   };
 
   return (
-    <div className="app-background">
-      <div className="header-container">
-        <Header 
-          isLoggedIn={isLoggedIn} 
-          onLogin={() => setShowLoginModal(true)} 
-          username={username}
-          onLogout={handleLogout} 
-        />
-      </div>
-      {showLoginModal && <LoginModal onLogin={handleLogin} onClose={handleCloseModal} />} 
+    <div className="app-container">
+      <Header
+        isLoggedIn={isLoggedIn}
+        onLogin={() => setShowLoginModal(true)}
+        username={username}
+        onLogout={handleLogout}
+      />
 
-      <div className="app-content">
-        <div className="alarm-section">
-          <AlarmPage />
-        </div>
+      <div className="main-container">
+        {isLoggedIn && <Sidebar />}
 
-        <div className="button-alert-section">
-          <ButtonAlert />
+        <div className="main-content">
+          {showLoginModal && (
+            <LoginModal onLogin={handleLogin} onClose={handleCloseModal} />
+          )}
+          <div className="alarm-section">
+            <AlarmPage />
+          </div>
+          <div className="button-alert-section">
+            <ButtonAlert />
+          </div>
         </div>
       </div>
     </div>
