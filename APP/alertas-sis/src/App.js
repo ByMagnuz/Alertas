@@ -4,12 +4,15 @@ import AlarmPage from './components/AlarmPage';
 import LoginModal from './components/LoginModal';
 import ButtonAlert from './components/ButtonAlert';
 import Sidebar from './components/Sidebar';
+import Content from './components/Content';
 import '../src/App.css';
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [username, setUsername] = useState('');
+  const [selectedOption, setSelectedOption] = useState('');
+  const [sidebarActive, setSidebarActive] = useState(false); 
 
   const handleLogin = (name) => {
     setUsername(name);
@@ -26,8 +29,13 @@ const App = () => {
     setShowLoginModal(false);
   };
 
+  const toggleSidebar = () => {
+    setSidebarActive(!sidebarActive); 
+    console.log('Sidebar activo:', !sidebarActive);
+  };
+
   return (
-    <div className="app-container">
+    <div className={`app-container ${sidebarActive ? 'sidebar-active' : ''}`}>
       <Header
         isLoggedIn={isLoggedIn}
         onLogin={() => setShowLoginModal(true)}
@@ -36,7 +44,12 @@ const App = () => {
       />
 
       <div className="main-container">
-        {isLoggedIn && <Sidebar />}
+        {isLoggedIn && (
+          <Sidebar
+            onSelectOption={(option) => setSelectedOption(option)}
+            onToggleSidebar={toggleSidebar} 
+          />
+        )}
 
         <div className="main-content">
           {showLoginModal && (
@@ -44,6 +57,9 @@ const App = () => {
           )}
           <div className="alarm-section">
             <AlarmPage />
+          </div>
+          <div className="dynamic-content-section">
+            <Content selectedOption={selectedOption} />
           </div>
           <div className="button-alert-section">
             <ButtonAlert />

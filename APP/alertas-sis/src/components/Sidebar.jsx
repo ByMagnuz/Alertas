@@ -1,65 +1,37 @@
 import React, { useState } from 'react';
-import '../styles/Sidebar.css'; 
+import * as FaIcons from 'react-icons/fa';
+import * as AiIcons from 'react-icons/ai';
+import { SidebarData } from './SidebarData';
+import SubMenu from './SubMenu';
+import { IconContext } from 'react-icons/lib';
+import '../styles/Sidebar.css';
 
-
-
-const Sidebar = () => {
-  const [isActive, setIsActive] = useState(false);
+const Sidebar = ({ onSelectOption, onToggleSidebar }) => {
+  const [sidebar, setSidebar] = useState(false);
 
   const toggleSidebar = () => {
-    setIsActive(!isActive);
+    setSidebar(!sidebar);
+    onToggleSidebar(); // Notificar al componente padre
   };
 
   return (
-    <div className={`sidebar ${isActive ? 'active' : ''}`}>
-      <div className="logo_content">
-        <div className="logo">
-          <span className="logo_name">Maxima Sensación</span>
+    <>
+      <IconContext.Provider value={{ color: '#fff' }}>
+        <div className="nav-icon" onClick={toggleSidebar}>
+          <FaIcons.FaBars />
         </div>
-        <i className="bx bx-menu" id="btn" onClick={toggleSidebar}></i>
-      </div>
-      <ul className="nav_list">
-            <li>
-        <button>
-            <i className="bx bx-grid-alt"></i>
-            <span className="links_name">Dashboard</span>
-        </button>
-        <span className="tooltip">Dashboard</span>
-        </li>
-        <li>
-        <button>
-            <i className="bx bx-user"></i>
-            <span className="links_name">User</span>
-        </button>
-        <span className="tooltip">User</span>
-        </li>
-        <li>
-        <button>
-            <i className="bx bx-chat"></i>
-            <span className="links_name">Messages</span>
-        </button>
-        <span className="tooltip">Messages</span>
-        </li>
-        <li>
-        <button>
-            <i className="bx bx-cog"></i>
-            <span className="links_name">Settings</span>
-        </button>
-        <span className="tooltip">Settings</span>
-        </li>
-      </ul>
-      <div className="content">
-        <div className="user">
-          <div className="user_details">
-            <img src="https://via.placeholder.com/45" alt="User" />
-            <div className="name_job">
-              <div className="name">Admin</div>
+        <nav className={`sidebar-nav ${sidebar ? 'active' : ''}`}>
+          <div className="sidebar-wrap">
+            <div className="sidebar-close-icon" onClick={toggleSidebar}>
+              <AiIcons.AiOutlineClose />
             </div>
+            {SidebarData.map((item, index) => (
+              <SubMenu item={item} key={index} onOptionClick={onSelectOption} />
+            ))}
           </div>
-          <i className="bx bx-log-out" id="log_out"></i>
-        </div>
-      </div>
-    </div>
+        </nav>
+      </IconContext.Provider>
+    </>
   );
 };
 

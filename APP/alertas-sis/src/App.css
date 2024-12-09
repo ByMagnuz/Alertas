@@ -25,6 +25,17 @@
   margin-bottom: 20px;
 }
 
+.main-content {
+  display: flex;
+  flex-direction: column;
+  margin-left: 0; 
+  transition: margin-left 0.35s ease; 
+}
+
+.sidebar-active .main-content {
+  margin-left: 250px;
+}
+
 @media (max-width: 1024px) {
   .app-background {
     padding: 0 10px; 
