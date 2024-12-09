@@ -3,7 +3,7 @@
 .sidebar-nav {
   background: #15171c;
   width: 250px;
-  height: calc(100vh - 80px); /* Ajuste para el Header */
+  height: calc(100vh - 80px);
   position: fixed;
   border-radius:  20px;
   top: 95px; /* Altura del Header */
@@ -13,11 +13,10 @@
 }
 
 .sidebar-nav.active {
-  left: 0; /* Mostrar el Sidebar */
-  z-index: 10; /* Mover al frente cuando esté activo */
+  left: 0; 
+  z-index: 10; 
 }
-
-/* Contenedor del contenido del Sidebar */
+/*contenido del Sidebar */
 .sidebar-wrap {
   width: 100%;
 }

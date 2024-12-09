@@ -19,7 +19,7 @@ export const SidebarData = [
     icon: <IoIcons.IoMdSettings />,
   },
   {
-    title: 'Reportes de Sismos',
+    title: 'Historial de Sismos',
     path: '/reportes',
     icon: <IoIcons.IoMdAnalytics />,
   },
