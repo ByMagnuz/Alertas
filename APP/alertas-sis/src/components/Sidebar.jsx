@@ -11,7 +11,7 @@ const Sidebar = ({ onSelectOption, onToggleSidebar }) => {
 
   const toggleSidebar = () => {
     setSidebar(!sidebar);
-    onToggleSidebar(); // Notificar al componente padre
+    onToggleSidebar();
   };
 
   return (

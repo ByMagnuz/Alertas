@@ -14,13 +14,13 @@ export const SidebarData = [
     icon: <IoIcons.IoIosPaper />,
   },
   {
-    title: 'Configuración',
-    path: '/configuracion',
-    icon: <IoIcons.IoMdSettings />,
-  },
-  {
     title: 'Historial de Sismos',
     path: '/reportes',
     icon: <IoIcons.IoMdAnalytics />,
+  },
+  {
+    title: 'Configuración',
+    path: '/configuracion',
+    icon: <IoIcons.IoMdSettings />,
   },
 ];

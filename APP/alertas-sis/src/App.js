@@ -11,8 +11,8 @@ const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [username, setUsername] = useState('');
-  const [selectedOption, setSelectedOption] = useState('');
-  const [sidebarActive, setSidebarActive] = useState(false); 
+  const [selectedOption, setSelectedOption] = useState(''); 
+  const [sidebarActive, setSidebarActive] = useState(false);
 
   const handleLogin = (name) => {
     setUsername(name);
@@ -30,8 +30,7 @@ const App = () => {
   };
 
   const toggleSidebar = () => {
-    setSidebarActive(!sidebarActive); 
-    console.log('Sidebar activo:', !sidebarActive);
+    setSidebarActive(!sidebarActive);
   };
 
   return (
@@ -46,8 +45,8 @@ const App = () => {
       <div className="main-container">
         {isLoggedIn && (
           <Sidebar
-            onSelectOption={(option) => setSelectedOption(option)}
-            onToggleSidebar={toggleSidebar} 
+            onSelectOption={(option) => setSelectedOption(option)} 
+            onToggleSidebar={toggleSidebar}
           />
         )}
 

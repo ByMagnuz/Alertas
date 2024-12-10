@@ -6,7 +6,7 @@
   height: calc(100vh - 80px);
   position: fixed;
   border-radius:  20px;
-  top: 95px; /* Altura del Header */
+  top: 95px; 
   left: -100%; 
   transition: 350ms ease;
   z-index: 1; 
@@ -93,6 +93,7 @@
   cursor: pointer; 
   z-index: 11; 
 }
+
 
 .sidebar-close-icon:hover {
   color: #f1c40f; 
