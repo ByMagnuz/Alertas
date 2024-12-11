@@ -1,0 +1,100 @@
+  .activation-history{
+    position: relative; 
+    display: block;
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px; 
+    justify-content: center;
+    border: 3px solid #333;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: white; 
+
+  }
+  .modal-content {
+    border: 3px solid rgb(243, 197, 12);
+    padding: 2em;
+    width: 50%;
+    max-width: 600px;
+    text-align: center;
+    color: white;
+    position: relative; 
+  }
+ 
+  
+  .filters {
+    display: flex;
+    gap: 1em;
+    background-color: #1f1f1f;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    align-items: center;
+  }
+  .filters select {
+    background-color: #333333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .table-container {
+    max-height: 300px;
+    overflow-y: auto; 
+    margin-top: 1em;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgb(243, 197, 12);
+  }
+  
+  th {
+    background-color: #333333;
+    font-weight: bold;
+    color: #f3c50c;
+  }
+.update-button:hover {
+    background-color: #d49e00;
+  }
+  /* Media Queries para hacerlo responsivo */
+@media (max-width: 768px) {
+    .modal-content {
+      width: 60%; 
+      padding: 1.5em;
+    }
+  
+    .close-button {
+      font-size: 1.5em; 
+    }
+   
+  }
+  
+  @media (max-width: 480px) {
+    .modal-content {
+      width: 50%; 
+      padding: 1em;
+    }
+  
+    h2 {
+      font-size: 1.5em; 
+    }
+  
+    input {
+      font-size: 0.875em; 
+      padding: 0.5em; 
+    }
+
+    .close-button {
+      font-size: 1.25em; 
+    }
+  
+   
+  }

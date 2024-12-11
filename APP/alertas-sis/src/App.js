@@ -57,9 +57,7 @@ const App = () => {
           <div className="alarm-section">
             <AlarmPage />
           </div>
-          <div className="dynamic-content-section">
             <Content selectedOption={selectedOption} />
-          </div>
           <div className="button-alert-section">
             <ButtonAlert />
           </div>

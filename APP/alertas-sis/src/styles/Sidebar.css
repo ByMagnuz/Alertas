@@ -99,13 +99,3 @@
   color: #f1c40f; 
 }
 
-.dynamic-content-section{
-  display: grid;
-  width: 92.5%;
-  margin: 20px auto;
-  justify-content: center;
-  border: 3px solid #333;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-
-}

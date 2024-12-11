@@ -3,12 +3,11 @@ import '../styles/Parameter.css';
 import { BsFillXCircleFill } from 'react-icons/bs';
 import { TbMapStar } from 'react-icons/tb';
 import axios from 'axios';
-import SecondaryModal from './MapsModal'; 
+import SecondaryModal from './MapsModal';
 
-const ParameterConfigModal = ({ onClose }) => {
+const ParameterConfig = () => {
   const [parametros, setParametros] = useState([]);
-  const [showSecondaryModal, setShowMapsModal] = useState(false); 
-
+  const [showSecondaryModal, setShowMapsModal] = useState(false);
 
   useEffect(() => {
     const fetchParameters = async () => {
@@ -28,7 +27,6 @@ const ParameterConfigModal = ({ onClose }) => {
     fetchParameters();
   }, []);
 
-  // Agregar nuevo filtro
   const handleAddFilter = () => {
     const nextId = parametros.length > 0 ? Math.max(...parametros.map((p) => p.id)) + 1 : 1;
     setParametros((prev) => [
@@ -37,7 +35,6 @@ const ParameterConfigModal = ({ onClose }) => {
     ]);
   };
 
-  // Eliminar un filtro
   const handleDeleteFilter = async (id) => {
     const parametroToDelete = parametros.find((param) => param.id === id);
     if (!parametroToDelete.isNew) {
@@ -51,7 +48,6 @@ const ParameterConfigModal = ({ onClose }) => {
     setParametros((prev) => prev.filter((parametro) => parametro.id !== id));
   };
 
-  // Manejo de cambio en los inputs
   const handleInputChange = (id, field, value) => {
     setParametros((prev) =>
       prev.map((parametro) =>
@@ -60,7 +56,6 @@ const ParameterConfigModal = ({ onClose }) => {
     );
   };
 
-  // Manejo de cambio en los switches
   const handleSwitchChange = (id, field) => {
     setParametros((prev) =>
       prev.map((parametro) =>
@@ -87,7 +82,6 @@ const ParameterConfigModal = ({ onClose }) => {
       }
 
       alert('Parámetros actualizados correctamente');
-      onClose();
     } catch (err) {
       console.error('Error al actualizar los parámetros:', err);
       alert('Error al actualizar los parámetros');
@@ -95,93 +89,77 @@ const ParameterConfigModal = ({ onClose }) => {
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-contentP">
-        <button className="close-button" onClick={onClose}>
-          X
-        </button>
-        <h2>Configuración de Parámetros</h2>
+    <div className="parameter-config">
+      <h2>Configuración de Parámetros</h2>
 
-        <div className="parameter-table">
-          <div className="parameter-header">
-            <div className="parameter-title"></div>
-            <div className="parameter-title">ID</div>
-            <div className="parameter-title">Radio (km)</div>
-            <div className="parameter-titleF">Fuerte</div>
-            <div className="parameter-titleM">Moderado</div>
-            <div className="parameter-titleL">Ligero</div>
-          </div>
-
-          {parametros.map((parametro) => (
-            <div key={parametro.id} className="parameter-row">
-              {/* Botón de eliminar */}
-              <div className="parameter-label">
-                <BsFillXCircleFill
-                  onClick={() => handleDeleteFilter(parametro.id)}
-                  style={{ cursor: 'pointer', color: 'red' }}
-                />
-              </div>
-              {/* ID */}
-              <div className="parameter-label">{parametro.id}</div>
-              {/* Input de radio */}
-              <input
-                type="number"
-                min="0"
-                className="parameter-input"
-                placeholder="Radio"
-                value={parametro.radio}
-                onChange={(e) => handleInputChange(parametro.id, 'radio', e.target.value)}
-              />
-              {/* Switch Fuerte */}
-              <label className="switch">
-                <input
-                  type="checkbox"
-                  checked={parametro.fuerte}
-                  onChange={() => handleSwitchChange(parametro.id, 'fuerte')}
-                />
-                <span className="slider"></span>
-              </label>
-              {/* Switch Moderado */}
-              <label className="switch">
-                <input
-                  type="checkbox"
-                  checked={parametro.moderado}
-                  onChange={() => handleSwitchChange(parametro.id, 'moderado')}
-                />
-                <span className="slider"></span>
-              </label>
-              {/* Switch Ligero */}
-              <label className="switch">
-                <input
-                  type="checkbox"
-                  checked={parametro.ligero}
-                  onChange={() => handleSwitchChange(parametro.id, 'ligero')}
-                />
-                <span className="slider"></span>
-              </label>
-            </div>
-          ))}
-
-          {/* Botón para agregar filtros */}
-          <button className="add-button" onClick={handleAddFilter}>
-            +
-          </button>
-          {/* Botón para actualizar */}
-          <button className="update-button" onClick={handleUpdate}>
-            Actualizar
-          </button>
-          {/* Botón para abrir el modal secundario */}
-          <TbMapStar
-            className="map-star-icon"
-            onClick={() => setShowMapsModal(true)}
-          />
+      <div className="parameter-table">
+        <div className="parameter-header">
+          <div className="parameter-title"></div>
+          <div className="parameter-title">ID</div>
+          <div className="parameter-title">Radio (km)</div>
+          <div className="parameter-titleF">Fuerte</div>
+          <div className="parameter-titleM">Moderado</div>
+          <div className="parameter-titleL">Ligero</div>
         </div>
 
-        {/* Modal secundario */}
-        {showSecondaryModal && <SecondaryModal onClose={() => setShowMapsModal(false)} />}
+        {parametros.map((parametro) => (
+          <div key={parametro.id} className="parameter-row">
+            <div className="parameter-label">
+              <BsFillXCircleFill
+                onClick={() => handleDeleteFilter(parametro.id)}
+                style={{ cursor: 'pointer', color: 'red' }}
+              />
+            </div>
+            <div className="parameter-label">{parametro.id}</div>
+            <input
+              type="number"
+              min="0"
+              className="parameter-input"
+              placeholder="Radio"
+              value={parametro.radio}
+              onChange={(e) => handleInputChange(parametro.id, 'radio', e.target.value)}
+            />
+            <label className="switch">
+              <input
+                type="checkbox"
+                checked={parametro.fuerte}
+                onChange={() => handleSwitchChange(parametro.id, 'fuerte')}
+              />
+              <span className="slider"></span>
+            </label>
+            <label className="switch">
+              <input
+                type="checkbox"
+                checked={parametro.moderado}
+                onChange={() => handleSwitchChange(parametro.id, 'moderado')}
+              />
+              <span className="slider"></span>
+            </label>
+            <label className="switch">
+              <input
+                type="checkbox"
+                checked={parametro.ligero}
+                onChange={() => handleSwitchChange(parametro.id, 'ligero')}
+              />
+              <span className="slider"></span>
+            </label>
+          </div>
+        ))}
+
+        <button className="add-button" onClick={handleAddFilter}>
+          +
+        </button>
+        <button className="update-button" onClick={handleUpdate}>
+          Actualizar
+        </button>
+        <TbMapStar
+          className="map-star-icon"
+          onClick={() => setShowMapsModal(true)}
+        />
       </div>
+      {showSecondaryModal && <SecondaryModal onClose={() => setShowMapsModal(false)} />}
     </div>
   );
 };
 
-export default ParameterConfigModal;
+export default ParameterConfig;
