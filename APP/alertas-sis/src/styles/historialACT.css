@@ -40,6 +40,9 @@
     width: 100%;
     border-collapse: collapse;
   }
+  .thread{
+    position: static;
+  }
   
   th, td {
     padding: 12px;
