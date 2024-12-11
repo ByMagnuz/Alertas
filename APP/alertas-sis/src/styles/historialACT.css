@@ -1,7 +1,7 @@
   .activation-history{
     position: relative; 
     display: block;
-    width: 90%;
+    width: 50%;
     margin: 20px auto;
     padding: 20px; 
     justify-content: center;
@@ -11,38 +11,29 @@
     background-color: white; 
 
   }
-  .modal-content {
-    border: 3px solid rgb(243, 197, 12);
-    padding: 2em;
-    width: 50%;
-    max-width: 600px;
-    text-align: center;
-    color: white;
-    position: relative; 
-  }
- 
-  
   .filters {
-    display: flex;
+    padding-top: 0px;
     gap: 1em;
-    background-color: #1f1f1f;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     align-items: center;
   }
   .filters select {
     background-color: #333333;
     color: white;
-    border: none;
     border-radius: 6px;
     padding: 0.5em 1em;
+    margin-bottom: 0.1em;
+    width: 18%;
     font-weight: bold;
     cursor: pointer;
   }
   .table-container {
-    max-height: 300px;
+    padding: 10px;
+    position: flex;
+    max-height: 200px;
     overflow-y: auto; 
-    margin-top: 1em;
+    margin-top: 0em;
+    margin: -10px;
   }
   
   table {
@@ -57,12 +48,11 @@
   }
   
   th {
+    position: relative;
+    border-radius: 2px;
     background-color: #333333;
     font-weight: bold;
     color: #f3c50c;
-  }
-.update-button:hover {
-    background-color: #d49e00;
   }
   /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {

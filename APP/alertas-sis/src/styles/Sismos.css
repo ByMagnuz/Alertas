@@ -1,8 +1,4 @@
-h2 {
-    margin-top: -20px;
-    margin-bottom: .8em; 
-    font-size: 1.8em; 
-  }
+
   .sismos-history {
     position: relative; 
     display: block;
@@ -38,6 +34,11 @@ h2 {
     background-color: #333333;
     font-weight: bold;
     color: #f3c50c;
+  }
+  h2 {
+    margin-top: -20px;
+    margin-bottom: 0.2em; 
+    font-size: 1.8em; 
   }
   
 .map-star-icon {
