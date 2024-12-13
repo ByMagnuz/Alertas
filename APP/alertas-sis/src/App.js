@@ -23,6 +23,8 @@ const App = () => {
   const handleLogout = () => {
     setUsername('');
     setIsLoggedIn(false);
+    setSelectedOption(''); 
+    setSidebarActive(false);
   };
 
   const handleCloseModal = () => {
@@ -57,7 +59,9 @@ const App = () => {
           <div className="alarm-section">
             <AlarmPage />
           </div>
+          {isLoggedIn && ( 
             <Content selectedOption={selectedOption} />
+          )}
           <div className="button-alert-section">
             <ButtonAlert />
           </div>

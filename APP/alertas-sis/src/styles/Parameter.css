@@ -1,9 +1,9 @@
 .parameter-config {
   position: relative; 
   display: block;
-  width: 90%;
+  width: 50%;
   margin: 20px auto;
-  padding: 20px; 
+  padding: 15px; 
   justify-content: center;
   border: 3px solid #333;
   border-radius: 15px;
@@ -13,7 +13,7 @@
  .parameter-table {
     display: grid;
     grid-template-columns: 0.5fr 0.5fr 1fr 1fr 1fr 1fr;
-    gap: 12px;
+    gap: 0px;
     align-items: center;
     justify-items: center;
     width: 100%;
@@ -28,7 +28,7 @@
     font-size: 16px;
     font-weight: bold;
     text-align: center;
-    color: white;
+    color: black;
     /* color: rgb(252, 211, 0); */
   }
   .parameter-titleF {
@@ -54,16 +54,19 @@
   
   
   .parameter-label {
+    padding-left: 0px;
+    padding-right: 10px;
     font-size: 15px;
     font-weight: bold;
     text-align: center;
-    color: white;
+    color: black;
   }
   
   .parameter-label svg {
     font-size: 22px;
     color: red;
     cursor: pointer;
+    
   }
   
   .add-button {
@@ -97,7 +100,6 @@
   .update-button {
     grid-column: 1 / -1;
     justify-self: center;
-    margin-top: 20px;
     padding: 12px 20px;
     background-color: #333;
     border: none;
@@ -154,91 +156,88 @@
     transform: translateX(25px);
   }
 
-
-  
   .map-star-icon {
     position: absolute;
     bottom: 10px;
     right: 10px;
     font-size: 30px;
-    color:white;
+    color: black;
     border: 2px solid rgb(243, 197, 12);
     border-radius: 30%;
     cursor: pointer;
   }
   
   .map-star-icon:hover {
-   color: rgb(243, 197, 12)
+   color: black
   }
   
   
   /* Media Queries para Responsividad */
-  
-  /* Pantallas medianas */
-  @media (max-width: 768px) {
-    .modal-contentP {
-      width: 80%;
-      padding: 1.5em;
-    }
-  
-    .parameter-table {
-      grid-template-columns: 0.2fr 0.2fr 0.6fr 0.6fr 0.6fr 0.6fr; 
-      gap: 10px;
-    }
-  
-    .parameter-title, .parameter-label {
-      font-size: 14px; /* Reducir texto */
-    }
-  
-    .add-button, .update-button {
-      padding: 10px;
-      font-size: 14px;
-    }
-  
-    .slider {
-      width: 40px;
-      height: 20px;
-    }
-  
-    .slider:before {
-      height: 18px;
-      width: 18px;
-      bottom: 1px;
-      left: 2px;
-    }
+
+/* Pantallas medianas */
+@media (max-width: 768px) {
+  .parameter-config {
+    width: 70%;
+    padding: 1em; 
   }
-  
-  /* Pantallas pequeñas */
-  @media (max-width: 480px) {
-    .modal-contentP {
-      width: 95%;
-      padding: 1em;
-    }
-  
-    .parameter-table {
-      grid-template-columns: 1fr 1fr; 
-      gap: 8px;
-    }
-  
-    .parameter-title, .parameter-label {
-      font-size: 12px; 
-    }
-  
-    .add-button, .update-button {
-      padding: 8px;
-      font-size: 12px;
-    }
-  
-    .slider {
-      width: 35px;
-      height: 18px;
-    }
-  
-    .slider:before {
-      height: 16px;
-      width: 16px;
-      bottom: 1px;
-      left: 2px;
-    }
+
+  .parameter-table {
+    grid-template-columns: 0.2fr 0.2fr 0.6fr 0.6fr 0.6fr 0.6fr;
+    gap: 8px; 
   }
-  
+
+  .parameter-title, .parameter-label {
+    font-size: 12px;
+  }
+
+  .add-button, .update-button {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .slider {
+    width: 35px; 
+    height: 18px;
+  }
+
+  .slider:before {
+    height: 16px;
+    width: 16px;
+    bottom: 1px;
+    left: 2px;
+  }
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 480px) {
+  .parameter-config {
+    width: 84%;
+    padding: 0.8em; 
+  }
+
+  .parameter-table {
+    grid-template-columns: 0.5fr 0.5fr 1fr 1fr 1fr 1fr;
+    gap: 0px; 
+  }
+
+  .parameter-title, .parameter-label {
+    font-size: 10px;
+  }
+
+  .add-button, .update-button {
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  .slider {
+    width: 40px;
+    height: 15px;
+  }
+
+  .slider:before {
+    height: 14px;
+    width: 14px;
+    bottom: 0.5px;
+    left: 1.5px;
+  }
+}

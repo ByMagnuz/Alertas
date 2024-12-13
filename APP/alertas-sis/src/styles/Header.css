@@ -8,8 +8,15 @@
   border-radius: 1em;
   margin: 0.5em;
   height: fit-content; 
+  transition: transform 0.3s ease, width 0.3s ease;
 }
 
+.sidebar-active .header {
+  transform: translateX(250px); 
+  width: calc(96% - 250px); 
+}
+
+/* Logo y título */
 .logo-container {
   display: flex;
   align-items: center;
@@ -31,6 +38,7 @@
   text-align: center;
 }
 
+/* Usuario y botón */
 .user-section {
   display: flex;
   align-items: center;
@@ -55,11 +63,12 @@
   font-size: 1.5em; 
 }
 
-
-.login-button:hover, .logout-button:hover {
+.login-button:hover,
+.logout-button:hover {
   background-color: #333;
 }
 
+/* Animación para el logo */
 .loading svg polyline {
   fill: none;
   stroke-width: 3;
@@ -89,12 +98,17 @@
   }
 }
 
-
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
-    padding: 0.2em;
+    padding: 0.5em;
+    width: 90%; 
+  }
+
+  .sidebar-active .header {
+    width: calc(100% - 200px); 
+    transform: translateX(200px);
   }
 
   .header-image {
@@ -111,46 +125,46 @@
 
   .user-section {
     flex-direction: row;
-    align-items: flex-start;
+    justify-content: center;
   }
 
   .user-info {
-    margin-right: 1;
-    width: 100%;
-    text-align: center;
+    margin-right: 1em;
+    font-size: 0.9em;
   }
 
-  .login-button{
-    width: 100%;
-    margin-bottom: 0.5em;
-  }
-
-  .menu-icon {
-    margin-left: 0.5em;
-    font-size: 1.5em; 
+  .login-button,
+  .logout-button {
+    font-size: 0.9em;
   }
 }
 
 @media (max-width: 480px) {
   .header {
     padding: 0.5em;
+    width: 90%; 
   }
 
-  .title {
-    font-size: 5vw; 
+  .sidebar-active .header {
+    width: calc(100% - 150px); 
+    transform: translateX(150px);
   }
 
   .header-image {
-    max-width: 40vw;
+    max-width: 35vw;
   }
 
-  .login-button, .logout-button {
-    font-size: 1em; 
+  .title {
+    font-size: 5vw;
+  }
+
+  .login-button,
+  .logout-button {
+    font-size: 0.8em;
     padding: 0.4em 0.8em;
   }
 
   .menu-icon {
-    margin-left: 0.5em;
-    font-size: 1.5em;
+    font-size: 1.2em;
   }
 }

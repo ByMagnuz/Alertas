@@ -21,8 +21,8 @@ const SismoMapModal = ({ onClose }) => {
   }, []);
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
+    <div className="modal-overlayM">
+      <div className="modal-contentM">
         <button className="close-button" onClick={onClose}>
           X
         </button>
