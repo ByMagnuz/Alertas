@@ -14,13 +14,15 @@ const Sidebar = ({ onSelectOption, onToggleSidebar }) => {
     onToggleSidebar();
   };
 
+  const isCompact = window.innerWidth <= 480;
+
   return (
     <>
       <IconContext.Provider value={{ color: '#fff' }}>
         <div className="nav-icon" onClick={toggleSidebar}>
           <FaIcons.FaBars />
         </div>
-        <nav className={`sidebar-nav ${sidebar ? 'active' : ''}`}>
+        <nav className={`sidebar-nav ${sidebar ? 'active' : ''} ${isCompact ? 'compact' : ''}`}>
           <div className="sidebar-wrap">
             <div className="sidebar-close-icon" onClick={toggleSidebar}>
               <AiIcons.AiOutlineClose />

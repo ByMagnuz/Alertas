@@ -88,6 +88,9 @@ tbody tr:nth-child(odd) {
     width: 83%; 
     padding: 1em;
   }
+  .sidebar-active .activation-history{
+    margin-left: -75px;
+  }
 
   .filters select {
     width: 100%;

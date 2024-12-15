@@ -14,10 +14,6 @@
   background-color: #fff;
 }
 
-.sidebar-active .button-alert-container {
-  grid-template-columns: repeat(3, 1fr); 
-}
-
 /* Botones */
 .button-alert {
   width: 100%;
@@ -77,6 +73,13 @@ h3 {
 }
 
 /* Diseño Responsivo */
+/* Media queries para pantallas grandes */
+@media (min-width: 1367px) {
+  .sidebar-active .button-alert-container {
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
+
 /* Media queries para pantallas medianas */
 @media (max-width: 1366px) {
   .button-alert-container {
@@ -91,7 +94,6 @@ h3 {
     grid-template-columns: repeat(2, 1fr); 
     gap: 15px;
   }
-
 }
 
 /* Media queries para pantallas pequeñas */
@@ -153,6 +155,10 @@ h3 {
     grid-template-columns: 1fr; 
     gap: 10px;
   }
+  .sidebar-active .button-alert-container {
+    margin-left: -100px;
+    width: calc(100% - 0px);
+  }
 
   .button-alert {
     width: 70%; 
@@ -171,5 +177,4 @@ h3 {
     font-size: 1.2em; 
     top: -22px; 
   }
-
 }

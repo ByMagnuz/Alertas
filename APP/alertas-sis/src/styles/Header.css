@@ -147,7 +147,7 @@
 
   .sidebar-active .header {
     width: calc(100% - 150px); 
-    transform: translateX(150px);
+    transform: translateX(100px);
   }
 
   .header-image {

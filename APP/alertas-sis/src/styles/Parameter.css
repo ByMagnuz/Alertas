@@ -214,6 +214,9 @@
     width: 84%;
     padding: 0.8em; 
   }
+  .sidebar-active .parameter-config {
+    margin-left: -75px;
+  }
 
   .parameter-table {
     grid-template-columns: 0.5fr 0.5fr 1fr 1fr 1fr 1fr;
