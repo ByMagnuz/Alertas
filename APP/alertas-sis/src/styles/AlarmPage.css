@@ -41,7 +41,7 @@
 /* Estilo del ícono de alarma */
 .alarm-icon {
   font-size: 140px;
-  color: red ;
+  color: rgb(110, 109, 109) ;
   transition: color 0.5s;
 }
 
