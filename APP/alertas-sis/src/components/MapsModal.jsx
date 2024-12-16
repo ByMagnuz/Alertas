@@ -12,17 +12,12 @@ const MapsModal = ({ onClose }) => {
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <button className="close-button" onClick={onClose}>
-          X
-        </button>
+    <div className="map-containerP">
         <h2>Distancia del Radio</h2>
-
-        <div style={{ width: '100%', height: '400px', marginBottom: '20px' }}>
+        <div style={{ width: '100%', height: '300px', marginBottom: '5px' }}>
           <MapContainer
             center={center}
-            zoom={7}
+            zoom={5}
             style={{ width: '100%', height: '100%' }}
           >
             <TileLayer
@@ -52,7 +47,6 @@ const MapsModal = ({ onClose }) => {
           />
         </div>
       </div>
-    </div>
   );
 };
 

@@ -26,7 +26,7 @@ const SismosHistory = () => {
   };
 
   return (
-    <div className={`dynamic-sismos ${showModal ? 'modal-open' : ''}`}>
+    <div className={`dynamic-sismosS ${showModal ? 'modal-open' : ''}`}>
       <div className="sismos-history">
         <h2>Historial de Sismos</h2>
 
@@ -64,7 +64,6 @@ const SismosHistory = () => {
             </tbody>
           </table>
         </div>
-
         <SiGooglemaps
           className={`map-star-icon ${showModal ? 'active' : ''}`}
           onClick={() => setShowModal((prev) => !prev)}

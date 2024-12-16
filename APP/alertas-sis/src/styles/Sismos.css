@@ -10,10 +10,10 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   background-color: white; 
 }
-.map-container {
+.map-containerS {
   position: relative; 
   display: block;
-  width: 40%;
+  width: 30%;
   max-height: 210px;
   margin: 20px auto;
   padding: 20px; 
@@ -23,7 +23,21 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   background-color: white; 
 }
+.dynamic-sismosS {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  transition: all 0.3s ease-in-out;
+}
 
+.dynamic-sismosS.modal-open .sismos-history {
+  margin-right: -45px;
+  width: 55%; 
+}
+
+.map-containerS.hidden {
+  display: none; 
+}
 .table-containerSIS {
   padding: 1px;
   max-height: 200px;
@@ -83,11 +97,24 @@ h2 {
   transform: scale(1.1);
 }
 
-/* Media Queries para hacerlo responsivo */
+/* Pantallas medianas (menores a 768px) */
 @media (max-width: 768px) {
+  .dynamic-sismosS {
+    flex-direction: column; 
+    align-items: center; 
+    gap: 15px; 
+  }
+  .sidebar-active .sismos-history{
+    margin-left: -75px;
+  }
+
   .sismos-history {
     width: 95%; 
     padding: 1.5em;
+  }
+
+  .map-containerS {
+    width: 90%;
   }
 
   th, td {
@@ -99,13 +126,42 @@ h2 {
   }
 }
 
+/* Pantallas pequeñas (menores a 480px) */
 @media (max-width: 480px) {
-  .sismos-history {
-    width: 82%; 
-    padding: 1em;
+  .dynamic-sismosS {
+    flex-direction: column; 
+    gap: 5px; 
   }
-  .sidebar-active .sismos-history {
+
+  .sidebar-active .sismos-history{
     margin-left: -75px;
+  }
+ 
+  .sismos-history {
+    width: 80%;  
+  }
+  .dynamic-sismosS.modal-open .sismos-history {
+    margin-right: 40px; 
+    width: 81%;
+    margin: 0 auto;
+  }
+
+  .sidebar-active .dynamic-sismosS.modal-open .sismos-history {
+    margin-right: 40px; 
+    width: 81%;
+    margin: 0 auto;
+    margin-left: -75px;
+  }
+  .sidebar-active .dynamic-sismosS.modal-open .map-containerS {
+    margin-right: 40px; 
+    width: 81%;
+    margin: 0 auto;
+    margin-left: -75px;
+  }
+
+  .map-containerS {
+    width: 81%; 
+    margin: 10px auto;
   }
 
   th, td {
@@ -116,8 +172,5 @@ h2 {
     font-size: 1.2em;
     bottom: 5px;
     right: 5px;
-  }
-  .map-container{
-    width: 81%;
   }
 }

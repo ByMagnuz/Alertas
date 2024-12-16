@@ -21,7 +21,7 @@ const SismoMap = () => {
   }, []);
 
   return (
-    <div className="map-container">
+    <div className="map-containerS">
       <h2>Mapa de Sismos</h2>
       <MapContainer
         center={[19.294905673892874, -99.6402682600406]}

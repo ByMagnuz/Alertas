@@ -10,15 +10,45 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   background-color: white; 
 }
- .parameter-table {
-    display: grid;
-    grid-template-columns: 0.5fr 0.5fr 1fr 1fr 1fr 1fr;
-    gap: 0px;
-    align-items: center;
-    justify-items: center;
-    width: 100%;
-    margin-top: 15px;
-  }
+.dynamic-parameter {
+  display: flex; 
+  justify-content: flex-start; 
+  gap: 20px;
+  transition: all 0.3s ease-in-out; 
+}
+.dynamic-parameter.modal-openp .parameter-config { 
+  width: 55%;
+  margin-right: 0;
+  margin-left: 55px;
+}
+/* Configuración del Mapa */
+.map-containerP {
+  position: relative; 
+  display: block;
+  width: 30%;
+  max-height: 380px; 
+  padding: 20px;
+  justify-content: center;
+  border: 3px solid #333;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  margin-right: 55px;
+  margin: 20px 0;
+  height: 100%; 
+}
+.map-containerP.hidden {
+  display: none; 
+}
+.parameter-table {
+  display: grid;
+  grid-template-columns: 0.5fr 0.5fr 1fr 1fr 1fr 1fr;
+  gap: 0px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  margin-top: 15px;
+}
   
   .parameter-header, .parameter-row {
     display: contents;
@@ -100,6 +130,7 @@
   .update-button {
     grid-column: 1 / -1;
     justify-self: center;
+    margin-top: 20px;
     padding: 12px 20px;
     background-color: #333;
     border: none;
@@ -107,6 +138,10 @@
     font-weight: bold;
     color: white;
     cursor: pointer;
+    display: flex; /* Asegura que flexbox se use */
+    justify-content: center; /* Centra contenido en el botón */
+    align-items: center; /* Centra contenido verticalmente */
+    text-align: center;
   }
   
   .update-button:hover {
@@ -180,6 +215,14 @@
     width: 70%;
     padding: 1em; 
   }
+  .dynamic-parameter {
+    flex-direction: column; 
+    gap: 10px;
+  }
+  .dynamic-parameter.modal-openp .parameter-config {
+    width: 70%;
+    margin: 0 auto;
+  }
 
   .parameter-table {
     grid-template-columns: 0.2fr 0.2fr 0.6fr 0.6fr 0.6fr 0.6fr;
@@ -214,7 +257,29 @@
     width: 84%;
     padding: 0.8em; 
   }
+  .dynamic-parameter {
+    flex-direction: column; 
+    gap: 5px;
+  }
+  .map-containerP{
+      width: 81%; 
+      margin: 10px auto;
+    }
+  .dynamic-parameter.modal-openp .parameter-config {
+      width: 84%;
+      margin: 0 auto;
+    }
   .sidebar-active .parameter-config {
+    margin-left: -75px;
+  }
+  .sidebar-active .dynamic-parameter.modal-openp .parameter-config {
+    width: 70%;
+    margin: 0 auto;
+    margin-left: -75px;
+  }
+  .sidebar-active .dynamic-parameter.modal-openp .map-containerP{
+    width: 70%;
+    margin: 0 auto;
     margin-left: -75px;
   }
 
