@@ -5,7 +5,7 @@ const char* ssid = "GMODERNA1";
 const char* password = "f384r208a1";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://192.168.71.245:5000/api/esp32/alert"; 
+const char* serverUrl = "http://192.168.3.2:5000/api/esp32/alert"; 
 
 const int botonAlertamientoPin = 12; 
 const int botonEvacuacionPin = 13;
@@ -52,7 +52,7 @@ void enviarAlerta(String tipoAlerta) {
     http.addHeader("Content-Type", "application/json");
 
   
-     String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"Elevador\", \"tipo\":\"" + tipoAlerta + "\"}";
+     String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"Sistemas\", \"tipo\":\"" + tipoAlerta + "\"}";
 
     int httpResponseCode = http.POST(jsonData);
 
@@ -77,7 +77,7 @@ void enviarCheckIn() {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-    String jsonData = "{\"alertType\":\"check-in\", \"nombre\":\"Elevador\", \"tipo\":\"check-in\"}";
+    String jsonData = "{\"alertType\":\"check-in\", \"nombre\":\"Sistemas\", \"tipo\":\"check-in\"}";
     int httpResponseCode = http.POST(jsonData);
 
     if (httpResponseCode > 0) {

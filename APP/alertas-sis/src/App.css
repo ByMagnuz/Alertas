@@ -1,22 +1,30 @@
 /* Estilo general de la aplicación */
-.app-background {
+/* .app-background {
   min-height: 100vh;
   display: flex;
+  background-color: rgb(253, 157, 13);
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   padding: 0 20px; 
+} */
+
+body{
+  background-image: url('  https://4kwallpapers.com/images/walls/thumbs_3t/5591.jpg'); 
+  /* background-image: url('https://images.pexels.com/photos/2339009/pexels-photo-2339009.jpeg?');  */
+  /* background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1124&q=100'); */
+  /* background-image: url('https://www.publimetro.cl/resizer/v2/GKREN47YOBEP5LVT6BMMICWCKU.jpg?smart=true&auth=4dd2f3a9fd1eeb8275655920191ae5e192ca87d3cae5bf9ba6bba8f248267135&width=1440&height=808'); */
+   background-size: cover;
 }
 
-.app-container {
-  /* background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1124&q=100'); */
-  background-color: rgb(253, 157, 13); 
-  width: 100%;
-  height: 100%;
-}
+/* .app-container {
+  /* display: fixed;
+  /* background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1124&q=100');  */
+  /* min-height: 100vh; */ 
 /* Contenido central */
+/* } */
+
 .app-content {
-  background-color: rgb(235, 199, 0);
   flex: 1;
   width: 100%;
   height: 100%;
@@ -29,7 +37,7 @@
 /* Cabecera */
 .header-container {
   width: 100%;
-  margin-bottom: 20px;
+  /* margin-bottom: 20px; */
 }
 
 .main-content {

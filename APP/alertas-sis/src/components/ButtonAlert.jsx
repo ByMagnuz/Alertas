@@ -14,14 +14,14 @@ import specificImage8 from '../assets/corpo.png';
 const ButtonAlert = () => {
   const [activeDiv, setActiveDiv] = useState(null);
   const [divStatus, setDivStatus] = useState({
-    Sistemas: 'desactivado',
-    Administración: 'desactivado',
-    Recepción1: 'desactivado',
-    Oficina: 'desactivado',
-    Recepción2: 'desactivado',
-    Caseta_LV: 'desactivado',
-    Caseta_AG: 'desactivado',
-    Finajil: 'desactivado'
+    Sistemas: { status: 'Desactivado', activacion: '---' },
+    Administración: { status: 'Desactivado', activacion: '---' },
+    Recepción1: { status: 'Desactivado', activacion: '---' },
+    Oficina: { status: 'Desactivado', activacion: '---' },
+    Recepción2: { status: 'Desactivado', activacion: '---' },
+    Caseta_LV: { status: 'Desactivado', activacion: '---' },
+    Caseta_AG: { status: 'Desactivado', activacion: '---' },
+    Finajil: { status: 'Desactivado', activacion: '---' },
   });
 
   useEffect(() => {
@@ -29,11 +29,14 @@ const ButtonAlert = () => {
 
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      const { nombre, alertType } = data;
+      const { nombre, alertType, activacion } = data;
 
       setDivStatus(prevStatus => ({
         ...prevStatus,
-        [nombre]: alertType === 'check-in' ? 'activado' : 'desactivado'
+        [nombre]: {
+          status: alertType === 'check-in' ? 'Activado' : 'Desactivado',
+          activacion: activacion || '---',
+        },
       }));
     };
 
@@ -54,7 +57,6 @@ const ButtonAlert = () => {
     setActiveDiv(null);
   };
 
-  // Map de imágenes según el nombre del div
   const images = {
     Sistemas: specificImage1,
     Administración: specificImage2,
@@ -74,14 +76,16 @@ const ButtonAlert = () => {
   return (
     <div className="button-alert-container">
       {Object.keys(divStatus).map((name) => (
-        <div
-          key={name}
-          className="button-alert"
-          onClick={() => openDiv(name)}
-        >
+        <div key={name} className="button-alert" onClick={() => openDiv(name)}>
+
+          <div className="button-info">
+            <p><strong>Name:</strong> {name}</p>
+            <p><strong>Status:</strong> {divStatus[name].status}</p>
+            <p><strong>Activación:</strong> {divStatus[name].activacion}</p>
+          </div>
           <CiPower
             className="power-icon"
-            style={{ color: divStatus[name] === 'activado' ? 'green' : 'red' }}
+            style={{ color: divStatus[name].status === 'Activado' ? 'green' : 'red' }}
           />
         </div>
       ))}

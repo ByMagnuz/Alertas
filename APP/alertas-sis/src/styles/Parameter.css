@@ -5,10 +5,14 @@
   margin: 20px auto;
   padding: 15px; 
   justify-content: center;
-  border: 3px solid #333;
   border-radius: 15px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  background-color: white; 
+ 
+  backdrop-filter: blur(3px) saturate(101%);
+  -webkit-backdrop-filter: blur(3px) saturate(101%);
+  background-color: rgba(207, 188, 188, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.125);
 }
 .dynamic-parameter {
   display: flex; 
@@ -125,6 +129,14 @@
     background-color: #333;
     color: white;
     border: 1px solid #555;
+
+    backdrop-filter: blur(2px) saturate(20%);
+    -webkit-backdrop-filter: blur(2px) saturate(20%);
+    background-color: rgba(51, 51, 51, 0.526);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.125);
+
+    
   }
   
   .update-button {
@@ -142,6 +154,13 @@
     justify-content: center; /* Centra contenido en el botón */
     align-items: center; /* Centra contenido verticalmente */
     text-align: center;
+
+   backdrop-filter: blur(2px) saturate(20%);
+    -webkit-backdrop-filter: blur(2px) saturate(20%);
+    background-color: rgba(0, 0, 0, 0.70);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.125);
+
   }
   
   .update-button:hover {

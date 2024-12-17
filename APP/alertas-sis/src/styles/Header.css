@@ -5,10 +5,17 @@
   align-items: center;
   padding: 1.25em; 
   background-color: rgb(243, 197, 12);
-  border-radius: 1em;
-  margin: 0.5em;
+  border-bottom-right-radius: 1em;
+  border-bottom-left-radius: 1em;
+  margin-bottom: 5px;
   height: fit-content; 
   transition: transform 0.3s ease, width 0.3s ease;
+
+  backdrop-filter: blur(3px) saturate(200%);
+    -webkit-backdrop-filter: blur(3px) saturate(200%);
+    background-color: rgba(243, 197, 12, 0.69);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.125);
 }
 
 .sidebar-active .header {
@@ -97,13 +104,12 @@
     stroke-dashoffset: 0;
   }
 }
-
 /* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
     padding: 0.5em;
-    width: 90%; 
+    width: 97%; 
   }
 
   .sidebar-active .header {
@@ -142,7 +148,7 @@
 @media (max-width: 480px) {
   .header {
     padding: 0.5em;
-    width: 90%; 
+    width: 100%; 
   }
 
   .sidebar-active .header {
