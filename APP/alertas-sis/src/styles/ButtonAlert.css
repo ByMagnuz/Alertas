@@ -66,20 +66,18 @@
 /* Modal */
 .modal-overlay2 {
   position: fixed;
-  top: 10;
-  left: 10;
+  display: flex;
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.7); 
-  display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
+  z-index: 1;
 }
 
 .modal-content2 {
-  width: 600px;
-  height: 350px;
+  width: 40%;
+  height:40%;
   background-size: cover;
   background-position: center;
   border-radius: 15px;
@@ -192,7 +190,7 @@ h3 {
 /* Para pantallas muy pequeñas */
 @media (max-width: 480px) {
   .button-alert-container {
-    width: 80%;
+    width: 85%;
     grid-template-columns: 1fr; 
     gap: 10px;
   }
@@ -202,7 +200,7 @@ h3 {
   }
 
   .button-alert {
-    width: 70%; 
+    width: 87%; 
     height: 70px;
   }
 
@@ -216,8 +214,13 @@ h3 {
   .modal-content2 {
     width: 80%; 
     height: 147px; 
-    padding: 5px;
+
   }
+  .modal-overlay2{
+    position: fixed;
+    bottom: 10px;
+    left: 2px;
+}
   h3 {
     font-size: 1.2em; 
     top: -22px; 

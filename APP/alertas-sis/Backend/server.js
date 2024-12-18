@@ -370,7 +370,7 @@ app.post('/api/sismo-alert', async (req, res) => {
 
                 try {
                     // Enviar señal al ESP32
-                    await axios.post('http://192.168.71.115/activate-sir', { alertType: tipo });
+                    await axios.post('http://192.168.71.208/activate-sir', { alertType: tipo });
                     console.log(`Señal enviada al ESP32 inicial: ${tipo}`);
                     res.status(200).send(`Señal ${tipo} redirigida correctamente`);
                 } catch (error) {

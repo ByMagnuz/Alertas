@@ -7,7 +7,7 @@ import MapsModal from './MapsModal';
 
 const ParameterConfig = () => {
   const [parametros, setParametros] = useState([]);
-  const [showMap, setShowMap] = useState(false);
+  const [showMap, setShowMap] = useState(true);
 
   // Obtener parámetros desde el servidor
   useEffect(() => {

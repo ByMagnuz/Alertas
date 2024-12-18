@@ -5,7 +5,7 @@ const char* ssid = "GMODERNA1";
 const char* password = "f384r208a1";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://192.168.71.245:5000/api/esp32/senal"; 
+const char* serverUrl = "http://192.168.3.2:5000/api/esp32/senal"; 
 
 // Pines de entrada
 const int controlConectadoPin = 18;  

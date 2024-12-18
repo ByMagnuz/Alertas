@@ -3,7 +3,8 @@ import { RiAlarmWarningFill } from "react-icons/ri";
 import '../styles/AlarmPage.css';
 
 const AlarmPage = () => {
-  const [alarmState, setAlarmState] = useState('desactivada'); // 'desactivada', 'encendida', 'activada'
+  const [alarmState, setAlarmState] = useState('desactivada'); // 'desactivada', 'encendida', 'activada', 'sismo'
+  const [sismoMessage, setSismoMessage] = useState('');
 
   useEffect(() => {
     // Conectar al servidor WebSocket
@@ -21,6 +22,9 @@ const AlarmPage = () => {
         setAlarmState('encendida');
       } else if (data.alertType === 'Sirena') {
         setAlarmState('activada');
+      }else if (data.alertType === 'Sismo') {
+        setAlarmState('sismo');
+        setSismoMessage(data.mensaje || '¡SISMO EN PROGRESO!');
       }
     };
 
@@ -56,6 +60,11 @@ const AlarmPage = () => {
         {alarmState === 'activada' && (
           <div className="warning" style={{ backgroundColor: 'green', color: 'white', animation: 'pulse 1.5s infinite' }}>
             🚨 Sirena Activada 🚨
+          </div>
+        )}
+        {alarmState === 'sismo' && (
+          <div className="warning" style={{backgroundColor: 'green', color: 'white', animation: 'pulse 1.5s infinite' }}>
+            {sismoMessage}
           </div>
         )}
       </div>

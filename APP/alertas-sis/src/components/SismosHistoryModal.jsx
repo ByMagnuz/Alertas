@@ -6,7 +6,7 @@ import SismoMapModal from './SismoMapModal';
 const SismosHistory = () => {
   const [sismos, setSismos] = useState([]);
   const [rango, setRango] = useState('todos');
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(true);
 
   useEffect(() => {
     const fetchSismosData = async () => {
