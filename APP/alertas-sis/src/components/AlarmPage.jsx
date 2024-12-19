@@ -25,7 +25,7 @@ const AlarmPage = () => {
       }else if (data.alertType === 'Sismo') {
         setAlarmState('sismo');
         setSismoMessage(data.mensaje || '¡SISMO EN PROGRESO!');
-      }else if (data.alertType === 'no-check-in' && data.nombre === 'ESP32_Inical'){
+      }else if (data.alertType === 'no-check-in' && data.nombre === 'ESP32_Inicial'){
         setAlarmState('desactivada');
         console.log('No se recibio el check-in de ESP32_Inicial');
       }
@@ -51,6 +51,7 @@ const AlarmPage = () => {
         {alarmState === 'desactivada' && (
           <div className="warning">
             ⚠️ Alarma desactivada ⚠️
+            
           </div>
         )}
         {alarmState === 'encendida' && (

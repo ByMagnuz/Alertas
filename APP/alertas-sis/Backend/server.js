@@ -11,7 +11,7 @@ const WS_PORT = 8080;
 
 // Tempo de señal de check-in
 let lastCheckInTimes = {}; 
-const CHECK_IN_INTERVAL = 5 * 60 * 1000; 
+const CHECK_IN_INTERVAL = 2 * 60 * 1000; 
 
 const clients = {};
 
@@ -266,16 +266,22 @@ app.get('/api/parametros', async (req, res) => {
 app.post('/api/esp32/senal', async (req, res) => {
     const { alertType, nombre, tipo } = req.body;
     console.log(req.body);
-
     try {
-        const tiposValidos = ['ControlConectado', 'EncendidoTorreta', 'Sirena'];
-        if (!tiposValidos.includes(tipo)) {
+        const tiposValidos = ['ControlConectado', 'EncendidoTorreta', 'Sirena', 'check-in'];
+        if (!tiposValidos.includes(alertType)) {
             return res.status(400).send('Tipo de señal no válida');
         }
-        broadcast({ nombre, alertType });
-        console.log(`Señal ${tipo} recibida y enviada al cliente WebSocket`);
-        
-        res.status(200).send(`Señal ${tipo} recibida y enviada correctamente`);
+
+        if (alertType === 'check-in') {
+            lastCheckInTimes[nombre] = Date.now();
+            console.log(`Check-in recibido de ${nombre}`);
+            broadcast({ nombre, alertType: 'check-in' });
+            res.status(200).send('Check-in recibido');
+        } else {
+            broadcast({ nombre, alertType });
+            console.log(`Señal ${tipo} recibida y enviada al cliente WebSocket`);
+            res.status(200).send(`Señal ${tipo} recibida y enviada correctamente`);
+        }
     } catch (err) {
         console.error('Error al procesar la señal del ESP32:', err);
         res.status(500).send('Error al procesar la señal del ESP32');
@@ -296,7 +302,7 @@ app.post('/api/esp32/alert', async (req, res) => {
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
 
-            axios.post('http://192.168.71.115/activate-sir', { alertType })
+            axios.post('http://192.168.71.208/activate-sir', { alertType })
                 .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
