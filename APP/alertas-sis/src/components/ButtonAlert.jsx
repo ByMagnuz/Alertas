@@ -11,6 +11,7 @@ import specificImage6 from '../assets/Caseta_L.V.png';
 import specificImage7 from '../assets/Caseta_A.G.png';
 import specificImage8 from '../assets/corpo.png';
 
+const excludeNames = ['ESP32_Inicial']
 const ButtonAlert = () => {
   const [activeDiv, setActiveDiv] = useState(null);
   const [divStatus, setDivStatus] = useState({
@@ -31,13 +32,16 @@ const ButtonAlert = () => {
       const data = JSON.parse(event.data);
       const { nombre, alertType, activacion } = data;
 
-      setDivStatus(prevStatus => ({
-        ...prevStatus,
-        [nombre]: {
-          status: alertType === 'check-in' ? 'Activado' : 'Desactivado',
-          activacion: activacion || '---',
-        },
-      }));
+
+     if(!excludeNames.includes(nombre)){ 
+        setDivStatus(prevStatus => ({
+          ...prevStatus,
+          [nombre]: {
+            status: alertType === 'check-in' ? 'Activado' : 'Desactivado',
+            activacion: activacion || '---',
+          },
+        }));
+     }
     };
 
     socket.onclose = () => {

@@ -1,8 +1,8 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-const char* ssid = "GMODERNA1";
-const char* password = "f384r208a1";
+const char* ssid = "-------";
+const char* password = "-------";
 
 // Dirección del servidor Node.js
 const char* serverUrl = "http://192.168.3.2:5000/api/esp32/alert"; 

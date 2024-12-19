@@ -5,7 +5,8 @@ const char* ssid = "GMODERNA1";
 const char* password = "f384r208a1";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://192.168.3.2:5000/api/esp32/senal"; 
+const char* serverUrl = "http://192.168.3.2:5000/api/esp32/senal";
+const char* checkInUrl = "http://192.168.3.2:5000/api/esp32/alert"; 
 
 // Pines de entrada
 const int controlConectadoPin = 18;  
@@ -15,10 +16,11 @@ const int sirenaPin = 21;
 // Pin de salida
 const int actSirenaPin = 23; 
 
-// Variables para el control de alertas
-String activeAlert = ""; // Almacena la alerta activa
+String activeAlert = ""; 
 unsigned long lastAlertTime = 0;
-const unsigned long alertInterval = 30000; // Intervalo de 30 segundos para enviar la alerta
+unsigned long lastCheckInTime = 0;
+const unsigned long alertInterval = 30000; 
+const unsigned long checkInInterval = 60000; 
 
 void setup() {
   Serial.begin(115200);
@@ -38,10 +40,9 @@ void setup() {
 }
 
 void loop() {
-  // Verificar si se ha presionado algún botón para activar una nueva alerta
   if (digitalRead(controlConectadoPin) == LOW && activeAlert != "ControlConectado") {
     activeAlert = "ControlConectado";
-    lastAlertTime = 0;  // Reinicia el tiempo para enviar inmediatamente
+    lastAlertTime = 0;
     Serial.println("Alerta activada: ControlConectado");
   } 
   else if (digitalRead(encendidoTorretaPin) == LOW && activeAlert != "EncendidoTorreta") {
@@ -55,10 +56,14 @@ void loop() {
     Serial.println("Alerta activada: Sirena");
   }
 
-  // Enviar la alerta activa cada 30 segundos
   if (!activeAlert.isEmpty() && (millis() - lastAlertTime >= alertInterval)) {
     enviarAlerta(activeAlert);
-    lastAlertTime = millis(); // Actualizar el tiempo del último envío
+    lastAlertTime = millis(); 
+  }
+
+  if (millis() - lastCheckInTime >= checkInInterval) {
+    enviarCheckIn();
+    lastCheckInTime = millis(); 
   }
 
   delay(100); 
@@ -85,5 +90,29 @@ void enviarAlerta(String tipoAlerta) {
     http.end();
   } else {
     Serial.println("No conectado al WiFi");
+  }
+}
+
+void enviarCheckIn() {
+  if (WiFi.status() == WL_CONNECTED) {
+    HTTPClient http;
+
+    http.begin(checkInUrl);
+    http.addHeader("Content-Type", "application/json");
+
+    String jsonData = "{\"alertType\":\"check-in\", \"nombre\":\"ESP32_Inicial\", \"tipo\":\"check-in\"}";
+
+    int httpResponseCode = http.POST(jsonData);
+
+    if (httpResponseCode > 0) {
+      String response = http.getString();
+      Serial.println("Check-in respuesta del servidor: " + response);
+    } else {
+      Serial.println("Error en la petición de check-in");
+    }
+
+    http.end();
+  } else {
+    Serial.println("No conectado al WiFi para enviar check-in");
   }
 }
