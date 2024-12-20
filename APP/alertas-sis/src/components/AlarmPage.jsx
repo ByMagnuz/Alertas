@@ -1,49 +1,81 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { RiAlarmWarningFill } from "react-icons/ri";
 import '../styles/AlarmPage.css';
 
 const AlarmPage = () => {
   const [alarmState, setAlarmState] = useState('desactivada'); // 'desactivada', 'encendida', 'activada', 'sismo'
   const [sismoMessage, setSismoMessage] = useState('');
+  const [isSismoActive, setIsSismoActive] = useState(false); // Bandera para prioridad de sismo
+  const [timer, setTimer] = useState(null); // Para controlar el temporizador
+
+  // Función para limpiar el temporizador
+  const clearTimer = useCallback(() => {
+    if (timer) {
+      clearTimeout(timer);
+      setTimer(null);
+    }
+  }, [timer]);
+
+  // Función para iniciar un temporizador de 30 segundos
+  const startTimer = useCallback(() => {
+    clearTimer(); 
+    const newTimer = setTimeout(() => {
+      setIsSismoActive(false);
+      setAlarmState('desactivada'); 
+    }, 30000);
+    setTimer(newTimer);
+  }, [clearTimer]);
 
   useEffect(() => {
-    // Conectar al servidor WebSocket
     const socket = new WebSocket('ws://localhost:8080');
 
-    
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
       console.log("Datos recibidos:", data);
 
-      // Actualizar el estado de la alarma según la señal recibida
-      if (data.alertType === 'ControlConectado') {
-        setAlarmState('desactivada');
-      } else if (data.alertType === 'EncendidoTorreta') {
-        setAlarmState('encendida');
-      } else if (data.alertType === 'Sirena') {
-        setAlarmState('activada');
-      }else if (data.alertType === 'Sismo') {
-        setAlarmState('sismo');
+      // Si la señal es 'Sismo' y no está activa otra señal de sismo
+      if (data.alertType === 'Sismo' && !isSismoActive) {
+        setIsSismoActive(true); 
+        setAlarmState('Sismo');
         setSismoMessage(data.mensaje || '¡SISMO EN PROGRESO!');
-      }else if (data.alertType === 'no-check-in' && data.nombre === 'ESP32_Inicial'){
-        setAlarmState('desactivada');
-        console.log('No se recibio el check-in de ESP32_Inicial');
+        startTimer(); 
+      } 
+      
+      // Si otra señal llega y no hay prioridad de sismo
+      else if (!isSismoActive) {
+        if (data.alertType === 'ControlConectado') {
+          clearTimer();
+          setAlarmState('desactivada');
+        } else if (data.alertType === 'EncendidoTorreta') {
+          clearTimer();
+          setAlarmState('encendida');
+        } else if (data.alertType === 'Sirena') {
+          clearTimer();
+          setAlarmState('activada');
+        } else if (data.alertType === 'no-check-in' && data.nombre === 'ESP32_Inicial') {
+          clearTimer();
+          setAlarmState('desactivada');
+          console.log('No se recibió el check-in de ESP32_Inicial');
+        }
       }
     };
 
     socket.onclose = () => {
       console.log('Conexión WebSocket cerrada');
     };
+
     return () => {
       socket.close();
+      clearTimer();
     };
-  }, []);
+  }, [isSismoActive, startTimer, clearTimer]);
 
   return (
     <div className="alarm-container">
       {/* Div para el icono de la alarma */}
       <div className="alarm-icon-container">
-        <RiAlarmWarningFill className={`alarm-icon ${alarmState === 'activada' ? 'active' : alarmState === 'encendida' ? 'encendida' : ''}`} />
+        <RiAlarmWarningFill className={`alarm-icon ${alarmState === 'activada' ? 'active' :
+           alarmState === 'encendida' ? 'encendida' : alarmState === 'Sismo' ? 'Sismo' : ''}`} />
       </div>
 
       {/* Div para la alerta */}
@@ -51,23 +83,19 @@ const AlarmPage = () => {
         {alarmState === 'desactivada' && (
           <div className="warning">
             ⚠️ Alarma desactivada ⚠️
-            
           </div>
         )}
         {alarmState === 'encendida' && (
-          // <div className="warning" style={{ backgroundColor: 'reen', color: 'black' }}>
-          //   🔔 Alarma Encendida 🔔
-          // </div>
-          <div  >
-        </div>
+          <div >
+          </div>
         )}
         {alarmState === 'activada' && (
           <div className="warning" style={{ backgroundColor: 'green', color: 'white', animation: 'pulse 1.5s infinite' }}>
             🚨 Sirena Activada 🚨
           </div>
         )}
-        {alarmState === 'sismo' && (
-          <div className="warning" style={{backgroundColor: 'green', color: 'white', animation: 'pulse 1.5s infinite' }}>
+        {alarmState === 'Sismo' && (
+          <div className="warning" style={{ backgroundColor: 'green', color: 'white', animation: 'pulse 1.5s infinite' }}>
             {sismoMessage}
           </div>
         )}

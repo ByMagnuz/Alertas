@@ -1,8 +1,8 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-const char* ssid = "-------";
-const char* password = "-------";
+const char* ssid = "GMODERNA1";
+const char* password = "f384r208a1";
 
 // Dirección del servidor Node.js
 const char* serverUrl = "http://192.168.3.2:5000/api/esp32/alert"; 
@@ -15,21 +15,19 @@ const unsigned long checkInInterval = 3 * 60 * 1000;
 
 void setup() {
   Serial.begin(115200);
-  WiFi.begin(ssid, password);
+  conectarWiFi();
 
-  // Configurar los pines de los botones como entradas
   pinMode(botonAlertamientoPin, INPUT_PULLUP);
   pinMode(botonEvacuacionPin, INPUT_PULLUP);
-
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
-    Serial.println("Conectando al WiFi...");
-  }
-  Serial.println("Conectado al WiFi");
 }
 
 void loop() {
-  // Verificar si hay alguna señal de los botones
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("WiFi desconectado. Intentando reconectar...");
+    conectarWiFi();
+  }
+
+
   if (digitalRead(botonAlertamientoPin) == LOW) {
     enviarAlerta("Alertamiento");
   } else if (digitalRead(botonEvacuacionPin) == LOW) {
@@ -44,6 +42,15 @@ void loop() {
   delay(500);  
 }
 
+void conectarWiFi() {
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Conectando al WiFi...");
+  }
+  Serial.println("Conectado al WiFi: " + WiFi.localIP().toString());
+}
+
 void enviarAlerta(String tipoAlerta) {
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
@@ -51,9 +58,7 @@ void enviarAlerta(String tipoAlerta) {
     http.begin(serverUrl);
     http.addHeader("Content-Type", "application/json");
 
-  
-     String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"Sistemas\", \"tipo\":\"" + tipoAlerta + "\"}";
-
+    String jsonData = "{\"alertType\":\"" + tipoAlerta + "\", \"nombre\":\"Sistemas\", \"tipo\":\"" + tipoAlerta + "\"}";
     int httpResponseCode = http.POST(jsonData);
 
     if (httpResponseCode > 0) {
@@ -63,7 +68,6 @@ void enviarAlerta(String tipoAlerta) {
       Serial.println("Error en la petición POST");
     }
 
-    // Finalizar la conexión
     http.end();
   } else {
     Serial.println("No conectado al WiFi");

@@ -49,6 +49,9 @@
   color: limegreen;
 }
 
+.alarm-icon.Sismo {
+  color: limegreen;
+}
 .alarm-icon.active {
   color: limegreen;
   animation: flash 1s infinite;

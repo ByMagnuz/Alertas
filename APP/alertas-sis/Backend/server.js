@@ -302,7 +302,7 @@ app.post('/api/esp32/alert', async (req, res) => {
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
 
-            axios.post('http://192.168.71.208/activate-sir', { alertType })
+            axios.post('http://192.168.71.139/activate-sir', { alertType })
                 .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
@@ -376,9 +376,10 @@ app.post('/api/sismo-alert', async (req, res) => {
 
                 try {
                     // Enviar señal al ESP32
-                    await axios.post('http://192.168.71.208/activate-sir', { alertType: tipo });
-                    console.log(`Señal enviada al ESP32 inicial: ${tipo}`);
-                    res.status(200).send(`Señal ${tipo} redirigida correctamente`);
+                    await axios.post('http://192.168.71.139/activate-sir', { alertType: nombre });
+                    console.log(`Señal enviada al ESP32 inicial: ${nombre}`);
+                    res.status(200).send(`Señal ${nombre} redirigida correctamente`);
+                    broadcast({alertType: nombre})
                 } catch (error) {
                     console.error('Error al enviar la señal al ESP32 inicial:', error);
                     res.status(500).send('Error al redirigir la señal');
