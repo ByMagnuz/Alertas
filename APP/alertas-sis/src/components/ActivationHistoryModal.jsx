@@ -51,6 +51,7 @@ const ActivationHistory = () => {
           <option value="">Ubicación</option>
           <option value="Elevador">Elevador</option>
           <option value="Laboratorio">Laboratorio</option>
+          <option value="Sismo">Sismo</option>
         </select>
 
         <select onChange={handleTipoChange} value={tipoFiltro}>

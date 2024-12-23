@@ -1,16 +1,15 @@
-
 import React, { useState, useEffect } from "react";
 import "../styles/Temporizador.css";
 
-const Temporizador = () => {
-  const [minutos, setMinutos] = useState(7); 
-  const [segundos, setSegundos] = useState(30);
+const Temporizador = ({ initialMinutes, initialSeconds, onTimerEnd }) => {
+  const [minutos, setMinutos] = useState(initialMinutes);
+  const [segundos, setSegundos] = useState(initialSeconds);
 
   useEffect(() => {
     const interval = setInterval(() => {
       if (segundos === 0 && minutos === 0) {
         clearInterval(interval);
-        // alert("¡El tiempo se acabó!");
+        if (onTimerEnd) onTimerEnd();
       } else if (segundos === 0) {
         setSegundos(59);
         setMinutos((prevMinutos) => prevMinutos - 1);
@@ -20,7 +19,7 @@ const Temporizador = () => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [segundos, minutos]);
+  }, [segundos, minutos, onTimerEnd]);
 
   const formatTime = (unit) => (unit < 10 ? `0${unit}` : unit);
 

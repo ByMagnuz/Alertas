@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { CiPower } from "react-icons/ci";
 import '../styles/ButtonAlert.css';
+import Temporizador from "../components/TemporizadorModal";
 import corpo from '../assets/corpo.png';
 import specificImage1 from '../assets/Elevador_sis.png';
 import specificImage2 from '../assets/Elevador_Admin.png';
@@ -11,45 +12,129 @@ import specificImage6 from '../assets/Caseta_L.V.png';
 import specificImage7 from '../assets/Caseta_A.G.png';
 import specificImage8 from '../assets/corpo.png';
 
-const excludeNames = ['ESP32_Inicial']
+const excludeNames = ['ESP32_Inicial'];
+
 const ButtonAlert = () => {
   const [activeDiv, setActiveDiv] = useState(null);
   const [divStatus, setDivStatus] = useState({
-    Sistemas: { status: 'Desactivado', activacion: '---' },
-    Administración: { status: 'Desactivado', activacion: '---' },
-    Recepción1: { status: 'Desactivado', activacion: '---' },
-    Oficina: { status: 'Desactivado', activacion: '---' },
-    Recepción2: { status: 'Desactivado', activacion: '---' },
-    Caseta_LV: { status: 'Desactivado', activacion: '---' },
-    Caseta_AG: { status: 'Desactivado', activacion: '---' },
-    Finajil: { status: 'Desactivado', activacion: '---' },
+    Sistemas: { status: 'Inactivo', activacion: '---' },
+    Administración: { status: 'Inactivo', activacion: '---' },
+    Recepción1: { status: 'Inactivo', activacion: '---' },
+    Oficina: { status: 'Inactivo', activacion: '---' },
+    Recepción2: { status: 'Inactivo', activacion: '---' },
+    Caseta_LV: { status: 'Inactivo', activacion: '---' },
+    Caseta_AG: { status: 'Inactivo', activacion: '---' },
+    Finajil: { status: 'Inactivo', activacion: '---' },
   });
 
+  const [timerConfig, setTimerConfig] = useState(null); 
+  const [showTimer, setShowTimer] = useState(false)
+
+  const images = useMemo(() => ({
+    Sistemas: specificImage1,
+    Administración: specificImage2,
+    Recepción1: specificImage3,
+    Oficina: specificImage4,
+    Recepción2: specificImage5,
+    Caseta_LV: specificImage6,
+    Caseta_AG: specificImage7,
+    Finajil: specificImage8,
+    default: corpo,
+  }), []);
+
+  const getImageForDiv = useCallback((divName) => {
+    return images[divName] || images.default;
+  }, [images]);
+
   useEffect(() => {
-    const socket = new WebSocket('ws://localhost:8080');
+    let socket;
+    const timers = {};
 
-    socket.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      const { nombre, alertType, activacion } = data;
-
-
-     if(!excludeNames.includes(nombre)){ 
-        setDivStatus(prevStatus => ({
-          ...prevStatus,
-          [nombre]: {
-            status: alertType === 'check-in' ? 'Activado' : 'Desactivado',
-            activacion: activacion || '---',
-          },
-        }));
-     }
+    const reconnect = () => {
+      console.log("Intentando reconectar WebSocket...");
+      setTimeout(() => {
+        initializeWebSocket();
+      }, 5000);
     };
 
-    socket.onclose = () => {
-      console.log('Conexión WebSocket cerrada');
+    const initializeWebSocket = () => {
+      socket = new WebSocket('ws://localhost:8080');
+
+      socket.onopen = () => {
+        console.log("WebSocket conectado.");
+      };
+
+      socket.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        const { nombre, alertType, tipo } = data;
+
+        if (!excludeNames.includes(nombre)) {
+          setDivStatus(prevStatus => {
+            const updatedStatus = { ...prevStatus };
+
+            if (alertType === 'check-in') {
+              updatedStatus[nombre] = {
+                ...updatedStatus[nombre],
+                status: 'Activado',
+              };
+            }
+
+            if (tipo) {
+              updatedStatus[nombre] = {
+                ...updatedStatus[nombre],
+                activacion: tipo,
+              };
+
+              if (timers[nombre]) {
+                clearTimeout(timers[nombre]);
+              }
+
+              if (tipo === "Evacuación") {
+                setTimerConfig({ minutes: 0, seconds: 30 });
+                setShowTimer(true);
+              } else if (tipo === "Alertamiento") {
+                setTimerConfig({ minutes: 1, seconds: 30 });
+                setShowTimer(true);
+              }
+
+              timers[nombre] = setTimeout(() => {
+                setDivStatus(prevStatus => ({
+                  ...prevStatus,
+                  [nombre]: {
+                    ...prevStatus[nombre],
+                    activacion: '---',
+                  },
+                }));
+                delete timers[nombre];
+              }, 5 * 60 * 1000); 
+
+
+            }
+
+            return updatedStatus;
+          });
+        }
+      };
+
+      socket.onclose = () => {
+        console.log("WebSocket desconectado. Reconectando...");
+        reconnect();
+      };
+
+      socket.onerror = (error) => {
+        console.error("WebSocket error:", error);
+        socket.close();
+      };
     };
+
+    initializeWebSocket();
 
     return () => {
-      socket.close();
+      Object.values(timers).forEach(clearTimeout);
+      if (socket) {
+        socket.close();
+        console.log("WebSocket cerrado.");
+      }
     };
   }, []);
 
@@ -61,22 +146,6 @@ const ButtonAlert = () => {
     setActiveDiv(null);
   };
 
-  const images = {
-    Sistemas: specificImage1,
-    Administración: specificImage2,
-    Recepción1: specificImage3,
-    Oficina: specificImage4,
-    Recepción2: specificImage5,
-    Caseta_LV: specificImage6,
-    Caseta_AG: specificImage7,
-    Finajil: specificImage8,
-    default: corpo,
-  };
-
-  const getImageForDiv = (divName) => {
-    return images[divName] || images.default;
-  };
-
   return (
     <div className="button-alert-container">
       {Object.keys(divStatus).map((name) => (
@@ -84,12 +153,12 @@ const ButtonAlert = () => {
 
           <div className="button-info">
             <p><strong>Name:</strong> {name}</p>
-            <p><strong>Status:</strong> {divStatus[name].status}</p>
-            <p><strong>Activación:</strong> {divStatus[name].activacion}</p>
+            <p><strong>Status:</strong> {divStatus[name]?.status || 'Desconocido'}</p>
+            <p><strong>Activación:</strong> {divStatus[name]?.activacion || '---'}</p>
           </div>
           <CiPower
             className="power-icon"
-            style={{ color: divStatus[name].status === 'Activado' ? 'green' : 'red' }}
+            style={{ color: divStatus[name]?.status === 'Activado' ? 'green' : 'red' }}
           />
         </div>
       ))}
@@ -103,6 +172,13 @@ const ButtonAlert = () => {
             <h3>{activeDiv}</h3>
           </div>
         </div>
+      )}
+      {showTimer && timerConfig && (
+        <Temporizador
+          initialMinutes={timerConfig.minutes}
+          initialSeconds={timerConfig.seconds}
+          onTimerEnd={() => setShowTimer(false)}
+        />
       )}
     </div>
   );

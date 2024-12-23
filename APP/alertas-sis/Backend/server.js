@@ -11,7 +11,7 @@ const WS_PORT = 8080;
 
 // Tempo de señal de check-in
 let lastCheckInTimes = {}; 
-const CHECK_IN_INTERVAL = 2 * 60 * 1000; 
+const CHECK_IN_INTERVAL = 30 * 1000; 
 
 const clients = {};
 
@@ -302,7 +302,7 @@ app.post('/api/esp32/alert', async (req, res) => {
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
 
-            axios.post('http://192.168.71.139/activate-sir', { alertType })
+            axios.post('http://192.168.71.38/activate-sir', { alertType })
                 .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
@@ -311,11 +311,11 @@ app.post('/api/esp32/alert', async (req, res) => {
                     console.error('Error al enviar la señal al ESP32 inicial:', error);
                     res.status(500).send('Error al redirigir la señal');
                 });
-            
-        
-            broadcast({ nombre, alertType });
+              
+            broadcast({ nombre, tipo });
         } else if (alertType === 'check-in') {
             lastCheckInTimes[nombre] = Date.now();
+
             broadcast({ nombre, alertType: 'check-in' });
             res.status(200).send('Check-in recibido');
         } else {
@@ -326,7 +326,6 @@ app.post('/api/esp32/alert', async (req, res) => {
         res.status(500).send('Error al procesar la señal del ESP32');
     }
 });
-
 
 const checkInMonitor = () => {
     const now = Date.now();
@@ -376,7 +375,7 @@ app.post('/api/sismo-alert', async (req, res) => {
 
                 try {
                     // Enviar señal al ESP32
-                    await axios.post('http://192.168.71.139/activate-sir', { alertType: nombre });
+                    await axios.post('http://192.168.71.38/activate-sir', { alertType: nombre });
                     console.log(`Señal enviada al ESP32 inicial: ${nombre}`);
                     res.status(200).send(`Señal ${nombre} redirigida correctamente`);
                     broadcast({alertType: nombre})

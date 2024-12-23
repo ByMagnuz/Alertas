@@ -20,8 +20,8 @@ const int actSirenaPin = 23;
 String activeAlert = ""; 
 unsigned long lastAlertTime = 0;
 unsigned long lastCheckInTime = 0;
-const unsigned long alertInterval = 30000; 
-const unsigned long checkInInterval = 60000; 
+const unsigned long alertInterval = 5000; 
+const unsigned long checkInInterval = 40000; 
 
 AsyncWebServer server(80); 
 

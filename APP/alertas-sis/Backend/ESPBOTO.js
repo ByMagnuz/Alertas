@@ -11,7 +11,7 @@ const int botonAlertamientoPin = 12;
 const int botonEvacuacionPin = 13;
 
 unsigned long lastCheckInTime = 0; 
-const unsigned long checkInInterval = 3 * 60 * 1000; 
+const unsigned long checkInInterval =  05 * 1000; 
 
 void setup() {
   Serial.begin(115200);

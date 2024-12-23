@@ -5,8 +5,8 @@ import '../styles/AlarmPage.css';
 const AlarmPage = () => {
   const [alarmState, setAlarmState] = useState('desactivada'); // 'desactivada', 'encendida', 'activada', 'sismo'
   const [sismoMessage, setSismoMessage] = useState('');
-  const [isSismoActive, setIsSismoActive] = useState(false); // Bandera para prioridad de sismo
-  const [timer, setTimer] = useState(null); // Para controlar el temporizador
+  const [isSismoActive, setIsSismoActive] = useState(false); 
+  const [timer, setTimer] = useState(null);
 
   // Función para limpiar el temporizador
   const clearTimer = useCallback(() => {
@@ -16,7 +16,7 @@ const AlarmPage = () => {
     }
   }, [timer]);
 
-  // Función para iniciar un temporizador de 30 segundos
+ 
   const startTimer = useCallback(() => {
     clearTimer(); 
     const newTimer = setTimeout(() => {
