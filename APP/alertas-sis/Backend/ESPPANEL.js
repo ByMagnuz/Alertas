@@ -21,7 +21,7 @@ String activeAlert = "";
 unsigned long lastAlertTime = 0;
 unsigned long lastCheckInTime = 0;
 const unsigned long alertInterval = 5000; 
-const unsigned long checkInInterval = 40000; 
+const unsigned long checkInInterval = 10000; 
 
 AsyncWebServer server(80); 
 
@@ -70,13 +70,13 @@ void loop() {
     Serial.println("Alerta activada: Sirena");
   }
 
-  // Enviar la alerta activa cada 30 segundos
+  // Enviar la alerta activa cada 5 segundos
   if (!activeAlert.isEmpty() && (millis() - lastAlertTime >= alertInterval)) {
     enviarAlerta(activeAlert);
     lastAlertTime = millis(); 
   }
 
-  // Enviar señal de check-in cada 60 segundos
+  // Enviar señal de check-in cada 5 segundos
   if (millis() - lastCheckInTime >= checkInInterval) {
     enviarCheckIn();
     lastCheckInTime = millis(); 

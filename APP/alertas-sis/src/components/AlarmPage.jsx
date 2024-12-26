@@ -1,12 +1,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { RiAlarmWarningFill } from "react-icons/ri";
 import '../styles/AlarmPage.css';
+import Temporizador from "../components/TemporizadorModal";
 
 const AlarmPage = () => {
   const [alarmState, setAlarmState] = useState('desactivada'); // 'desactivada', 'encendida', 'activada', 'sismo'
   const [sismoMessage, setSismoMessage] = useState('');
   const [isSismoActive, setIsSismoActive] = useState(false); 
   const [timer, setTimer] = useState(null);
+  const [timerConfig, setTimerConfig] = useState(null); 
+  const [showTimer, setShowTimer] = useState(false)
 
   // Función para limpiar el temporizador
   const clearTimer = useCallback(() => {
@@ -15,15 +18,19 @@ const AlarmPage = () => {
       setTimer(null);
     }
   }, [timer]);
-
- 
+  //Funcion para iniciar el Temporizador 
   const startTimer = useCallback(() => {
-    clearTimer(); 
+    clearTimer();
+    setShowTimer(true);
+    setTimerConfig({ minutes: 0, seconds: 30 });
+    
     const newTimer = setTimeout(() => {
       setIsSismoActive(false);
-      setAlarmState('desactivada'); 
+      setAlarmState("desactivada");
+      setShowTimer(false);
     }, 30000);
-    setTimer(newTimer);
+
+   setTimer(newTimer); 
   }, [clearTimer]);
 
   useEffect(() => {
@@ -73,9 +80,19 @@ const AlarmPage = () => {
   return (
     <div className="alarm-container">
       {/* Div para el icono de la alarma */}
-      <div className="alarm-icon-container">
-        <RiAlarmWarningFill className={`alarm-icon ${alarmState === 'activada' ? 'active' :
-           alarmState === 'encendida' ? 'encendida' : alarmState === 'Sismo' ? 'Sismo' : ''}`} />
+      <div className="alarm-icon-timer">
+        <div className="alarm-icon-container">
+          <RiAlarmWarningFill className={`alarm-icon ${alarmState === 'activada' ? 'active' :
+            alarmState === 'encendida' ? 'encendida' : alarmState === 'Sismo' ? 'Sismo' : ''}`} />
+        </div>
+      {/* Temporizador */}
+      {showTimer && timerConfig && (
+          <Temporizador
+            initialMinutes={timerConfig.minutes}
+            initialSeconds={timerConfig.seconds}
+            onTimerEnd={() => setShowTimer(false)}
+          />
+        )}
       </div>
 
       {/* Div para la alerta */}

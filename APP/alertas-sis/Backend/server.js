@@ -265,7 +265,7 @@ app.get('/api/parametros', async (req, res) => {
 // Ruta para señales de "Control Conectado", "Encendido Torreta" y "Sirena"
 app.post('/api/esp32/senal', async (req, res) => {
     const { alertType, nombre, tipo } = req.body;
-    console.log(req.body);
+    // console.log(req.body);
     try {
         const tiposValidos = ['ControlConectado', 'EncendidoTorreta', 'Sirena', 'check-in'];
         if (!tiposValidos.includes(alertType)) {
@@ -292,17 +292,17 @@ app.post('/api/esp32/senal', async (req, res) => {
 app.post('/api/esp32/alert', async (req, res) => {
     const { alertType, nombre, tipo } = req.body;
     const fechaHora = new Date();
-    console.log(req.body);
+    // console.log(req.body);
 
     try {
-        if (alertType === 'Alertamiento' || alertType === 'Evacuación') {
+        if (alertType === 'Alertamiento' || alertType === 'Evacuacion') {
             await sql.query`
                 INSERT INTO Activaciones (Nombre, Tipo, FechaHora)
                 VALUES (${nombre}, ${tipo}, ${fechaHora})
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
 
-            axios.post('http://192.168.71.38/activate-sir', { alertType })
+            axios.post('http://192.168.71.146/activate-sir', { alertType })
                 .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
@@ -331,13 +331,13 @@ const checkInMonitor = () => {
     const now = Date.now();
     Object.keys(lastCheckInTimes).forEach((nombre) => {
         if (now - lastCheckInTimes[nombre] > CHECK_IN_INTERVAL) {
-            console.warn(`No se ha recibido señal de check-in de ${nombre} en 5 minutos`);
+            console.warn(`No se ha recibido señal de check-in de ${nombre}`);
             broadcast({ nombre, alertType: 'no-check-in' }); 
         }
     });
 };
 
-setInterval(checkInMonitor, 60 * 1000);
+setInterval(checkInMonitor, 30 * 1000);
 // Señal de API-Telegram
 app.post('/api/sismo-alert', async (req, res) => {
     const { mensaje } = req.body;
@@ -370,12 +370,12 @@ app.post('/api/sismo-alert', async (req, res) => {
                     `;
                 }
 
-                console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
-                console.log(`Datos de Sismo guardados: Epicentro=${epicentroValue}, Estado=${estadoValue}, Intensidad=${intensidadValue}, ActFechaHora=${activacionFechaHora}`);
+                // console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
+                // console.log(`Datos de Sismo guardados: Epicentro=${epicentroValue}, Estado=${estadoValue}, Intensidad=${intensidadValue}, ActFechaHora=${activacionFechaHora}`);
 
                 try {
                     // Enviar señal al ESP32
-                    await axios.post('http://192.168.71.38/activate-sir', { alertType: nombre });
+                    await axios.post('http://192.168.71.146/activate-sir', { alertType: nombre });
                     console.log(`Señal enviada al ESP32 inicial: ${nombre}`);
                     res.status(200).send(`Señal ${nombre} redirigida correctamente`);
                     broadcast({alertType: nombre})

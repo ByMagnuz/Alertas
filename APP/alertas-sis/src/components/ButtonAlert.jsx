@@ -77,6 +77,12 @@ const ButtonAlert = () => {
                 ...updatedStatus[nombre],
                 status: 'Activado',
               };
+            } else if (alertType === 'no-check-in') {
+              updatedStatus[nombre] = {
+                ...updatedStatus[nombre],
+                status: 'Inactivo',
+                activacion: '---',
+              };
             }
 
             if (tipo) {
@@ -89,7 +95,7 @@ const ButtonAlert = () => {
                 clearTimeout(timers[nombre]);
               }
 
-              if (tipo === "Evacuación") {
+              if (tipo === "Evacuacion") {
                 setTimerConfig({ minutes: 0, seconds: 30 });
                 setShowTimer(true);
               } else if (tipo === "Alertamiento") {
@@ -179,6 +185,7 @@ const ButtonAlert = () => {
           initialSeconds={timerConfig.seconds}
           onTimerEnd={() => setShowTimer(false)}
         />
+        
       )}
     </div>
   );

@@ -6,7 +6,7 @@ from datetime import datetime
 
 api_id = '21764746'
 api_hash = '36f40a6200f9c8e1e1daf1d0789c0e85'
-canal = ['testings01401', 'Sismologico_Mx', 'brayanpruebas']
+canal = ['testings01401', 'Sismologico_Mx', 'brayanpruebas', 'canaldeprueb2']
 server = 'http://localhost:5000/api/sismo-alert'
 server2 = 'http://localhost:5000/api/ssnsismos'
 client = TelegramClient('session2', api_id, api_hash)

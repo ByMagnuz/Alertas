@@ -9,6 +9,11 @@
   padding-left: 20px;
   padding-right: 20px;
 }
+.alarm-icon-timer {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+}
 
 /* Botón de encender la alarma */
 .button-container {
@@ -49,7 +54,7 @@
   color: limegreen;
 }
 
-.alarm-icon.sismo {
+.alarm-icon.Sismo {
   color: limegreen;
 }
 .alarm-icon.active {
