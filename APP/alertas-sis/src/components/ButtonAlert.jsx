@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { CiPower } from "react-icons/ci";
 import '../styles/ButtonAlert.css';
-import Temporizador from "../components/TemporizadorModal";
 import corpo from '../assets/corpo.png';
 import specificImage1 from '../assets/Elevador_sis.png';
 import specificImage2 from '../assets/Elevador_Admin.png';
@@ -26,9 +25,6 @@ const ButtonAlert = () => {
     Caseta_AG: { status: 'Inactivo', activacion: '---' },
     Finajil: { status: 'Inactivo', activacion: '---' },
   });
-
-  const [timerConfig, setTimerConfig] = useState(null); 
-  const [showTimer, setShowTimer] = useState(false)
 
   const images = useMemo(() => ({
     Sistemas: specificImage1,
@@ -90,18 +86,6 @@ const ButtonAlert = () => {
                 ...updatedStatus[nombre],
                 activacion: tipo,
               };
-
-              if (timers[nombre]) {
-                clearTimeout(timers[nombre]);
-              }
-
-              if (tipo === "Evacuacion") {
-                setTimerConfig({ minutes: 0, seconds: 30 });
-                setShowTimer(true);
-              } else if (tipo === "Alertamiento") {
-                setTimerConfig({ minutes: 1, seconds: 30 });
-                setShowTimer(true);
-              }
 
               timers[nombre] = setTimeout(() => {
                 setDivStatus(prevStatus => ({
@@ -178,14 +162,6 @@ const ButtonAlert = () => {
             <h3>{activeDiv}</h3>
           </div>
         </div>
-      )}
-      {showTimer && timerConfig && (
-        <Temporizador
-          initialMinutes={timerConfig.minutes}
-          initialSeconds={timerConfig.seconds}
-          onTimerEnd={() => setShowTimer(false)}
-        />
-        
       )}
     </div>
   );

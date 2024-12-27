@@ -1,7 +1,10 @@
   .temporizador-container {
     display: flex;
     justify-content: center;
-    margin-top: 50px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
     color: white;
   }
   
@@ -33,3 +36,37 @@
     color: #dedede;
   }
   
+  /* Responsividad */
+@media (max-width: 1024px) {
+  .tiempo {
+    font-size: 30px;
+    width: 80px;
+    height: 60px;
+  }
+
+  .bloque p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .temporizador-container{
+    margin-top: 0%;
+  }
+  .tiempo {
+    top: 10px;
+    font-size: 15px;
+    width: 40px;
+    height: 30px;
+  }
+  .bloque {
+    margin: 0 2px;
+
+  }
+  
+
+  .bloque p {
+    font-size: 6px;
+    margin-top: -5px;
+  }
+}

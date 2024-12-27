@@ -10,72 +10,113 @@ const AlarmPage = () => {
   const [timer, setTimer] = useState(null);
   const [timerConfig, setTimerConfig] = useState(null); 
   const [showTimer, setShowTimer] = useState(false)
-
-  // Función para limpiar el temporizador
-  const clearTimer = useCallback(() => {
+  // const [alarmState, setAlarmState] = useState('Sismo'); 
+  // const [sismoMessage, setSismoMessage] = useState('¡SISMO EN PROGRESO!');
+  // const [isSismoActive, setIsSismoActive] = useState(true); 
+  // const [timer, setTimer] = useState(null);
+  // const [timerConfig, setTimerConfig] = useState({ minutes: 10, seconds: 30 }); 
+  // const [showTimer, setShowTimer] = useState(true); 
+  
+   // Función para limpiar el temporizador
+   const clearTimer = useCallback(() => {
     if (timer) {
       clearTimeout(timer);
       setTimer(null);
     }
   }, [timer]);
-  //Funcion para iniciar el Temporizador 
-  const startTimer = useCallback(() => {
-    clearTimer();
-    setShowTimer(true);
-    setTimerConfig({ minutes: 0, seconds: 30 });
-    
-    const newTimer = setTimeout(() => {
-      setIsSismoActive(false);
-      setAlarmState("desactivada");
-      setShowTimer(false);
-    }, 30000);
 
-   setTimer(newTimer); 
-  }, [clearTimer]);
+  // Función para manejar el temporizador para Evacuacion y Alertamiento
+  const handleTimer = useCallback(
+    (tipo) => {
+      clearTimer();
+
+      if (tipo === "Evacuacion") {
+        setTimerConfig({ minutes: 0, seconds: 30 });
+        setShowTimer(true);
+
+        const newTimer = setTimeout(() => {
+          setShowTimer(false);
+        }, 30000); 
+        setTimer(newTimer);
+      } else if (tipo === "Alertamiento") {
+        setTimerConfig({ minutes: 1, seconds: 30 });
+        setShowTimer(true);
+
+        const newTimer = setTimeout(() => {
+          setShowTimer(false);
+        }, 90000); // 1 minuto 30 segundos
+        setTimer(newTimer);
+      }
+    },
+    [clearTimer]
+  );
+
+  // Función para manejar la lógica completa para Sismo
+  const handleSismo = useCallback(
+    (data) => {
+      clearTimer();
+
+      setIsSismoActive(true);
+      setAlarmState("Sismo");
+      setSismoMessage(data.mensaje || "¡SISMO EN PROGRESO!");
+      setTimerConfig({ minutes: 0, seconds: 30 });
+      setShowTimer(true);
+
+      const newTimer = setTimeout(() => {
+        setIsSismoActive(false);
+        setAlarmState("desactivada");
+        setShowTimer(false);
+      }, 30000); 
+      setTimer(newTimer);
+    },
+    [clearTimer]
+  );
 
   useEffect(() => {
-    const socket = new WebSocket('ws://localhost:8080');
+    const socket = new WebSocket("ws://localhost:8080");
 
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
       console.log("Datos recibidos:", data);
 
-      // Si la señal es 'Sismo' y no está activa otra señal de sismo
-      if (data.alertType === 'Sismo' && !isSismoActive) {
-        setIsSismoActive(true); 
-        setAlarmState('Sismo');
-        setSismoMessage(data.mensaje || '¡SISMO EN PROGRESO!');
-        startTimer(); 
-      } 
-      
-      // Si otra señal llega y no hay prioridad de sismo
+      const { alertType, tipo } = data;
+
+      // Manejar alertas de tipo 'Sismo'
+      if (alertType === "Sismo" && !isSismoActive) {
+        handleSismo(data);
+      }
+      // Manejar alertas de tipo 'Evacuacion' o 'Alertamiento'
+      else if (tipo === "Evacuacion" || tipo === "Alertamiento") {
+        handleTimer(tipo);
+      }
+      // Manejar otras señales cuando no hay prioridad de sismo
       else if (!isSismoActive) {
-        if (data.alertType === 'ControlConectado') {
+        if (alertType === "ControlConectado") {
           clearTimer();
-          setAlarmState('desactivada');
-        } else if (data.alertType === 'EncendidoTorreta') {
+          setAlarmState("desactivada");
+        } else if (alertType === "EncendidoTorreta") {
           clearTimer();
-          setAlarmState('encendida');
-        } else if (data.alertType === 'Sirena') {
+          setAlarmState("encendida");
+        } else if (alertType === "Sirena") {
           clearTimer();
-          setAlarmState('activada');
-        } else if (data.alertType === 'no-check-in' && data.nombre === 'ESP32_Inicial') {
+          setAlarmState("activada");
+        } else if (alertType === "no-check-in" && data.nombre === "ESP32_Inicial") {
           clearTimer();
-          setAlarmState('desactivada');
-          console.log('No se recibió el check-in de ESP32_Inicial');
+          setAlarmState("desactivada");
+          console.log("No se recibió el check-in de ESP32_Inicial");
         }
       }
     };
 
     socket.onclose = () => {
-      console.log('Conexión WebSocket cerrada');
+      console.log("Conexión WebSocket cerrada");
     };
 
     return () => {
       socket.close();
       clearTimer();
     };
-  }, [isSismoActive, startTimer, clearTimer]);
+  }, [isSismoActive, handleSismo, handleTimer, clearTimer]);
 
   return (
     <div className="alarm-container">

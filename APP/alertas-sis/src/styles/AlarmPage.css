@@ -1,4 +1,7 @@
 .alarm-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: flex-start; 
   height: calc(100vh - 80px); 
   background-color: black;
@@ -8,11 +11,14 @@
   padding-top: 20px; 
   padding-left: 20px;
   padding-right: 20px;
+  gap: 0px;
 }
 .alarm-icon-timer {
   display: flex;
   align-items: center;
-  gap: 20px; 
+  justify-content: center;
+  left: 100px; 
+  flex-wrap: wrap
 }
 
 /* Botón de encender la alarma */
