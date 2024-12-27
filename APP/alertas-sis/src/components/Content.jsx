@@ -4,19 +4,13 @@ import EarthquakeHistory from './SismosHistoryModal';
 import ParameterConfig from './ParameterConfigModal';
 
 const Content = ({ selectedOption }) => {
-  const renderContent = () => {
-    switch (selectedOption) {
-      case 'Historial de Activaciones':
-        return <ActivationHistory />;
-      case 'Historial de Sismos':
-        return <EarthquakeHistory />;
-      case 'Configuración':
-        return <ParameterConfig />;
-      default:
-    }
+  const contentMap = {
+    'Historial de Activaciones': <ActivationHistory />,
+    'Historial de Sismos': <EarthquakeHistory />,
+    'Configuración': <ParameterConfig />,
   };
-
-  return <div className="dynamic-content">{renderContent()}</div>;
+  
+  return <div className="dynamic-content">{contentMap[selectedOption]}</div>;
 };
 
 export default Content;
