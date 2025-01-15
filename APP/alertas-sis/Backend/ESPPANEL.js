@@ -21,7 +21,7 @@ String activeAlert = "";
 unsigned long lastAlertTime = 0;
 unsigned long lastCheckInTime = 0;
 const unsigned long alertInterval = 5000; 
-const unsigned long checkInInterval = 10000; 
+const unsigned long checkInInterval = 5000; 
 
 AsyncWebServer server(80); 
 

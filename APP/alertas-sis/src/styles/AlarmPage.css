@@ -68,14 +68,16 @@
   animation: flash 1s infinite;
 } */
 .alarm-icon.encendida {
-  color: rgb(0, 168, 132);
+  /* color: rgb(0, 168, 132); */
+  color:#317d25
+  /* color:rgb(96, 188, 80) */
 }
 
 .alarm-icon.Sismo {
-  color: rgb(0, 168, 132);
+  color: #317d25;
 }
 .alarm-icon.active {
-  color: rgb(0, 168, 132);
+  color: #317d25;
   animation: flash 1s infinite;
 }
 
