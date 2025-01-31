@@ -97,10 +97,8 @@ const ButtonAlert = () => {
                 }));
                 delete timers[nombre];
               }, 5 * 60 * 1000); 
-
-
             }
-
+            
             return updatedStatus;
           });
         }
