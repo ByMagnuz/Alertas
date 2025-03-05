@@ -28,7 +28,6 @@ const wss = new WebSocket.Server({ port: WS_PORT });
 wss.on('connection', (ws) => {
     console.log('Cliente WebSocket conectado');
 });
-
  const broadcast = (message) => {
      wss.clients.forEach(client => {
          if (client.readyState === WebSocket.OPEN) {
@@ -40,7 +39,6 @@ wss.on('connection', (ws) => {
 // Para validad usuario existente 
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
-
     try {
         const result = await sql.query`
             SELECT * FROM Usuarios WHERE Nombre = ${username}
@@ -99,7 +97,6 @@ app.get('/api/sismos', async (req, res) => {
                 profundidad: sismo.Profundidad ? `${sismo.Profundidad} km` : 'N/A',
             };
         });
-
         res.json(sismos);
     } catch (err) {
         console.error('Error al obtener los sismos:', err);
@@ -345,7 +342,7 @@ app.post('/api/sismo-alert', async (req, res) => {
         console.log("Alerta recibida:", mensaje);
 
         const [epicentro, estado, intensidad] = mensaje.split(',').map(part => part.trim());
-        //console.log("Datos extraídos:", { epicentro, estado, intensidad });
+        //console.log("Datos extraidos:", { epicentro, estado, intensidad });
 
         if (epicentro && estado && intensidad) {
             const nombre = 'Sismo';
