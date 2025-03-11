@@ -23,4 +23,9 @@ export const SidebarData = [
     path: '/configuracion',
     icon: <IoIcons.IoMdSettings />,
   },
+  {
+    title: 'Registro de Usuarios',
+    path: '/registro',
+    icon: <IoIcons.IoIosPersonAdd/>,
+  },
 ];

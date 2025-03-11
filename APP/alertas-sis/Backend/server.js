@@ -4,6 +4,7 @@ const cors = require('cors');
 const { connectDB, sql } = require('./db');
 const WebSocket = require('ws');
 const axios = require('axios'); 
+const bcrypt = require('bcrypt');
 
 const app = express();
 const PORT = 5000;
@@ -36,7 +37,31 @@ wss.on('connection', (ws) => {
      });
 };
 
-// Para validad usuario existente 
+// Para validad usuario existente
+// app.post('/api/login', async (req, res) => {
+//     const { username, password } = req.body;
+//     try {
+//         const result = await sql.query`
+//             SELECT ID, Nombre, Password, RolID FROM Usuarios WHERE Nombre = ${username}
+//         `;
+//         if (result.recordset.length === 0) {
+//             return res.status(401).json({ success: false, message: 'Credenciales incorrectas' });
+//         }
+//         const user = result.recordset[0];
+//         const isMatch = await bcrypt.compare(password, user.Password);
+//         if (!isMatch) {
+//             return res.status(401).json({ success: false, message: 'Credenciales incorrectas' });
+//         }
+//         res.status(200).json({ 
+//             success: true, 
+//             message: 'Inicio de sesión exitoso', 
+//             user: { id: user.ID, nombre: user.Nombre, rol: user.RolID } 
+//         });
+//     } catch (err) {
+//         console.error('Error al verificar el inicio de sesión:', err);
+//         res.status(500).json({ success: false, message: 'Error del servidor' });
+//     }
+// }); 
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
     try {
@@ -56,6 +81,25 @@ app.post('/api/login', async (req, res) => {
         res.status(500).json({ success: false, message: 'Error del servidor' });
     }
 });
+app.post('/api/register', async (req, res) => {
+    const { username, password, rolID } = req.body;
+
+    try {
+        const saltRounds = 10; 
+        const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+        await sql.query`
+            INSERT INTO Usuarios (Nombre, Password, RolID)
+            VALUES (${username}, ${hashedPassword}, ${rolID})
+        `;
+
+        res.status(201).json({ success: true, message: 'Usuario registrado' });
+    } catch (err) {
+        console.error('Error al registrar usuario:', err);
+        res.status(500).json({ success: false, message: 'Error en el servidor' });
+    }
+});
+
 // Ruta para los sismos
 app.get('/api/sismos', async (req, res) => {
     const { rango } = req.query;
