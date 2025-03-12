@@ -38,64 +38,75 @@ wss.on('connection', (ws) => {
 };
 
 // Para validad usuario existente
-// app.post('/api/login', async (req, res) => {
-//     const { username, password } = req.body;
-//     try {
-//         const result = await sql.query`
-//             SELECT ID, Nombre, Password, RolID FROM Usuarios WHERE Nombre = ${username}
-//         `;
-//         if (result.recordset.length === 0) {
-//             return res.status(401).json({ success: false, message: 'Credenciales incorrectas' });
-//         }
-//         const user = result.recordset[0];
-//         const isMatch = await bcrypt.compare(password, user.Password);
-//         if (!isMatch) {
-//             return res.status(401).json({ success: false, message: 'Credenciales incorrectas' });
-//         }
-//         res.status(200).json({ 
-//             success: true, 
-//             message: 'Inicio de sesión exitoso', 
-//             user: { id: user.ID, nombre: user.Nombre, rol: user.RolID } 
-//         });
-//     } catch (err) {
-//         console.error('Error al verificar el inicio de sesión:', err);
-//         res.status(500).json({ success: false, message: 'Error del servidor' });
-//     }
-// }); 
 app.post('/api/login', async (req, res) => {
     const { username, password } = req.body;
     try {
         const result = await sql.query`
-            SELECT * FROM Usuarios WHERE Nombre = ${username}
+            SELECT ID, Nombre, Password, RolID FROM Usuarios WHERE Nombre = ${username}
         `;
         if (result.recordset.length === 0) {
-            return res.status(401).json({ success: false, message: 'Usuario no encontrado' });
+            return res.status(401).json({ success: false, message: 'Credenciales incorrectas' });
         }
         const user = result.recordset[0];
-        if (user.Password !== password) {
-            return res.status(401).json({ success: false, message: 'Contraseña incorrecta' });
+        const isMatch = await bcrypt.compare(password, user.Password);
+        if (!isMatch) {
+            return res.status(401).json({ success: false, message: 'Credenciales incorrectas' });
         }
-        res.status(200).json({ success: true, message: 'Inicio de sesión exitoso', user: { nombre: user.Nombre } });
+        res.status(200).json({ 
+            success: true, 
+            message: 'Inicio de sesión exitoso', 
+            user: { id: user.ID, nombre: user.Nombre, rol: user.RolID } 
+        });
     } catch (err) {
         console.error('Error al verificar el inicio de sesión:', err);
         res.status(500).json({ success: false, message: 'Error del servidor' });
     }
-});
+}); 
+// app.post('/api/login', async (req, res) => {
+//     const { username, password } = req.body;
+//     try {
+//         const result = await sql.query`
+//             SELECT * FROM Usuarios WHERE Nombre = ${username}
+//         `;
+//         if (result.recordset.length === 0) {
+//             return res.status(401).json({ success: false, message: 'Usuario no encontrado' });
+//         }
+//         const user = result.recordset[0];
+//         if (user.Password !== password) {
+//             return res.status(401).json({ success: false, message: 'Contraseña incorrecta' });
+//         }
+//         res.status(200).json({ success: true, message: 'Inicio de sesión exitoso', user: { nombre: user.Nombre } });
+//     } catch (err) {
+//         console.error('Error al verificar el inicio de sesión:', err);
+//         res.status(500).json({ success: false, message: 'Error del servidor' });
+//     }
+// });
+//registro de Usuarios nuevos 
 app.post('/api/register', async (req, res) => {
-    const { username, password, rolID } = req.body;
+    const { username, password, rol } = req.body;
 
     try {
-        const saltRounds = 10; 
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-
+        const existingUser = await sql.query`
+            SELECT ID FROM Usuarios WHERE Nombre = ${username}
+        `;
+        if (existingUser.recordset.length > 0) {
+            return res.status(400).json({ success: false, message: 'El usuario ya existe' });
+        }
+        const roleResult = await sql.query`
+            SELECT ID FROM Roles WHERE Nombre = ${rol}
+        `;
+        if (roleResult.recordset.length === 0) {
+            return res.status(400).json({ success: false, message: 'Rol inválido' });
+        }
+        const rolID = roleResult.recordset[0].ID;
+        const hashedPassword = await bcrypt.hash(password, 10);
         await sql.query`
             INSERT INTO Usuarios (Nombre, Password, RolID)
             VALUES (${username}, ${hashedPassword}, ${rolID})
         `;
-
-        res.status(201).json({ success: true, message: 'Usuario registrado' });
+        res.status(201).json({ success: true, message: 'Usuario registrado correctamente' });
     } catch (err) {
-        console.error('Error al registrar usuario:', err);
+        // console.error('Error al registrar usuario:', err);
         res.status(500).json({ success: false, message: 'Error en el servidor' });
     }
 });

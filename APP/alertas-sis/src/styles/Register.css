@@ -1,0 +1,58 @@
+.register-container {
+    width: 300px;
+    margin: auto;
+    padding: 20px;
+    background: #f4f4f4;
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .message {
+    color: green;
+  }
+  
+  input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .role-switch {
+    margin-top: 10px;
+  }
+  
+  .switch-group {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .switch-group button {
+    padding: 8px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    background: #ccc;
+  }
+  
+  .switch-group button.active {
+    background: #007bff;
+    color: white;
+  }
+  
+  .register-button {
+    width: 100%;
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .register-button:hover {
+    background: #218838;
+  }
+  
