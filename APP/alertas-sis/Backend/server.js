@@ -62,26 +62,7 @@ app.post('/api/login', async (req, res) => {
         res.status(500).json({ success: false, message: 'Error del servidor' });
     }
 }); 
-// app.post('/api/login', async (req, res) => {
-//     const { username, password } = req.body;
-//     try {
-//         const result = await sql.query`
-//             SELECT * FROM Usuarios WHERE Nombre = ${username}
-//         `;
-//         if (result.recordset.length === 0) {
-//             return res.status(401).json({ success: false, message: 'Usuario no encontrado' });
-//         }
-//         const user = result.recordset[0];
-//         if (user.Password !== password) {
-//             return res.status(401).json({ success: false, message: 'Contraseña incorrecta' });
-//         }
-//         res.status(200).json({ success: true, message: 'Inicio de sesión exitoso', user: { nombre: user.Nombre } });
-//     } catch (err) {
-//         console.error('Error al verificar el inicio de sesión:', err);
-//         res.status(500).json({ success: false, message: 'Error del servidor' });
-//     }
-// });
-//registro de Usuarios nuevos 
+
 app.post('/api/register', async (req, res) => {
     const { username, password, rol } = req.body;
 
@@ -354,7 +335,7 @@ app.post('/api/esp32/alert', async (req, res) => {
             `;
             console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
 
-            axios.post('http://192.168.71.146/activate-sir', { alertType })
+            axios.post('', { alertType })
                 .then(() => {
                     console.log(`Señal enviada al ESP32 inicial: ${alertType}`);
                     res.status(200).send(`Señal ${alertType} redirigida correctamente`);
@@ -422,12 +403,10 @@ app.post('/api/sismo-alert', async (req, res) => {
                     `;
                 }
 
-                // console.log(`Activación guardada: Nombre=${nombre}, Tipo=${tipo}, FechaHora=${fechaHora}`);
-                // console.log(`Datos de Sismo guardados: Epicentro=${epicentroValue}, Estado=${estadoValue}, Intensidad=${intensidadValue}, ActFechaHora=${activacionFechaHora}`);
-
+                
                 try {
                     // Enviar señal al ESP32
-                    await axios.post('http://192.168.71.146/activate-sir', { alertType: nombre });
+                    await axios.post('', { alertType: nombre });
                     console.log(`Señal enviada al ESP32 inicial: ${nombre}`);
                     res.status(200).send(`Señal ${nombre} redirigida correctamente`);
                     broadcast({alertType: nombre})

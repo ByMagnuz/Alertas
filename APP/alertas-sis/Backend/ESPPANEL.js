@@ -2,12 +2,12 @@
 #include <ESPAsyncWebServer.h>
 #include <HTTPClient.h>
 
-const char* ssid = "GMODERNA1";
-const char* password = "f384r208a1";
+const char* ssid = "";
+const char* password = "";
 
 // Dirección del servidor Node.js
-const char* serverUrl = "http://192.168.3.2:5000/api/esp32/senal";
-const char* checkInUrl = "http://192.168.3.2:5000/api/esp32/alert";
+const char* serverUrl = "";
+const char* checkInUrl = "";
 
 // Pines de entrada
 const int controlConectadoPin = 18;  

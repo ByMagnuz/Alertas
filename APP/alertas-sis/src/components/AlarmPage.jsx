@@ -10,12 +10,6 @@ const AlarmPage = () => {
   const [timer, setTimer] = useState(null);
   const [timerConfig, setTimerConfig] = useState(null); 
   const [showTimer, setShowTimer] = useState(false)
-  // const [alarmState, setAlarmState] = useState('Sismo'); 
-  // const [sismoMessage, setSismoMessage] = useState('¡SISMO EN PROGRESO!');
-  // const [isSismoActive, setIsSismoActive] = useState(true); 
-  // const [timer, setTimer] = useState(null);
-  // const [timerConfig, setTimerConfig] = useState({ minutes: 10, seconds: 30 }); 
-  // const [showTimer, setShowTimer] = useState(true); 
   
    // Función para limpiar el temporizador
    const clearTimer = useCallback(() => {
